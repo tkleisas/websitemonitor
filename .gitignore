@@ -1,0 +1,11 @@
+﻿################################################################################
+# This .gitignore file was automatically created by Microsoft(R) Visual Studio.
+################################################################################
+
+/logs
+/WebsiteMonitor/.vs/WebsiteMonitor/copilot-chat/0975a082/sessions
+/WebsiteMonitor/.vs/WebsiteMonitor/CopilotIndices/17.14.1561.44479
+/WebsiteMonitor/.vs/WebsiteMonitor/DesignTimeBuild
+/WebsiteMonitor/bin
+/WebsiteMonitor/obj
+/WebsiteMonitor/.vs
