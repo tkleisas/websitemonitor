@@ -1,0 +1,336 @@
+@page
+@model WebsiteMonitor.Pages.DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@section Scripts {
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}
+
+<section class="section">
+    <div class="container">
+        <div class="level">
+            <div class="level-left">
+                <div class="level-item">
+                    <h1 class="title">
+                        <i class="fas fa-tachometer-alt mr-2"></i>
+                        Dashboard
+                    </h1>
+                </div>
+            </div>
+            <div class="level-right">
+                <div class="level-item">
+                    <div class="buttons">
+                        <button class="button is-primary" 
+                                hx-get="@Url.Page("Dashboard", "StatsPartial")"
+                                hx-trigger="click"
+                                hx-target="#stats-container"
+                                hx-indicator="#stats-loading"
+                                title="Refresh dashboard statistics">
+                            <i class="fas fa-sync-alt mr-2"></i>
+                            Refresh Stats
+                        </button>
+                        <button class="button is-info" 
+                                hx-get="@Url.Page("Dashboard", "WebsitesPartial")"
+                                hx-trigger="click"
+                                hx-target="#websites-container"
+                                hx-indicator="#websites-loading"
+                                title="Refresh websites list">
+                            <i class="fas fa-redo mr-2"></i>
+                            Refresh Websites
+                        </button>
+                        <button class="button is-success" 
+                                onclick="Dashboard.refreshCharts()"
+                                title="Refresh charts">
+                            <i class="fas fa-chart-bar mr-2"></i>
+                            Refresh Charts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Auto-refresh toggle -->
+        <div class="box mb-5">
+            <div class="level">
+                <div class="level-left">
+                    <div class="level-item">
+                        <label class="checkbox">
+                            <input type="checkbox" id="auto-refresh-toggle" checked>
+                            <span class="ml-2">Auto-refresh every 30 seconds</span>
+                        </label>
+                    </div>
+                    <div class="level-item">
+                        <span class="tag is-light ml-4">
+                            <i class="fas fa-keyboard mr-1"></i>
+                            Press Space to toggle
+                        </span>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <span class="tag is-info" id="last-updated" title="Last dashboard update time">
+                            Last updated: @DateTime.Now.ToString("HH:mm:ss")
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div id="stats-container" 
+             hx-get="@Url.Page("Dashboard", "StatsPartial")"
+             hx-trigger="load, every 30s"
+             hx-indicator="#stats-loading">
+            <div id="stats-loading" class="htmx-indicator">
+                <div class="has-text-centered">
+                    <div class="spinner" style="width: 2rem; height: 2rem;"></div>
+                    <p class="mt-2">Loading stats...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="box mt-5">
+            <h2 class="title is-4">
+                <i class="fas fa-chart-line mr-2"></i>
+                Performance Analytics
+            </h2>
+            
+            <div class="columns">
+                <div class="column">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fas fa-signal mr-2"></i>
+                                Status Distribution (Last 24 Hours)
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-container">
+                                <canvas id="statusChart" height="200" aria-label="Status distribution chart showing website checks over the last 24 hours"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-header-title">
+                                <i class="fas fa-clock mr-2"></i>
+                                Response Time Trend
+                            </div>
+                        </div>
+                        <div class="card-content">
+                            <div class="chart-container">
+                                <canvas id="responseTimeChart" height="200" aria-label="Response time trend chart showing average response times over the last 24 hours"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-header-title">
+                            <i class="fas fa-pie-chart mr-2"></i>
+                            Website Status Distribution
+                        </div>
+                    </div>
+                    <div class="card-content" role="img" aria-label="Pie chart showing distribution of website statuses (up, down, unknown)">
+                        <div class="chart-container">
+                            <canvas id="statusDistributionChart" height="150" aria-hidden="true"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-4 has-text-centered">
+                <p class="has-text-grey is-size-7">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Charts auto-refresh every 60 seconds. Click "Refresh Charts" to update manually.
+                </p>
+            </div>
+        </div>
+
+        <!-- Websites List -->
+        <div class="box mt-5">
+            <div class="level">
+                <div class="level-left">
+                    <div class="level-item">
+                        <h2 class="title is-4">
+                            <i class="fas fa-globe mr-2"></i>
+                            Monitored Websites
+                        </h2>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <div class="field has-addons">
+                            <div class="control">
+                                <input class="input" type="text" placeholder="Search websites..." 
+                                       hx-get="@Url.Page("Dashboard", "WebsitesPartial")"
+                                       hx-trigger="keyup changed delay:500ms"
+                                       hx-target="#websites-container"
+                                       hx-include="[name='search']"
+                                       name="search"
+                                       title="Search websites by name or URL">
+                            </div>
+                            <div class="control">
+                                <button class="button is-info" 
+                                        hx-get="@Url.Page("Dashboard", "WebsitesPartial")"
+                                        hx-trigger="click"
+                                        hx-target="#websites-container"
+                                        hx-include="[name='search']"
+                                        title="Search websites">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="websites-container" 
+                 hx-get="@Url.Page("Dashboard", "WebsitesPartial")"
+                 hx-trigger="load, every 30s"
+                 hx-indicator="#websites-loading">
+                <div id="websites-loading" class="htmx-indicator">
+                    <div class="has-text-centered">
+                        <div class="spinner" style="width: 2rem; height: 2rem;"></div>
+                        <p class="mt-2">Loading websites...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="box mt-5">
+            <h2 class="title is-4">
+                <i class="fas fa-history mr-2"></i>
+                Recent Activity
+            </h2>
+            
+            <div class="table-container">
+                <table class="table is-fullwidth is-striped">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Website</th>
+                            <th>Status</th>
+                            <th>Response Time</th>
+                            <th>Status Code</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentChecks.Any())
+                        {
+                            @foreach (var check in Model.RecentChecks.Take(10))
+                            {
+                                <tr>
+                                    <td>
+                                        <span class="last-check-time" title="@check.CheckedAt.ToString("F")">
+                                            @check.CheckedAt.ToString("g")
+                                        </span>
+                                    </td>
+                                    <td>@check.Website?.Name</td>
+                                    <td>
+                                        <span class="tag @GetStatusTagClass(check.Status)" title="Status: @check.Status">
+                                            @check.Status
+                                        </span>
+                                    </td>
+                                    <td>
+                                        @if (check.ResponseTimeMs.HasValue)
+                                        {
+                                            <span class="response-time-indicator @GetResponseTimeClass(check.ResponseTimeMs.Value)"
+                                                  title="Response time: @check.ResponseTimeMs.Value ms">
+                                                @check.ResponseTimeMs.Value ms
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="has-text-grey">N/A</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @if (!string.IsNullOrEmpty(check.StatusCode))
+                                        {
+                                            <span class="tag is-light" title="HTTP Status Code: @check.StatusCode">@check.StatusCode</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="has-text-grey">N/A</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="has-text-centered has-text-grey">
+                                    <i class="fas fa-inbox mr-2"></i>
+                                    No recent activity
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+            
+            @if (Model.RecentChecks.Count > 10)
+            {
+                <div class="has-text-centered mt-3">
+                    <a href="/Websites/Index" class="button is-small is-text">
+                        <i class="fas fa-list mr-2"></i>
+                        View all activity
+                    </a>
+                </div>
+            }
+            
+            <div class="mt-4 has-text-centered">
+                <p class="has-text-grey is-size-7">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Showing last 10 checks. Full history available in website details.
+                </p>
+            </div>
+        </div>
+        
+        <!-- Keyboard Shortcuts Help -->
+        <div class="box mt-5">
+            <h3 class="title is-5">
+                <i class="fas fa-keyboard mr-2"></i>
+                Keyboard Shortcuts
+            </h3>
+            <div class="content">
+                <ul>
+                    <li><strong>Ctrl/Cmd + R</strong> - Refresh dashboard stats</li>
+                    <li><strong>Ctrl/Cmd + Shift + R</strong> - Refresh websites list</li>
+                    <li><strong>Ctrl/Cmd + Shift + C</strong> - Refresh charts</li>
+                    <li><strong>Space</strong> - Toggle auto-refresh</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+@functions {
+    private string GetStatusTagClass(string status)
+    {
+        return status?.ToLower() switch
+        {
+            "up" => "is-success",
+            "down" => "is-danger",
+            _ => "is-warning"
+        };
+    }
+
+    private string GetResponseTimeClass(long responseTimeMs)
+    {
+        if (responseTimeMs < 500) return "fast";
+        if (responseTimeMs < 2000) return "medium";
+        return "slow";
+    }
+}

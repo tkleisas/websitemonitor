@@ -1,0 +1,81 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Error";
+    ViewData["Subtitle"] = "An error occurred";
+}
+
+<div class="content">
+    <div class="card">
+        <div class="card-header">
+            <p class="card-header-title has-text-danger">
+                <i class="fas fa-exclamation-triangle mr-2"></i>Error
+            </p>
+        </div>
+        <div class="card-content">
+            <div class="content">
+                <div class="notification is-danger">
+                    <button class="delete"></button>
+                    <p><strong>An error occurred while processing your request.</strong></p>
+                </div>
+                
+                @if (Model.ShowRequestId)
+                {
+                    <div class="field">
+                        <label class="label">Request ID</label>
+                        <div class="control">
+                            <input class="input is-small" type="text" value="@Model.RequestId" readonly>
+                        </div>
+                        <p class="help">Please provide this ID when reporting the issue.</p>
+                    </div>
+                }
+                
+                <div class="notification is-warning">
+                    <button class="delete"></button>
+                    <p><strong>Development Mode</strong></p>
+                    <p>Swapping to the <strong>Development</strong> environment displays detailed information about the error that occurred.</p>
+                    <p class="mt-2"><strong>The Development environment shouldn't be enabled for deployed applications.</strong> It can result in displaying sensitive information from exceptions to end users.</p>
+                    <p class="mt-2">For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong> and restarting the app.</p>
+                </div>
+                
+                <div class="buttons mt-4">
+                    <a class="button is-primary" asp-page="/Index">
+                        <i class="fas fa-home mr-2"></i>Go to Home
+                    </a>
+                    <button class="button is-light" onclick="window.history.back()">
+                        <i class="fas fa-arrow-left mr-2"></i>Go Back
+                    </button>
+                    @if (Model.ShowRequestId)
+                    {
+                        <button class="button is-info" onclick="copyToClipboard('@Model.RequestId')">
+                            <i class="fas fa-copy mr-2"></i>Copy Request ID
+                        </button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add delete button functionality
+            document.querySelectorAll('.notification .delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.parentElement.remove();
+                });
+            });
+            
+            // Initialize copy to clipboard
+            window.copyToClipboard = function(text) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showNotification('Request ID copied to clipboard!', 'is-success', 2000);
+                }).catch(err => {
+                    console.error('Failed to copy: ', err);
+                    showNotification('Failed to copy to clipboard', 'is-danger');
+                });
+            };
+        });
+    </script>
+}

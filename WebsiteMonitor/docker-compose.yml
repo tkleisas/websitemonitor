@@ -1,0 +1,46 @@
+version: '3.8'
+
+services:
+  websitemonitor:
+    image: websitemonitor:latest
+    container_name: websitemonitor
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_URLS=http://+:8080
+      - BASE_PATH=/monitor
+      - ConnectionStrings__DefaultConnection=Data Source=/app/data/WebsiteMonitor.db
+      # Override default admin credentials for production
+      - AppSettings__AdminUsername=admin
+      - AppSettings__AdminPassword=${ADMIN_PASSWORD:-ChangeMe!123}
+      # Session settings
+      - AppSettings__SessionTimeoutMinutes=30
+      # SMTP settings (configure as needed)
+      - SmtpSettings__Host=${SMTP_HOST:-smtp.gmail.com}
+      - SmtpSettings__Port=${SMTP_PORT:-587}
+      - SmtpSettings__EnableSsl=${SMTP_SSL:-true}
+      - SmtpSettings__Username=${SMTP_USERNAME:-}
+      - SmtpSettings__Password=${SMTP_PASSWORD:-}
+      - SmtpSettings__FromEmail=${SMTP_FROM_EMAIL:-noreply@websitemonitor.com}
+      - SmtpSettings__AdminEmail=${ADMIN_EMAIL:-admin@example.com}
+    volumes:
+      # Persist SQLite database
+      - websitemonitor-data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/Account/Login"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - websitemonitor-network
+
+volumes:
+  websitemonitor-data:
+    driver: local
+
+networks:
+  websitemonitor-network:
+    driver: bridge

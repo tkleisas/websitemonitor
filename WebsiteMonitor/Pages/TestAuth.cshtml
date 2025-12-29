@@ -1,0 +1,41 @@
+@page
+@using System.Security.Claims
+@model WebsiteMonitor.Pages.TestAuthModel
+@{
+    ViewData["Title"] = "Authentication Test";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title">Authentication Test</h1>
+                
+                <div class="content">
+                    <h3>User Information</h3>
+                    <ul>
+                        <li><strong>Is Authenticated:</strong> @User.Identity?.IsAuthenticated</li>
+                        <li><strong>Username:</strong> @User.Identity?.Name</li>
+                        <li><strong>User ID:</strong> @User.FindFirst(ClaimTypes.NameIdentifier)?.Value</li>
+                        <li><strong>Role:</strong> @User.FindFirst(ClaimTypes.Role)?.Value</li>
+                        <li><strong>Email:</strong> @User.FindFirst("Email")?.Value</li>
+                    </ul>
+                    
+                    <h3>Role Checks</h3>
+                    <ul>
+                        <li><strong>Is Admin:</strong> @User.IsInRole("Admin")</li>
+                        <li><strong>Is User:</strong> @User.IsInRole("User")</li>
+                    </ul>
+                    
+                    <h3>Authentication Type</h3>
+                    <p>@User.Identity?.AuthenticationType</p>
+                </div>
+                
+                <div class="buttons">
+                    <a href="/" class="button is-primary">Go Home</a>
+                    <a href="/Account/Logout" class="button is-light">Logout</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

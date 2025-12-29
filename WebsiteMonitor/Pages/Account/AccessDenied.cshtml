@@ -1,0 +1,47 @@
+@page
+@model WebsiteMonitor.Pages.Account.AccessDeniedModel
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box has-text-centered">
+                <h1 class="title has-text-danger">Access Denied</h1>
+                <div class="icon is-large has-text-danger mb-4">
+                    <i class="fas fa-ban fa-3x"></i>
+                </div>
+                <p class="subtitle">You do not have permission to access this resource.</p>
+                <p class="mb-4">Please contact an administrator if you believe this is an error.</p>
+                
+                <div class="buttons is-centered">
+                    <a href="/" class="button is-primary">
+                        <span class="icon">
+                            <i class="fas fa-home"></i>
+                        </span>
+                        <span>Go to Home</span>
+                    </a>
+                    <a href="/Account/Login" class="button is-light">
+                        <span class="icon">
+                            <i class="fas fa-sign-in-alt"></i>
+                        </span>
+                        <span>Login with different account</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') && !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    </script>
+}

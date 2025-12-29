@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en" x-data="{ mobileMenuOpen: false }">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="WebsiteMonitor - A modern website monitoring solution" />
+    <meta name="author" content="WebsiteMonitor" />
+    
+    <!-- CSRF token for AJAX requests -->
+    <meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqZbiuHE6wx3nxgn7Lq1Qf7-Lr_-IzouMlnj1HDAHpSbhW2uxLtHp_zWQL9R0k-W_dBsGGdlxCGmU8Buk6bu8NnmemNeej92aJGE_8xXXfbTvl7aE2JNUS6tqobUtOVHsrM" />
+    
+    <title>Login - WebsiteMonitor</title>
+    
+    <!-- Bulma CSS with local fallback -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
+    <noscript b-1ecnte1tra>
+        <link rel="stylesheet" href="/lib/bulma/css/bulma.min.css">
+    </noscript>
+    
+    <!-- Font Awesome with local fallback -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" 
+          integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" 
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <noscript b-1ecnte1tra>
+        <link rel="stylesheet" href="/lib/font-awesome/css/all.min.css">
+    </noscript>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/site.css?v=rIsO0mRziSw7yE45s06iew-A5Oszy5rX4uRSioi10qs" />
+    <link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" />
+    
+    <!-- Chart.js for dashboard with local fallback -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        if (typeof Chart === 'undefined') {
+            document.write('<script src="~/lib/chart.js/chart.umd.js"><\/script>');
+        }
+    </script>
+    
+    <!-- HTMX with local fallback -->
+    <script src="https://unpkg.com/htmx.org@1.9.12" 
+            integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" 
+            crossorigin="anonymous"></script>
+    <script>
+        if (typeof htmx === 'undefined') {
+            document.write('<script src="~/lib/htmx/htmx.min.js"><\/script>');
+        }
+    </script>
+    
+    <!-- Alpine.js with local fallback -->
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.10/dist/cdn.min.js"></script>
+    <noscript b-1ecnte1tra>
+        <script src="/lib/alpinejs/alpine.min.js"></script>
+    </noscript>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation">
+        <div b-1ecnte1tra class="container">
+            <div b-1ecnte1tra class="navbar-brand">
+                <a class="navbar-item" href="/">
+                    <i b-1ecnte1tra class="fas fa-globe mr-2"></i>
+                    <strong b-1ecnte1tra>WebsiteMonitor</strong>
+                </a>
+
+                <a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" 
+                   data-target="navbarBasicExample" 
+                   :class="{ 'is-active': mobileMenuOpen }"
+                   x-on:click="mobileMenuOpen = !mobileMenuOpen">
+                    <span b-1ecnte1tra aria-hidden="true"></span>
+                    <span b-1ecnte1tra aria-hidden="true"></span>
+                    <span b-1ecnte1tra aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu" :class="{ 'is-active': mobileMenuOpen }">
+                <div b-1ecnte1tra class="navbar-start">
+                    <a class="navbar-item" href="/">
+                        <i b-1ecnte1tra class="fas fa-home mr-2"></i>Home
+                    </a>
+                    <a class="navbar-item" href="/Dashboard">
+                        <i b-1ecnte1tra class="fas fa-tachometer-alt mr-2"></i>Dashboard
+                    </a>
+                    <a class="navbar-item" href="/Websites">
+                        <i b-1ecnte1tra class="fas fa-sitemap mr-2"></i>Websites
+                    </a>
+                    
+                    <!-- Admin Menu (shown conditionally based on role) -->
+                    <div b-1ecnte1tra class="navbar-item has-dropdown is-hoverable" x-show="$store.auth?.isAdmin">
+                        <a b-1ecnte1tra class="navbar-link">
+                            <i b-1ecnte1tra class="fas fa-cog mr-2"></i>Admin
+                        </a>
+                        <div b-1ecnte1tra class="navbar-dropdown">
+                            <a class="navbar-item" href="/Admin/Users">
+                                <i b-1ecnte1tra class="fas fa-users mr-2"></i>Users
+                            </a>
+                            <a class="navbar-item" href="/Admin/TestEmail">
+                                <i b-1ecnte1tra class="fas fa-envelope mr-2"></i>Test Email
+                            </a>
+                            <a class="navbar-item" href="/Admin/TestMonitoring">
+                                <i b-1ecnte1tra class="fas fa-vial mr-2"></i>Test Monitoring
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div b-1ecnte1tra class="navbar-end">
+                    <div b-1ecnte1tra class="navbar-item">
+                        <!-- Theme Toggle -->
+                        <div b-1ecnte1tra class="field" x-show="$store.auth?.isAuthenticated">
+                            <input b-1ecnte1tra id="theme-toggle" type="checkbox" name="theme-toggle" class="switch is-rounded is-info">
+                            <label b-1ecnte1tra for="theme-toggle">
+                                <i b-1ecnte1tra class="fas fa-moon"></i>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div b-1ecnte1tra class="navbar-item">
+                        <div b-1ecnte1tra class="buttons">
+                            <!-- Shown when not authenticated -->
+                            <a class="button is-light" x-show="!$store.auth?.isAuthenticated" href="/Account/Login">
+                                <i b-1ecnte1tra class="fas fa-sign-in-alt mr-2"></i>Log in
+                            </a>
+                            
+                            <!-- Shown when authenticated -->
+                            <div b-1ecnte1tra class="navbar-item has-dropdown is-hoverable" x-show="$store.auth?.isAuthenticated" x-data="dropdown">
+                                <a b-1ecnte1tra class="navbar-link">
+                                    <i b-1ecnte1tra class="fas fa-user-circle mr-2"></i>
+                                    <span b-1ecnte1tra x-text="$store.auth?.username || 'User'"></span>
+                                </a>
+                                <div b-1ecnte1tra class="navbar-dropdown">
+                                    <a class="navbar-item" href="/Account/Profile">
+                                        <i b-1ecnte1tra class="fas fa-user mr-2"></i>Profile
+                                    </a>
+                                    <a class="navbar-item" href="/Account/ChangePassword">
+                                        <i b-1ecnte1tra class="fas fa-key mr-2"></i>Change Password
+                                    </a>
+                                    <hr b-1ecnte1tra class="navbar-divider">
+                                    <a class="navbar-item" href="/Account/Logout">
+                                        <i b-1ecnte1tra class="fas fa-sign-out-alt mr-2"></i>Logout
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Notification Container -->
+    <div b-1ecnte1tra id="notification-container" class="notification-container"></div>
+
+    <!-- Main Content -->
+    <section b-1ecnte1tra class="section">
+        <div b-1ecnte1tra class="container">
+                <h1 b-1ecnte1tra class="title">Login</h1>
+            
+            
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title has-text-centered">Login</h1>
+                
+                <form method="post" action="/Account/Login">
+                    <div class="notification is-danger validation-summary-errors"><ul><li>An error occurred during login. Please try again.</li>
+</ul></div>
+                    
+                    <div class="field">
+                        <label class="label" for="Input_Username">Username</label>
+                        <div class="control has-icons-left">
+                            <input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="admin" />
+                            <span class="icon is-small is-left">
+                                <i class="fas fa-user"></i>
+                            </span>
+                        </div>
+                        <span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" for="Input_Password">Password</label>
+                        <div class="control has-icons-left">
+                            <input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" />
+                            <span class="icon is-small is-left">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                        </div>
+                        <span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <label class="checkbox">
+                                <input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" />
+                                Remember me
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <button type="submit" class="button is-primary is-fullwidth">Login</button>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control has-text-centered">
+                            <p class="is-size-7">
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            </p>
+                        </div>
+                    </div>
+                <input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqZbiuHE6wx3nxgn7Lq1Qf7-Lr_-IzouMlnj1HDAHpSbhW2uxLtHp_zWQL9R0k-W_dBsGGdlxCGmU8Buk6bu8NnmemNeej92aJGE_8xXXfbTvl7aE2JNUS6tqobUtOVHsrM" /><input name="Input.RememberMe" type="hidden" value="false" /></form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer b-1ecnte1tra class="footer">
+        <div b-1ecnte1tra class="content has-text-centered">
+            <p b-1ecnte1tra>
+                <strong b-1ecnte1tra>WebsiteMonitor</strong> &copy; 2025 - A website monitoring solution
+            </p>
+            <p b-1ecnte1tra>
+                <a href="/Privacy">Privacy Policy</a> | 
+                <a b-1ecnte1tra href="https://github.com/yourusername/websitemonitor" target="_blank">
+                    <i b-1ecnte1tra class="fab fa-github"></i> GitHub
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Custom JavaScript -->
+    <script src="/js/site.js?v=ZX5pAFcsW8AThcR5ObQQAB8wvorrFo1M7aiMrVnv-kE"></script>
+    
+    <!-- Auth Store for Alpine.js -->
+    <script>
+        document.addEventListener('alpine:init', () => {
+            Alpine.store('auth', {
+                isAuthenticated: false,
+                username: '' || '',
+                isAdmin: false,
+                
+                updateAuthState(isAuthenticated, username, isAdmin) {
+                    this.isAuthenticated = isAuthenticated;
+                    this.username = username;
+                    this.isAdmin = isAdmin;
+                }
+            });
+            
+            // Initialize dropdown component
+            Alpine.data('dropdown', () => ({
+                open: false,
+                toggle() {
+                    this.open = !this.open;
+                },
+                close() {
+                    this.open = false;
+                }
+            }));
+        });
+        
+        // Configure HTMX to include CSRF token in all requests
+        document.addEventListener('DOMContentLoaded', function() {
+            // Get CSRF token from meta tag
+            const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+            
+            // Configure HTMX to include CSRF token in all requests
+            if (csrfToken && typeof htmx !== 'undefined') {
+                document.body.addEventListener('htmx:configRequest', (event) => {
+                    event.detail.headers['RequestVerificationToken'] = csrfToken;
+                });
+            }
+        });
+    </script>
+
+    
+    <!-- Validation scripts removed as we're using HTMX/Alpine.js instead of jQuery -->
+<!-- If validation is needed, consider using Alpine.js or custom validation -->
+    
+    <script>
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') && !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    </script>
+
+</body>
+</html>

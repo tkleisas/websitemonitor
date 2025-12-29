@@ -1,0 +1,47 @@
+@page
+@model WebsiteMonitor.Pages.Account.LogoutModel
+@{
+    ViewData["Title"] = "Logout";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box has-text-centered">
+                <h1 class="title">Logging out...</h1>
+                <p class="subtitle">You are being logged out. Please wait.</p>
+                <div class="loader"></div>
+                
+                <form method="post" asp-antiforgery="true">
+                    <button type="submit" class="button is-primary mt-4">Click here if not redirected automatically</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-submit the form on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelector('form').submit();
+        });
+    </script>
+    
+    <style>
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 20px auto;
+        }
+        
+        @@keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+}

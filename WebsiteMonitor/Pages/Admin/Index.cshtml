@@ -1,0 +1,45 @@
+@page
+@model WebsiteMonitor.Pages.Admin.IndexModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title">Admin Dashboard</h1>
+                <p class="subtitle">Welcome to the admin area!</p>
+                
+                <div class="content">
+                    <p>This page is only accessible to users with the <strong>Admin</strong> role.</p>
+                    
+                    <div class="notification is-info">
+                        <p>You have successfully accessed the admin-only area.</p>
+                    </div>
+                    
+                    <h3 class="title is-4">Admin Functions</h3>
+                    
+                    <div class="buttons">
+                        <a href="/Admin/Users" class="button is-primary">
+                            <span class="icon"><i class="fas fa-users"></i></span>
+                            <span>Manage Users</span>
+                        </a>
+                        
+                        <a href="/Admin/TestEmail" class="button is-info">
+                            <span class="icon"><i class="fas fa-envelope"></i></span>
+                            <span>Test Email Notifications</span>
+                        </a>
+                    </div>
+                    
+                    <hr>
+                    
+                    <div class="buttons">
+                        <a href="/" class="button is-link">Go to Home</a>
+                        <a href="/Account/Logout" class="button is-light">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

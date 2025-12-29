@@ -1,0 +1,169 @@
+@page
+@model WebsiteMonitor.Pages.Account.ProfileModel
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title has-text-centered">My Profile</h1>
+                
+                @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+                {
+                    <div class="notification is-success" role="alert">
+                        <button class="delete" aria-label="Close notification"></button>
+                        @Model.SuccessMessage
+                    </div>
+                }
+                
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="notification is-danger" role="alert">
+                        <button class="delete" aria-label="Close notification"></button>
+                        @Model.ErrorMessage
+                    </div>
+                }
+                
+                @if (Model.CurrentUser != null)
+                {
+                    <div class="content mb-5">
+                        <div class="field">
+                            <label class="label">User ID</label>
+                            <div class="control">
+                                <input class="input" type="text" value="@Model.CurrentUser.Id" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Role</label>
+                            <div class="control">
+                                <div class="tags has-addons">
+                                    <span class="tag is-info">@Model.CurrentUser.Role</span>
+                                    @if (Model.CurrentUser.Role == "Admin")
+                                    {
+                                        <span class="tag is-success">Administrator</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="tag is-light">Regular User</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Account Created</label>
+                            <div class="control">
+                                <input class="input" type="text" value="@Model.CurrentUser.CreatedAt.ToString("yyyy-MM-dd HH:mm")" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Last Login</label>
+                            <div class="control">
+                                <input class="input" type="text" 
+                                       value="@(Model.CurrentUser.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "Never")" 
+                                       readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="field">
+                            <label class="label">Account Status</label>
+                            <div class="control">
+                                <div class="tags has-addons">
+                                    @if (Model.CurrentUser.IsActive)
+                                    {
+                                        <span class="tag is-success">Active</span>
+                                        <span class="tag is-light">Account is active</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="tag is-danger">Inactive</span>
+                                        <span class="tag is-light">Account is disabled</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+                
+                <h2 class="subtitle">Edit Profile Information</h2>
+                
+                <form method="post" asp-antiforgery="true">
+                    <div asp-validation-summary="ModelOnly" class="notification is-danger"></div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="Input.Username"></label>
+                        <div class="control has-icons-left">
+                            <input class="input" asp-for="Input.Username" placeholder="Enter your username" />
+                            <span class="icon is-small is-left">
+                                <i class="fas fa-user"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Input.Username" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="Input.Email"></label>
+                        <div class="control has-icons-left">
+                            <input class="input" asp-for="Input.Email" type="email" placeholder="Enter your email address" />
+                            <span class="icon is-small is-left">
+                                <i class="fas fa-envelope"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Input.Email" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <button type="submit" class="button is-primary is-fullwidth">Update Profile</button>
+                        </div>
+                    </div>
+                </form>
+                
+                <hr>
+                
+                <div class="buttons is-centered">
+                    <a href="/Account/ChangePassword" class="button is-info">
+                        <span class="icon">
+                            <i class="fas fa-key"></i>
+                        </span>
+                        <span>Change Password</span>
+                    </a>
+                    
+                    <a href="/" class="button is-light">
+                        <span class="icon">
+                            <i class="fas fa-home"></i>
+                        </span>
+                        <span>Back to Home</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') && !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+        
+        // Close notifications when delete button is clicked
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn => {
+                deleteBtn.addEventListener('click', () => {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+        });
+    </script>
+}

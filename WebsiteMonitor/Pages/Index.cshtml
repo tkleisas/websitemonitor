@@ -1,0 +1,141 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+    ViewData["Subtitle"] = "Website Monitoring Dashboard";
+}
+
+<div class="content">
+    <div class="notification is-info">
+        <button class="delete"></button>
+        <p><strong>Welcome to WebsiteMonitor!</strong></p>
+        <p>A modern website monitoring solution with real-time status tracking and notifications.</p>
+    </div>
+    
+    <div class="columns">
+        <div class="column">
+            <div class="card">
+                <div class="card-header">
+                    <p class="card-header-title">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Quick Stats
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="content">
+                        <div class="level">
+                            <div class="level-item has-text-centered">
+                                <div>
+                                    <p class="heading">Websites</p>
+                                    <p class="title">0</p>
+                                </div>
+                            </div>
+                            <div class="level-item has-text-centered">
+                                <div>
+                                    <p class="heading">Up</p>
+                                    <p class="title has-text-success">0</p>
+                                </div>
+                            </div>
+                            <div class="level-item has-text-centered">
+                                <div>
+                                    <p class="heading">Down</p>
+                                    <p class="title has-text-danger">0</p>
+                                </div>
+                            </div>
+                            <div class="level-item has-text-centered">
+                                <div>
+                                    <p class="heading">Unknown</p>
+                                    <p class="title has-text-warning">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column">
+            <div class="card">
+                <div class="card-header">
+                    <p class="card-header-title">
+                        <i class="fas fa-bell mr-2"></i>Recent Activity
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="content">
+                        <p>No recent activity. Start by adding websites to monitor.</p>
+                        <a class="button is-primary mt-3" asp-page="/Websites/Create">
+                            <i class="fas fa-plus mr-2"></i>Add Website
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="columns">
+        <div class="column">
+            <div class="card">
+                <div class="card-header">
+                    <p class="card-header-title">
+                        <i class="fas fa-rocket mr-2"></i>Getting Started
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="content">
+                        <ol>
+                            <li><strong>Add Websites</strong> - Click "Websites" in the navigation to add websites to monitor</li>
+                            <li><strong>Configure Monitoring</strong> - Set check intervals and methods for each website</li>
+                            <li><strong>View Dashboard</strong> - Check the dashboard for real-time status updates</li>
+                            <li><strong>Set Up Notifications</strong> - Configure email alerts for when websites go down</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column">
+            <div class="card">
+                <div class="card-header">
+                    <p class="card-header-title">
+                        <i class="fas fa-cogs mr-2"></i>Features
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="content">
+                        <ul>
+                            <li><i class="fas fa-check has-text-success mr-2"></i>Real-time website monitoring</li>
+                            <li><i class="fas fa-check has-text-success mr-2"></i>Email notifications</li>
+                            <li><i class="fas fa-check has-text-success mr-2"></i>User management with roles</li>
+                            <li><i class="fas fa-check has-text-success mr-2"></i>Response time tracking</li>
+                            <li><i class="fas fa-check has-text-success mr-2"></i>Uptime history and charts</li>
+                            <li><i class="fas fa-check has-text-success mr-2"></i>HTMX for dynamic updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification is-light">
+        <p><strong>Need help?</strong> Check out the <a asp-page="/UIFrameworkTest">UI Framework Test</a> page to see all UI components in action.</p>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add delete button functionality
+            document.querySelectorAll('.notification .delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.parentElement.remove();
+                });
+            });
+            
+            // Load stats if user is authenticated
+            if (Alpine.store('auth')?.isAuthenticated) {
+                // You can add HTMX calls here to load real stats
+                console.log('User is authenticated, loading stats...');
+            }
+        });
+    </script>
+}

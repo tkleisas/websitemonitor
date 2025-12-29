@@ -1,0 +1,180 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d9943ed8-ff1f-4e92-9b66-5215c932e968" name="tasos@MPRZ 2025-12-20 01:11:16" runUser="MPRZ\tasos" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-20T01:11:16.5240004+02:00" queuing="2025-12-20T01:11:16.5240009+02:00" start="2025-12-20T01:11:14.8080478+02:00" finish="2025-12-20T01:11:16.5324867+02:00" />
+  <TestSettings name="default" id="c0f22811-879e-4a07-9d84-01a90e9df57e">
+    <Deployment runDeploymentRoot="tasos_MPRZ_2025-12-20_01_11_16" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="0b877c20-3b59-49a6-b897-6c43a19b80ed" testId="0c706efa-457e-ed9e-ffff-1540856385b7" testName="WebsiteMonitor.Tests.SimpleIntegrationTests.WebsitesPage_ShouldRequireAuthentication" computerName="MPRZ" duration="00:00:00.0565688" startTime="2025-12-20T01:11:16.2896690+02:00" endTime="2025-12-20T01:11:16.3401949+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0b877c20-3b59-49a6-b897-6c43a19b80ed">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected response.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.SimpleIntegrationTests.WebsitesPage_ShouldRequireAuthentication() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\SimpleIntegrationTests.cs:line 75&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bad14470-0127-486e-82e1-5da89d4787bc" testId="72d033bc-59e4-7b6f-1c12-a4cbd79fedd0" testName="WebsiteMonitor.Tests.SimpleIntegrationTests.Login_WithValidAdminCredentials_ShouldWork" computerName="MPRZ" duration="00:00:00.0206878" startTime="2025-12-20T01:11:16.3470967+02:00" endTime="2025-12-20T01:11:16.3615858+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bad14470-0127-486e-82e1-5da89d4787bc">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected response.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.BadRequest {value: 400}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.SimpleIntegrationTests.Login_WithValidAdminCredentials_ShouldWork() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\SimpleIntegrationTests.cs:line 54&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="474130f5-ae67-4557-8917-95d9d7a94459" testId="df0ac994-cae6-72fe-0b66-51e6ccdade0c" testName="WebsiteMonitor.Tests.SimpleIntegrationTests.LoginPage_ShouldBeAccessible_WithoutAuthentication" computerName="MPRZ" duration="00:00:00.6306855" startTime="2025-12-20T01:11:15.6371977+02:00" endTime="2025-12-20T01:11:16.2777483+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="474130f5-ae67-4557-8917-95d9d7a94459" />
+    <UnitTestResult executionId="ad60d9c9-ef4e-41a2-a305-4e8ef2558580" testId="a893b01a-2ae4-0c4e-cf19-69fbbf2dd657" testName="WebsiteMonitor.Tests.SimpleIntegrationTests.AdminPages_ShouldRequireAdminRole" computerName="MPRZ" duration="00:00:00.0055491" startTime="2025-12-20T01:11:16.3693149+02:00" endTime="2025-12-20T01:11:16.3745732+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ad60d9c9-ef4e-41a2-a305-4e8ef2558580" />
+    <UnitTestResult executionId="233942cd-9ce4-4c57-8ede-3187a4738b3d" testId="6c5536e5-0479-50c4-12ce-14d0db2c305c" testName="WebsiteMonitor.Tests.SimpleIntegrationTests.Dashboard_ShouldRequireAuthentication" computerName="MPRZ" duration="00:00:00.0059612" startTime="2025-12-20T01:11:16.3627493+02:00" endTime="2025-12-20T01:11:16.3683882+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="233942cd-9ce4-4c57-8ede-3187a4738b3d">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected response.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.SimpleIntegrationTests.Dashboard_ShouldRequireAuthentication() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\SimpleIntegrationTests.cs:line 64&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WebsiteMonitor.Tests.SimpleIntegrationTests.Dashboard_ShouldRequireAuthentication" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="6c5536e5-0479-50c4-12ce-14d0db2c305c">
+      <Execution id="233942cd-9ce4-4c57-8ede-3187a4738b3d" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.SimpleIntegrationTests" name="Dashboard_ShouldRequireAuthentication" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.SimpleIntegrationTests.LoginPage_ShouldBeAccessible_WithoutAuthentication" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="df0ac994-cae6-72fe-0b66-51e6ccdade0c">
+      <Execution id="474130f5-ae67-4557-8917-95d9d7a94459" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.SimpleIntegrationTests" name="LoginPage_ShouldBeAccessible_WithoutAuthentication" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.SimpleIntegrationTests.WebsitesPage_ShouldRequireAuthentication" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="0c706efa-457e-ed9e-ffff-1540856385b7">
+      <Execution id="0b877c20-3b59-49a6-b897-6c43a19b80ed" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.SimpleIntegrationTests" name="WebsitesPage_ShouldRequireAuthentication" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.SimpleIntegrationTests.AdminPages_ShouldRequireAdminRole" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="a893b01a-2ae4-0c4e-cf19-69fbbf2dd657">
+      <Execution id="ad60d9c9-ef4e-41a2-a305-4e8ef2558580" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.SimpleIntegrationTests" name="AdminPages_ShouldRequireAdminRole" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.SimpleIntegrationTests.Login_WithValidAdminCredentials_ShouldWork" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="72d033bc-59e4-7b6f-1c12-a4cbd79fedd0">
+      <Execution id="bad14470-0127-486e-82e1-5da89d4787bc" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.SimpleIntegrationTests" name="Login_WithValidAdminCredentials_ShouldWork" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="0c706efa-457e-ed9e-ffff-1540856385b7" executionId="0b877c20-3b59-49a6-b897-6c43a19b80ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72d033bc-59e4-7b6f-1c12-a4cbd79fedd0" executionId="bad14470-0127-486e-82e1-5da89d4787bc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df0ac994-cae6-72fe-0b66-51e6ccdade0c" executionId="474130f5-ae67-4557-8917-95d9d7a94459" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a893b01a-2ae4-0c4e-cf19-69fbbf2dd657" executionId="ad60d9c9-ef4e-41a2-a305-4e8ef2558580" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6c5536e5-0479-50c4-12ce-14d0db2c305c" executionId="233942cd-9ce4-4c57-8ede-3187a4738b3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="5" executed="5" passed="2" failed="3" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)&#xD;
+[xUnit.net 00:00:00.11]   Discovering: WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.16]   Discovered:  WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.19]   Starting:    WebsiteMonitor.Tests&#xD;
+fail: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Error initializing database&#xD;
+      System.InvalidOperationException: Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Microsoft.EntityFrameworkCore.InMemory' have been registered in the service provider. Only a single database provider can be registered in a service provider. If possible, ensure that Entity Framework is managing its service provider by removing the call to 'UseInternalServiceProvider'. Otherwise, consider conditionally registering the database provider, or maintaining one service provider per database provider.&#xD;
+         at Microsoft.EntityFrameworkCore.Internal.DbContextServices.Initialize(IServiceProvider scopedProvider, DbContextOptions contextOptions, DbContext context)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure&lt;System.IServiceProvider&gt;.get_Instance()&#xD;
+         at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure&lt;System.IServiceProvider&gt;.get_Instance()&#xD;
+         at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)&#xD;
+         at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.MigrateAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)&#xD;
+         at WebsiteMonitor.Data.DbInitializer.InitializeAsync() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Data\DbInitializer.cs:line 34&#xD;
+Error initializing database: Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Microsoft.EntityFrameworkCore.InMemory' have been registered in the service provider. Only a single database provider can be registered in a service provider. If possible, ensure that Entity Framework is managing its service provider by removing the call to 'UseInternalServiceProvider'. Otherwise, consider conditionally registering the database provider, or maintaining one service provider per database provider.&#xD;
+info: WebsiteMonitor.Services.WebsiteMonitoringService[0]&#xD;
+      Website Monitoring Service started&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor&#xD;
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]&#xD;
+      Failed to determine the https port for redirect.&#xD;
+     Warning:&#xD;
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and&#xD;
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for&#xD;
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.&#xD;
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.&#xD;
+     A paid commercial license supports the development and continued increasing support of&#xD;
+     Fluent Assertions users under both commercial and community licenses. Help us&#xD;
+     keep Fluent Assertions at the forefront of unit testing.&#xD;
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/&#xD;
+[xUnit.net 00:00:00.93]       Expected response.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.&#xD;
+[xUnit.net 00:00:00.93]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:00.93]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:00.93]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\SimpleIntegrationTests.cs(75,0): at WebsiteMonitor.Tests.SimpleIntegrationTests.WebsitesPage_ShouldRequireAuthentication()&#xD;
+[xUnit.net 00:00:00.93]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.95]       Expected response.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.BadRequest {value: 400}.&#xD;
+[xUnit.net 00:00:00.95]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:00.95]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\SimpleIntegrationTests.cs(54,0): at WebsiteMonitor.Tests.SimpleIntegrationTests.Login_WithValidAdminCredentials_ShouldWork()&#xD;
+[xUnit.net 00:00:00.95]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.95]       Expected response.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.&#xD;
+[xUnit.net 00:00:00.95]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:00.95]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:00.95]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\SimpleIntegrationTests.cs(64,0): at WebsiteMonitor.Tests.SimpleIntegrationTests.Dashboard_ShouldRequireAuthentication()&#xD;
+[xUnit.net 00:00:00.95]         --- End of stack trace from previous location ---&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:00.97]   Finished:    WebsiteMonitor.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:11:16.3433550+02:00">
+        <Text>[xUnit.net 00:00:00.93]     WebsiteMonitor.Tests.SimpleIntegrationTests.WebsitesPage_ShouldRequireAuthentication [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:11:16.3620849+02:00">
+        <Text>[xUnit.net 00:00:00.95]     WebsiteMonitor.Tests.SimpleIntegrationTests.Login_WithValidAdminCredentials_ShouldWork [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:11:16.3688000+02:00">
+        <Text>[xUnit.net 00:00:00.95]     WebsiteMonitor.Tests.SimpleIntegrationTests.Dashboard_ShouldRequireAuthentication [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

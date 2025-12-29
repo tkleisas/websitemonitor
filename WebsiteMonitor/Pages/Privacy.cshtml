@@ -1,0 +1,103 @@
+@page
+@model PrivacyModel
+@{
+    ViewData["Title"] = "Privacy Policy";
+    ViewData["Subtitle"] = "How we handle your data";
+}
+
+<div class="content">
+    <div class="card">
+        <div class="card-header">
+            <p class="card-header-title">
+                <i class="fas fa-shield-alt mr-2"></i>Privacy Policy
+            </p>
+        </div>
+        <div class="card-content">
+            <div class="content">
+                <h3 class="title is-4">Data Collection and Usage</h3>
+                <p>WebsiteMonitor is committed to protecting your privacy. This policy explains how we collect, use, and safeguard your information.</p>
+                
+                <h4 class="title is-5 mt-4">Information We Collect</h4>
+                <ul>
+                    <li><strong>Account Information:</strong> Username, email address (for notifications), and encrypted password</li>
+                    <li><strong>Monitoring Data:</strong> Website URLs, check intervals, and monitoring results</li>
+                    <li><strong>Usage Data:</strong> Login timestamps, user actions, and preferences</li>
+                    <li><strong>Technical Data:</strong> IP addresses, browser type, and device information</li>
+                </ul>
+                
+                <h4 class="title is-5 mt-4">How We Use Your Information</h4>
+                <ul>
+                    <li>To provide website monitoring services</li>
+                    <li>To send email notifications when websites go down</li>
+                    <li>To improve our service and user experience</li>
+                    <li>To ensure system security and prevent abuse</li>
+                    <li>To comply with legal obligations</li>
+                </ul>
+                
+                <h4 class="title is-5 mt-4">Data Security</h4>
+                <p>We implement appropriate security measures to protect your data:</p>
+                <ul>
+                    <li>Passwords are hashed using BCrypt</li>
+                    <li>Data is encrypted in transit using HTTPS</li>
+                    <li>Regular security audits and updates</li>
+                    <li>Access controls and authentication</li>
+                </ul>
+                
+                <h4 class="title is-5 mt-4">Data Retention</h4>
+                <p>We retain your data only as long as necessary:</p>
+                <ul>
+                    <li>Account data: Until account deletion</li>
+                    <li>Monitoring data: 90 days for regular users, 180 days for admin users</li>
+                    <li>Log data: 30 days for security purposes</li>
+                </ul>
+                
+                <h4 class="title is-5 mt-4">Your Rights</h4>
+                <p>You have the right to:</p>
+                <ul>
+                    <li>Access your personal data</li>
+                    <li>Correct inaccurate data</li>
+                    <li>Request deletion of your data</li>
+                    <li>Export your data in a portable format</li>
+                    <li>Opt-out of non-essential communications</li>
+                </ul>
+                
+                <h4 class="title is-5 mt-4">Third-Party Services</h4>
+                <p>We use the following third-party services:</p>
+                <ul>
+                    <li><strong>Email Service Providers:</strong> For sending notifications (configured in appsettings.json)</li>
+                    <li><strong>CDN Providers:</strong> For delivering UI framework assets (Bulma, Font Awesome, HTMX, Alpine.js)</li>
+                </ul>
+                
+                <h4 class="title is-5 mt-4">Cookies</h4>
+                <p>We use cookies for:</p>
+                <ul>
+                    <li>Authentication sessions</li>
+                    <li>Remembering user preferences</li>
+                    <li>Security protection (CSRF tokens)</li>
+                </ul>
+                
+                <div class="notification is-info mt-4">
+                    <button class="delete"></button>
+                    <p><strong>Note:</strong> This privacy policy may be updated periodically. We will notify users of any significant changes.</p>
+                </div>
+                
+                <div class="notification is-light mt-4">
+                    <p><strong>Contact:</strong> For privacy-related questions, please contact your system administrator.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add delete button functionality
+            document.querySelectorAll('.notification .delete').forEach(button => {
+                button.addEventListener('click', function() {
+                    this.parentElement.remove();
+                });
+            });
+        });
+    </script>
+}

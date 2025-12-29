@@ -1,0 +1,122 @@
+@page
+@model WebsiteMonitor.Pages.AuthorizationTestModel
+@{
+    ViewData["Title"] = "Authorization Test";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title">Authorization System Test</h1>
+                <p class="subtitle">This page demonstrates the role-based authorization system</p>
+                
+                <div class="content">
+                    <h2>Current User Information</h2>
+                    <table class="table is-fullwidth">
+                        <tbody>
+                            <tr>
+                                <th>Username</th>
+                                <td>@Model.CurrentUsername</td>
+                            </tr>
+                            <tr>
+                                <th>Role</th>
+                                <td>
+                                    <span class="tag @(Model.IsAdmin ? "is-danger" : "is-info")">
+                                        @Model.CurrentRole
+                                    </span>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>User ID</th>
+                                <td>@Model.CurrentUserId</td>
+                            </tr>
+                            <tr>
+                                <th>Is Authenticated</th>
+                                <td>
+                                    <span class="tag @(Model.IsAuthenticated ? "is-success" : "is-danger")">
+                                        @Model.IsAuthenticated
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <h2>Role-Based Access Test</h2>
+                    <div class="notification is-info">
+                        <p>This section shows what each role can access:</p>
+                    </div>
+
+                    <div class="columns">
+                        <div class="column">
+                            <div class="card">
+                                <div class="card-header">
+                                    <p class="card-header-title">Admin Role</p>
+                                </div>
+                                <div class="card-content">
+                                    <div class="content">
+                                        <ul>
+                                            <li>✅ Access all websites</li>
+                                            <li>✅ Manage all users</li>
+                                            <li>✅ View admin dashboard</li>
+                                            <li>✅ Access system settings</li>
+                                            <li>✅ Create/Edit/Delete any website</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column">
+                            <div class="card">
+                                <div class="card-header">
+                                    <p class="card-header-title">User Role</p>
+                                </div>
+                                <div class="card-content">
+                                    <div class="content">
+                                        <ul>
+                                            <li>✅ Access own websites only</li>
+                                            <li>❌ Cannot manage other users</li>
+                                            <li>❌ Cannot view admin dashboard</li>
+                                            <li>❌ Cannot access system settings</li>
+                                            <li>✅ Create/Edit/Delete own websites</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h2>Authorization Test Results</h2>
+                    <div class="notification @(Model.CanAccessAdminPanel ? "is-success" : "is-warning")">
+                        <p>
+                            <strong>Admin Panel Access:</strong> 
+                            @(Model.CanAccessAdminPanel ? "✅ Allowed" : "❌ Denied")
+                        </p>
+                    </div>
+                    <div class="notification is-success">
+                        <p>
+                            <strong>User Management (Self):</strong> 
+                            ✅ Allowed (users can always manage their own account)
+                        </p>
+                    </div>
+
+                    <h2>Available Roles in System</h2>
+                    <div class="tags">
+                        @foreach (var role in Model.AvailableRoles)
+                        {
+                            <span class="tag is-medium @(role == "Admin" ? "is-danger" : "is-info")">@role</span>
+                        }
+                    </div>
+
+                    <div class="mt-5">
+                        <a href="/" class="button is-link">Back to Dashboard</a>
+                        @if (Model.IsAdmin)
+                        {
+                            <a href="/Admin/Users" class="button is-danger ml-2">Manage Users</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

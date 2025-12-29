@@ -1,0 +1,219 @@
+@page
+@model WebsiteMonitor.Pages.UIFrameworkTestModel
+@{
+    ViewData["Title"] = "UI Framework Test";
+    ViewData["Subtitle"] = "Testing Bulma, Font Awesome, HTMX, and Alpine.js integration";
+}
+
+<div class="container">
+    <div class="columns">
+        <div class="column">
+            <div class="card">
+                <div class="card-header">
+                    <p class="card-header-title">
+                        <i class="fas fa-check-circle mr-2"></i> UI Framework Test Page
+                    </p>
+                </div>
+                <div class="card-content">
+                    <div class="content">
+                        <h3 class="title is-4">Framework Status</h3>
+                        
+                        <div class="notification is-success">
+                            <button class="delete" onclick="this.parentElement.remove()"></button>
+                            <strong>Bulma CSS</strong> is working correctly!
+                            <i class="fas fa-check ml-2"></i>
+                        </div>
+                        
+                        <div class="notification is-info">
+                            <button class="delete" onclick="this.parentElement.remove()"></button>
+                            <strong>Font Awesome</strong> icons are displaying!
+                            <i class="fas fa-icons ml-2"></i>
+                        </div>
+                        
+                        <div class="notification is-warning">
+                            <button class="delete" onclick="this.parentElement.remove()"></button>
+                            <strong>Alpine.js</strong> interactive components:
+                            <i class="fas fa-code ml-2"></i>
+                        </div>
+                        
+                        <div class="notification is-danger">
+                            <button class="delete" onclick="this.parentElement.remove()"></button>
+                            <strong>HTMX</strong> dynamic content loading:
+                            <i class="fas fa-sync-alt ml-2"></i>
+                        </div>
+                        
+                        <hr>
+                        
+                        <h4 class="title is-5">Test Components</h4>
+                        
+                        <!-- Alpine.js Test -->
+                        <div class="box" x-data="{ count: 0 }">
+                            <h5 class="title is-6">Alpine.js Counter</h5>
+                            <p class="mb-3">Click the button to increment the counter:</p>
+                            <button class="button is-primary" x-on:click="count++">
+                                <i class="fas fa-plus mr-2"></i>
+                                Count: <span x-text="count"></span>
+                            </button>
+                            <button class="button is-light ml-2" x-on:click="count = 0">
+                                <i class="fas fa-redo mr-2"></i>Reset
+                            </button>
+                        </div>
+                        
+                        <!-- HTMX Test -->
+                        <div class="box">
+                            <h5 class="title is-6">HTMX Content Loading</h5>
+                            <p class="mb-3">Click to load content dynamically:</p>
+                            <button class="button is-info"
+                                    hx-get="/_UIFrameworkTestPartial"
+                                    hx-target="#htmx-result"
+                                    hx-indicator="#htmx-loading">
+                                <i class="fas fa-download mr-2"></i>Load Content
+                            </button>
+                            <div class="htmx-indicator mt-2" id="htmx-loading">
+                                <div class="spinner"></div>
+                            </div>
+                            <div id="htmx-result" class="mt-3"></div>
+                        </div>
+                        
+                        <!-- Bulma Components Test -->
+                        <div class="box">
+                            <h5 class="title is-6">Bulma Components</h5>
+                            
+                            <div class="field">
+                                <label class="label">Input Field</label>
+                                <div class="control has-icons-left">
+                                    <input class="input" type="text" placeholder="Type something...">
+                                    <span class="icon is-small is-left">
+                                        <i class="fas fa-user"></i>
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="field">
+                                <label class="label">Select Dropdown</label>
+                                <div class="control">
+                                    <div class="select is-fullwidth">
+                                        <select>
+                                            <option>Option 1</option>
+                                            <option>Option 2</option>
+                                            <option>Option 3</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="field">
+                                <label class="label">Checkboxes</label>
+                                <div class="control">
+                                    <label class="checkbox">
+                                        <input type="checkbox">
+                                        Checkbox 1
+                                    </label>
+                                    <label class="checkbox ml-3">
+                                        <input type="checkbox">
+                                        Checkbox 2
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="field">
+                                <label class="label">Radio Buttons</label>
+                                <div class="control">
+                                    <label class="radio">
+                                        <input type="radio" name="radio">
+                                        Radio 1
+                                    </label>
+                                    <label class="radio ml-3">
+                                        <input type="radio" name="radio">
+                                        Radio 2
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="field">
+                                <div class="control">
+                                    <button class="button is-primary" onclick="showNotification('Button clicked!', 'is-success')">
+                                        <i class="fas fa-check mr-2"></i>Test Button
+                                    </button>
+                                    <button class="button is-danger ml-2" onclick="showNotification('Error notification!', 'is-danger')">
+                                        <i class="fas fa-exclamation-triangle mr-2"></i>Error Test
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Responsive Grid Test -->
+                        <div class="box">
+                            <h5 class="title is-6">Responsive Grid</h5>
+                            <div class="columns is-multiline">
+                                <div class="column is-12-mobile is-6-tablet is-4-desktop">
+                                    <div class="notification is-primary">
+                                        <i class="fas fa-mobile-alt mr-2"></i>Mobile 12
+                                    </div>
+                                </div>
+                                <div class="column is-12-mobile is-6-tablet is-4-desktop">
+                                    <div class="notification is-link">
+                                        <i class="fas fa-tablet-alt mr-2"></i>Tablet 6
+                                    </div>
+                                </div>
+                                <div class="column is-12-mobile is-12-tablet is-4-desktop">
+                                    <div class="notification is-info">
+                                        <i class="fas fa-desktop mr-2"></i>Desktop 4
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- JavaScript Test -->
+                        <div class="box">
+                            <h5 class="title is-6">JavaScript Functions</h5>
+                            <div class="buttons">
+                                <button class="button is-success" onclick="showNotification('Success notification!', 'is-success')">
+                                    <i class="fas fa-bell mr-2"></i>Show Notification
+                                </button>
+                                <button class="button is-warning" onclick="copyToClipboard('Test text copied!')">
+                                    <i class="fas fa-copy mr-2"></i>Copy to Clipboard
+                                </button>
+                                <button class="button is-info" onclick="alert('Current time: ' + new Date().toLocaleTimeString())">
+                                    <i class="fas fa-clock mr-2"></i>Show Time
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <footer class="card-footer">
+                    <a href="/" class="card-footer-item">
+                        <i class="fas fa-home mr-2"></i>Back to Home
+                    </a>
+                    <a href="/Dashboard" class="card-footer-item">
+                        <i class="fas fa-tachometer-alt mr-2"></i>Go to Dashboard
+                    </a>
+                </footer>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Test HTMX functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('UI Framework Test page loaded');
+            
+            // Test Alpine.js store
+            if (typeof Alpine !== 'undefined' && Alpine.store('auth')) {
+                console.log('Alpine.js auth store:', Alpine.store('auth'));
+            }
+            
+            // Test HTMX
+            if (typeof htmx !== 'undefined') {
+                console.log('HTMX loaded successfully');
+            }
+            
+            // Show welcome notification
+            setTimeout(() => {
+                showNotification('UI Framework Test page loaded successfully!', 'is-info');
+            }, 1000);
+        });
+    </script>
+}

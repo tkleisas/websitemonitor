@@ -1,0 +1,97 @@
+@model WebsiteMonitor.Pages.DashboardModel.DashboardStats
+
+<div class="columns">
+    <div class="column">
+        <div class="card has-text-centered">
+            <div class="card-content">
+                <p class="title is-2">@Model.TotalWebsites</p>
+                <p class="subtitle is-6">
+                    <i class="fas fa-globe mr-2"></i>
+                    Total Websites
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="column">
+        <div class="card has-text-centered">
+            <div class="card-content">
+                <p class="title is-2 has-text-success">@Model.UpWebsites</p>
+                <p class="subtitle is-6">
+                    <i class="fas fa-check-circle mr-2 has-text-success"></i>
+                    Up
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="column">
+        <div class="card has-text-centered">
+            <div class="card-content">
+                <p class="title is-2 has-text-danger">@Model.DownWebsites</p>
+                <p class="subtitle is-6">
+                    <i class="fas fa-times-circle mr-2 has-text-danger"></i>
+                    Down
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="column">
+        <div class="card has-text-centered">
+            <div class="card-content">
+                <p class="title is-2 has-text-warning">@Model.UnknownWebsites</p>
+                <p class="subtitle is-6">
+                    <i class="fas fa-question-circle mr-2 has-text-warning"></i>
+                    Unknown
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="columns mt-4">
+    <div class="column">
+        <div class="card">
+            <div class="card-content">
+                <div class="level">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <div>
+                                <p class="title is-4">
+                                    @Model.UptimePercentage.ToString("F1")%
+                                </p>
+                                <p class="subtitle is-6">
+                                    <i class="fas fa-chart-line mr-2"></i>
+                                    Uptime
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="column">
+        <div class="card">
+            <div class="card-content">
+                <div class="level">
+                    <div class="level-left">
+                        <div class="level-item">
+                            <div>
+                                <p class="title is-4">
+                                    @Model.AverageResponseTime.ToString("F0") ms
+                                </p>
+                                <p class="subtitle is-6">
+                                    <i class="fas fa-tachometer-alt mr-2"></i>
+                                    Avg Response Time
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

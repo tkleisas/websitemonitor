@@ -1,0 +1,376 @@
+@page
+@model WebsiteMonitor.Pages.Admin.UsersModel
+@{
+    ViewData["Title"] = "User Management";
+}
+
+<div class="container">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <h1 class="title">User Management</h1>
+            </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <a asp-page="Create" class="button is-primary">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Create New User
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="notification is-success" id="success-notification">
+            <button class="delete"></button>
+            @TempData["SuccessMessage"]
+        </div>
+    }
+    
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="notification is-danger" id="error-notification">
+            <button class="delete"></button>
+            @TempData["ErrorMessage"]
+        </div>
+    }
+    
+    <!-- Statistics Cards -->
+    @if (Model.Statistics != null)
+    {
+        <div class="columns mb-5">
+            <div class="column">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="heading">Total Users</p>
+                                        <p class="title">@Model.Statistics.TotalUsers</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="level-right">
+                                <div class="level-item">
+                                    <span class="icon is-large has-text-info">
+                                        <i class="fas fa-users fa-2x"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="heading">Active Users</p>
+                                        <p class="title">@Model.Statistics.ActiveUsers</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="level-right">
+                                <div class="level-item">
+                                    <span class="icon is-large has-text-success">
+                                        <i class="fas fa-user-check fa-2x"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="heading">Admins</p>
+                                        <p class="title">@Model.Statistics.AdminUsers</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="level-right">
+                                <div class="level-item">
+                                    <span class="icon is-large has-text-danger">
+                                        <i class="fas fa-user-shield fa-2x"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="column">
+                <div class="card">
+                    <div class="card-content">
+                        <div class="level">
+                            <div class="level-left">
+                                <div class="level-item">
+                                    <div>
+                                        <p class="heading">Recent (30 days)</p>
+                                        <p class="title">@Model.Statistics.RecentUsers</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="level-right">
+                                <div class="level-item">
+                                    <span class="icon is-large has-text-warning">
+                                        <i class="fas fa-user-plus fa-2x"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    
+    <div class="box">
+        <h2 class="subtitle">Existing Users</h2>
+        
+        @if (Model.Users.Any())
+        {
+            <div class="table-container">
+                <table class="table is-striped is-fullwidth">
+                    <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Created</th>
+                            <th>Last Login</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        @foreach (var user in Model.Users)
+                        {
+                            <tr id="user-row-@user.Id">
+                                <td>@user.Username</td>
+                                <td>@user.Email</td>
+                                <td>
+                                    <span class="tag @(user.Role == "Admin" ? "is-danger" : "is-info")">
+                                        @user.Role
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="tag @(user.IsActive ? "is-success" : "is-danger")">
+                                        @(user.IsActive ? "Active" : "Inactive")
+                                    </span>
+                                </td>
+                                <td>@user.CreatedAt.ToString("yyyy-MM-dd")</td>
+                                <td>@(user.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "Never")</td>
+                                <td>
+                                    <div class="buttons are-small">
+                                        <a asp-page="Edit" asp-route-id="@user.Id" class="button is-info is-light" title="Edit">
+                                            <i class="fas fa-edit"></i>
+                                        </a>
+                                        <button type="button" class="button is-danger is-light delete-user-btn"
+                                                data-user-id="@user.Id" 
+                                                data-user-name="@user.Username"
+                                                @(Model.CurrentUserId == user.Id ? "disabled" : "")
+                                                title="@(Model.CurrentUserId == user.Id ? "Cannot delete your own account" : "Delete")">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="notification is-warning">
+                No users found.
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal" id="delete-modal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">Confirm Delete</p>
+            <button class="delete" aria-label="close" onclick="closeDeleteModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <p>Are you sure you want to delete user <strong id="delete-user-name"></strong>?</p>
+            <p class="has-text-danger mt-3">
+                <strong>Warning:</strong> This action cannot be undone. All websites owned by this user will also be deleted.
+            </p>
+        </section>
+        <footer class="modal-card-foot">
+            <button class="button is-danger" id="confirm-delete-btn">Delete</button>
+            <button class="button" onclick="closeDeleteModal()">Cancel</button>
+        </footer>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://unpkg.com/htmx.org@1.9.12" integrity="sha384-D1Kt99CQMDuVetoL1lrYwg5t+9QdHe7NLX/SoJYkXDFfX37iInKRy5xLSi8nO7UC" crossorigin="anonymous"></script>
+    
+    <script>
+        // Auto-dismiss notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+                const $notification = $delete.parentNode;
+                
+                $delete.addEventListener('click', () => {
+                    $notification.parentNode.removeChild($notification);
+                });
+            });
+            
+            // Auto-hide notifications after 5 seconds
+            setTimeout(() => {
+                const notifications = document.querySelectorAll('.notification');
+                notifications.forEach(notification => {
+                    notification.style.transition = 'opacity 0.5s';
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 500);
+                });
+            }, 5000);
+            
+            // Set up delete buttons
+            document.querySelectorAll('.delete-user-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const userId = this.getAttribute('data-user-id');
+                    const userName = this.getAttribute('data-user-name');
+                    openDeleteModal(userId, userName);
+                });
+            });
+        });
+        
+        let userToDeleteId = null;
+        
+        function openDeleteModal(userId, userName) {
+            userToDeleteId = userId;
+            document.getElementById('delete-user-name').textContent = userName;
+            document.getElementById('delete-modal').classList.add('is-active');
+        }
+        
+        function closeDeleteModal() {
+            userToDeleteId = null;
+            document.getElementById('delete-modal').classList.remove('is-active');
+        }
+        
+        // Set up confirm delete button
+        document.getElementById('confirm-delete-btn').addEventListener('click', function() {
+            if (!userToDeleteId) return;
+            
+            const button = this;
+            const originalText = button.textContent;
+            button.classList.add('is-loading');
+            button.disabled = true;
+            button.textContent = 'Deleting...';
+            
+            // Use HTMX to delete the user
+            htmx.ajax('POST', `?handler=Delete&id=${userToDeleteId}`, {
+                target: '#users-table-body',
+                swap: 'innerHTML',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest'
+                }
+            }).then(() => {
+                // Remove the row from the table
+                const row = document.getElementById(`user-row-${userToDeleteId}`);
+                if (row) {
+                    row.style.transition = 'opacity 0.5s';
+                    row.style.opacity = '0';
+                    setTimeout(() => {
+                        row.parentNode.removeChild(row);
+                    }, 500);
+                }
+                
+                // Show success notification
+                showNotification(`User deleted successfully.`, 'success');
+                
+                // Close modal
+                closeDeleteModal();
+            }).catch(error => {
+                console.error('Error deleting user:', error);
+                showNotification('Error deleting user. Please try again.', 'error');
+            }).finally(() => {
+                button.classList.remove('is-loading');
+                button.disabled = false;
+                button.textContent = originalText;
+            });
+        });
+        
+        function showNotification(message, type) {
+            // Remove existing notifications
+            const existingNotifications = document.querySelectorAll('.notification:not(#success-notification):not(#error-notification)');
+            existingNotifications.forEach(notification => {
+                if (notification.parentNode) {
+                    notification.parentNode.removeChild(notification);
+                }
+            });
+            
+            // Create new notification
+            const notification = document.createElement('div');
+            notification.className = 'notification is-' + (type === 'success' ? 'success' : 'danger');
+            
+            // Create delete button
+            const deleteButton = document.createElement('button');
+            deleteButton.className = 'delete';
+            notification.appendChild(deleteButton);
+            
+            // Add message text safely (no HTML)
+            notification.appendChild(document.createTextNode(message));
+            
+            // Add to page
+            const container = document.querySelector('.container');
+            container.insertBefore(notification, container.firstChild);
+            
+            // Add click handler to delete button
+            deleteButton.addEventListener('click', () => {
+                notification.parentNode.removeChild(notification);
+            });
+            
+            // Auto-remove after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.style.transition = 'opacity 0.5s';
+                    notification.style.opacity = '0';
+                    setTimeout(() => {
+                        if (notification.parentNode) {
+                            notification.parentNode.removeChild(notification);
+                        }
+                    }, 500);
+                }
+            }, 5000);
+        }
+        
+        // Handle HTMX responses
+        document.body.addEventListener('htmx:beforeSwap', function(evt) {
+            // If we get a redirect response (like after delete), don't swap
+            if (evt.detail.xhr.status === 302 || evt.detail.xhr.status === 303) {
+                evt.detail.shouldSwap = false;
+                // Reload the page to show updated data
+                window.location.reload();
+            }
+        });
+    </script>
+}

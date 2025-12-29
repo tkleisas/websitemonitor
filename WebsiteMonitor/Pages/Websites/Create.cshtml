@@ -1,0 +1,169 @@
+@page
+@model WebsiteMonitor.Pages.Websites.CreateModel
+@{
+    ViewData["Title"] = "Add Website";
+}
+
+<div class="columns is-centered">
+    <div class="column is-half">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-title">
+                    <h2 class="title is-4">Add New Website</h2>
+                </div>
+            </div>
+            <div class="card-content">
+                <form method="post" asp-antiforgery="true">
+                    <div class="field">
+                        <label class="label" asp-for="Website.Name"></label>
+                        <div class="control">
+                            <input class="input" asp-for="Website.Name" placeholder="e.g., Google Homepage" />
+                        </div>
+                        <span class="help is-danger" asp-validation-for="Website.Name"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" asp-for="Website.Url"></label>
+                        <div class="control">
+                            <input class="input" asp-for="Website.Url" placeholder="https://example.com" />
+                        </div>
+                        <span class="help is-danger" asp-validation-for="Website.Url"></span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" asp-for="Website.Method"></label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select asp-for="Website.Method">
+                                    <option value="GET">GET</option>
+                                    <option value="HEAD">HEAD</option>
+                                </select>
+                            </div>
+                        </div>
+                        <span class="help">GET downloads the full page, HEAD only checks headers (faster)</span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" asp-for="Website.CheckIntervalMinutes"></label>
+                        <div class="control">
+                            <div class="select is-fullwidth">
+                                <select asp-for="Website.CheckIntervalMinutes">
+                                    <option value="1">1 minute</option>
+                                    <option value="5" selected>5 minutes</option>
+                                    <option value="10">10 minutes</option>
+                                    <option value="15">15 minutes</option>
+                                    <option value="30">30 minutes</option>
+                                    <option value="60">1 hour</option>
+                                    <option value="120">2 hours</option>
+                                    <option value="360">6 hours</option>
+                                    <option value="720">12 hours</option>
+                                    <option value="1440">24 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                        <span class="help">How often to check this website</span>
+                    </div>
+
+                    <div class="field">
+                        <label class="label" asp-for="Website.Headers"></label>
+                        <div class="control">
+                            <textarea class="textarea" asp-for="Website.Headers" 
+                                      placeholder='{"User-Agent": "WebsiteMonitor/1.0", "Accept": "text/html"}' 
+                                      rows="3"></textarea>
+                        </div>
+                        <span class="help">Optional JSON headers to send with the request</span>
+                        <div class="help">
+                            <button type="button" class="button is-small is-text" onclick="insertExampleHeaders()">
+                                <i class="fas fa-magic mr-1"></i>Insert example
+                            </button>
+                            <button type="button" class="button is-small is-text" onclick="validateJson()">
+                                <i class="fas fa-check mr-1"></i>Validate JSON
+                            </button>
+                        </div>
+                        <div id="json-validation-result" class="help" style="display: none;"></div>
+                    </div>
+
+                    <div class="field">
+                        <div class="control">
+                            <label class="checkbox">
+                                <input type="checkbox" asp-for="Website.IsActive" checked />
+                                Active monitoring
+                            </label>
+                        </div>
+                        <span class="help">Uncheck to temporarily pause monitoring</span>
+                    </div>
+
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <button type="submit" class="button is-primary">
+                                <i class="fas fa-save mr-2"></i>
+                                Save Website
+                            </button>
+                        </div>
+                        <div class="control">
+                            <a asp-page="Index" class="button is-light">
+                                <i class="fas fa-times mr-2"></i>
+                                Cancel
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        function insertExampleHeaders() {
+            const example = {
+                "User-Agent": "WebsiteMonitor/1.0",
+                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-US,en;q=0.5",
+                "Accept-Encoding": "gzip, deflate",
+                "Connection": "keep-alive"
+            };
+            document.querySelector('textarea[name="Website.Headers"]').value = JSON.stringify(example, null, 2);
+            showJsonValidationResult('Example headers inserted!', 'is-success');
+        }
+        
+        function validateJson() {
+            const textarea = document.querySelector('textarea[name="Website.Headers"]');
+            const value = textarea.value.trim();
+            
+            if (!value) {
+                showJsonValidationResult('Headers field is empty (optional)', 'is-info');
+                return;
+            }
+            
+            try {
+                const parsed = JSON.parse(value);
+                showJsonValidationResult('✓ Valid JSON', 'is-success');
+            } catch (error) {
+                showJsonValidationResult('✗ Invalid JSON: ' + error.message, 'is-danger');
+            }
+        }
+        
+        function showJsonValidationResult(message, className) {
+            const resultDiv = document.getElementById('json-validation-result');
+            resultDiv.textContent = message;
+            resultDiv.className = 'help ' + className;
+            resultDiv.style.display = 'block';
+            
+            // Auto-hide after 5 seconds
+            setTimeout(() => {
+                resultDiv.style.display = 'none';
+            }, 5000);
+        }
+        
+        // Auto-validate JSON when user leaves the textarea
+        document.addEventListener('DOMContentLoaded', function() {
+            const headersTextarea = document.querySelector('textarea[name="Website.Headers"]');
+            if (headersTextarea) {
+                headersTextarea.addEventListener('blur', validateJson);
+            }
+        });
+    </script>
+}

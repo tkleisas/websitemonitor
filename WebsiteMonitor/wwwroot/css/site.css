@@ -1,0 +1,770 @@
+/* Custom styles for WebsiteMonitor with Bulma */
+
+/* Global styles */
+:root {
+    --primary-color: #00d1b2;
+    --secondary-color: #3273dc;
+    --success-color: #23d160;
+    --danger-color: #ff3860;
+    --warning-color: #ffdd57;
+    --info-color: #209cee;
+}
+
+html {
+    scroll-behavior: smooth;
+    height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Main content section should grow to fill available space */
+section.section {
+    flex: 1 0 auto;
+    overflow: visible;
+}
+
+/* Ensure container doesn't clip content */
+.container {
+    overflow: visible;
+}
+
+/* Footer - override any absolute positioning with !important */
+footer.footer,
+.footer {
+    flex-shrink: 0;
+    margin-top: auto;
+    position: relative !important;
+    bottom: auto !important;
+    width: 100% !important;
+    white-space: normal !important;
+    line-height: normal !important;
+}
+
+/* Dark theme support */
+.dark-theme {
+    background-color: #121212;
+    color: #f5f5f5;
+}
+
+.dark-theme .card {
+    background-color: #1e1e1e;
+    color: #f5f5f5;
+}
+
+.dark-theme .navbar {
+    background-color: #1a1a1a;
+}
+
+.dark-theme .footer {
+    background-color: #1a1a1a;
+    color: #f5f5f5;
+}
+
+/* Card styles - ensure no clipping */
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border-radius: 6px;
+    overflow: visible;
+    height: auto;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background-color: #f5f5f5;
+    border-radius: 6px 6px 0 0;
+}
+
+.card-content {
+    overflow: visible;
+}
+
+.dark-theme .card-header {
+    background-color: #2a2a2a;
+}
+
+/* Ensure columns don't clip content */
+.columns {
+    overflow: visible;
+}
+
+.column {
+    overflow: visible;
+}
+
+/* Content wrapper */
+.content {
+    overflow: visible;
+}
+
+/* Status indicators */
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-up {
+    background-color: var(--success-color);
+}
+
+.status-down {
+    background-color: var(--danger-color);
+}
+
+.status-unknown {
+    background-color: var(--warning-color);
+}
+
+/* Loading spinner */
+.spinner {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 20px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Notification styles */
+.notification {
+    animation: slideIn 0.3s ease;
+    margin-bottom: 10px;
+    border-radius: 4px;
+    overflow: visible;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Notification container */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+    width: 100%;
+}
+
+/* Table responsiveness */
+.table-container {
+    overflow-x: auto;
+    border-radius: 6px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.table {
+    width: 100%;
+}
+
+.table th {
+    background-color: #f5f5f5;
+    font-weight: 600;
+}
+
+.dark-theme .table th {
+    background-color: #2a2a2a;
+}
+
+/* Form styles */
+.field .help {
+    font-size: 0.85rem;
+}
+
+.input, .textarea, .select select {
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.input:focus, .textarea:focus, .select select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.125em rgba(0, 209, 178, 0.25);
+}
+
+/* Button styles */
+.button {
+    transition: all 0.2s ease;
+}
+
+.button.is-primary {
+    background-color: var(--primary-color);
+}
+
+.button.is-primary:hover {
+    background-color: #00c4a7;
+}
+
+/* Dashboard specific */
+.uptime-chart {
+    height: 200px;
+    margin: 20px 0;
+}
+
+/* Dashboard specific styles */
+.dashboard-stats-card {
+    transition: all 0.3s ease;
+}
+
+.dashboard-stats-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.response-time-indicator.fast {
+    color: var(--success-color);
+    font-weight: 600;
+}
+
+.response-time-indicator.medium {
+    color: var(--warning-color);
+    font-weight: 600;
+}
+
+.response-time-indicator.slow {
+    color: var(--danger-color);
+    font-weight: 600;
+}
+
+.website-status-card.up {
+    border-left: 4px solid var(--success-color);
+}
+
+.chart-container {
+    position: relative;
+    height: 300px;
+    width: 100%;
+}
+
+.website-status-card.down {
+    border-left: 4px solid var(--danger-color);
+}
+
+.website-status-card.unknown {
+    border-left: 4px solid var(--warning-color);
+}
+
+/* Mobile optimizations */
+@media screen and (max-width: 768px) {
+    .navbar-menu {
+        box-shadow: 0 8px 16px rgba(10, 10, 10, 0.1);
+    }
+    
+    .section {
+        padding: 1.5rem 1rem;
+    }
+    
+    .table-container {
+        margin: 0 -1rem;
+        border-radius: 0;
+    }
+    
+    .notification-container {
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .navbar,
+    .footer,
+    .no-print {
+        display: none !important;
+    }
+    
+    .section {
+        padding: 0;
+    }
+    
+    .container {
+        max-width: 100%;
+    }
+    
+    .card {
+        box-shadow: none !important;
+        border: 1px solid #ddd;
+    }
+}
+
+/* Custom utility classes */
+.is-clickable {
+    cursor: pointer;
+}
+
+.is-fullheight {
+    height: 100%;
+}
+
+.has-shadow-light {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.has-shadow-medium {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.has-shadow-heavy {
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* Animation for HTMX requests */
+.htmx-indicator {
+    opacity: 0;
+    transition: opacity 200ms ease-in;
+}
+
+.htmx-request .htmx-indicator {
+    opacity: 1;
+}
+
+.htmx-request.htmx-indicator {
+    opacity: 1;
+}
+
+/* Loading overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.dark-theme .loading-overlay {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.htmx-request .loading-overlay {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Tooltip styles */
+[data-tooltip] {
+    position: relative;
+}
+
+[data-tooltip]:before {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 5px 10px;
+    background-color: #333;
+    color: white;
+    border-radius: 4px;
+    font-size: 12px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 1000;
+}
+
+[data-tooltip]:hover:before {
+    opacity: 1;
+    visibility: visible;
+}
+
+.dark-theme [data-tooltip]:before {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal.is-active {
+    display: flex;
+}
+
+.modal-card {
+    max-width: 90%;
+    max-height: 90%;
+    overflow: auto;
+}
+
+/* Dropdown styles */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: white;
+    border-radius: 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+    z-index: 1000;
+    display: none;
+}
+
+.dark-theme .dropdown-menu {
+    background-color: #2a2a2a;
+    color: #f5f5f5;
+}
+
+.dropdown.is-active .dropdown-menu {
+    display: block;
+}
+
+/* Tabs styles */
+.tabs {
+    margin-bottom: 1rem;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.is-active {
+    display: block;
+}
+
+/* Progress bar */
+.progress {
+    height: 0.5rem;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress::-webkit-progress-bar {
+    background-color: #f5f5f5;
+}
+
+.progress::-webkit-progress-value {
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+.dark-theme .progress::-webkit-progress-bar {
+    background-color: #2a2a2a;
+}
+
+/* Badge styles */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge.is-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.badge.is-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.badge.is-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.badge.is-warning {
+    background-color: var(--warning-color);
+    color: #333;
+}
+
+.badge.is-info {
+    background-color: var(--info-color);
+    color: white;
+}
+
+/* Font Awesome fallback styles */
+@font-face {
+    font-family: 'Font Awesome 6 Free';
+    font-style: normal;
+    font-weight: 900;
+    font-display: block;
+    src: url("../lib/font-awesome/webfonts/fa-solid-900.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: 'Font Awesome 6 Brands';
+    font-style: normal;
+    font-weight: 400;
+    font-display: block;
+    src: url("../lib/font-awesome/webfonts/fa-brands-400.woff2") format("woff2");
+}
+
+.fas, .fab {
+    font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands';
+}
+
+/* Additional Bulma enhancements */
+.hero.is-primary {
+    background-color: var(--primary-color);
+}
+
+.navbar.is-primary {
+    background-color: var(--primary-color);
+}
+
+/* Responsive image containers */
+.image.is-responsive {
+    width: 100%;
+    height: auto;
+}
+
+/* Custom form validation styles */
+.field.is-error .input,
+.field.is-error .textarea,
+.field.is-error .select select {
+    border-color: var(--danger-color);
+}
+
+.field.is-error .help {
+    color: var(--danger-color);
+}
+
+.field.is-success .input,
+.field.is-success .textarea,
+.field.is-success .select select {
+    border-color: var(--success-color);
+}
+
+.field.is-success .help {
+    color: var(--success-color);
+}
+
+/* Custom scrollbar for dark theme */
+.dark-theme ::-webkit-scrollbar {
+    width: 10px;
+}
+
+.dark-theme ::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb {
+    background: #555;
+    border-radius: 5px;
+}
+
+.dark-theme ::-webkit-scrollbar-thumb:hover {
+    background: #777;
+}
+
+/* Animation for page transitions */
+.page-transition-enter {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.page-transition-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms, transform 300ms;
+}
+
+.page-transition-exit {
+    opacity: 1;
+}
+
+.page-transition-exit-active {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 300ms, transform 300ms;
+}
+
+/* Custom checkbox and radio styles */
+.checkbox input[type="checkbox"],
+.radio input[type="radio"] {
+    margin-right: 0.5em;
+}
+
+/* Enhanced button groups */
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.button-group .button {
+    margin-bottom: 0;
+}
+
+/* Custom alert styles */
+.alert {
+    border-left: 4px solid;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    border-radius: 0 4px 4px 0;
+}
+
+.alert.is-info {
+    border-left-color: var(--info-color);
+    background-color: rgba(32, 156, 238, 0.1);
+}
+
+.alert.is-success {
+    border-left-color: var(--success-color);
+    background-color: rgba(35, 209, 96, 0.1);
+}
+
+.alert.is-warning {
+    border-left-color: var(--warning-color);
+    background-color: rgba(255, 221, 87, 0.1);
+}
+
+.alert.is-danger {
+    border-left-color: var(--danger-color);
+    background-color: rgba(255, 56, 96, 0.1);
+}
+
+/* Code block styling */
+.code-block {
+    font-family: 'Courier New', monospace;
+    background-color: #f5f5f5;
+    padding: 1rem;
+    border-radius: 4px;
+    overflow-x: auto;
+}
+
+.dark-theme .code-block {
+    background-color: #2a2a2a;
+    color: #f5f5f5;
+}
+
+/* Avatar styles */
+.avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.avatar.is-small {
+    width: 30px;
+    height: 30px;
+}
+
+.avatar.is-large {
+    width: 60px;
+    height: 60px;
+}
+
+/* Loading skeleton */
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f5 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+    border-radius: 4px;
+}
+
+.dark-theme .skeleton {
+    background: linear-gradient(90deg, #2a2a2a 25%, #333 50%, #2a2a2a 75%);
+    background-size: 200% 100%;
+}
+
+@keyframes loading {
+    0% {
+        background-position: 200% 0;
+    }
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+/* Text color utilities */
+.text-success {
+    color: var(--success-color) !important;
+}
+
+.text-danger {
+    color: var(--danger-color) !important;
+}
+
+.text-warning {
+    color: var(--warning-color) !important;
+}
+
+.text-info {
+    color: var(--info-color) !important;
+}
+
+/* Margin utilities */
+.mt-2 {
+    margin-top: 0.5rem !important;
+}
+
+.mt-3 {
+    margin-top: 1rem !important;
+}
+
+.mb-2 {
+    margin-bottom: 0.5rem !important;
+}
+
+.mb-3 {
+    margin-bottom: 1rem !important;
+}
+
+.ml-2 {
+    margin-left: 0.5rem !important;
+}
+
+.ml-3 {
+    margin-left: 1rem !important;
+}
+
+.mr-2 {
+    margin-right: 0.5rem !important;
+}
+
+.mr-3 {
+    margin-right: 1rem !important;
+}

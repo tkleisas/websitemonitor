@@ -1,0 +1,156 @@
+@model List<WebsiteMonitor.Models.Website>
+
+@if (!Model.Any())
+{
+    <div class="notification is-warning">
+        <i class="fas fa-exclamation-triangle mr-2"></i>
+        No websites found. <a href="/Websites/Create">Add your first website</a> to start monitoring.
+    </div>
+}
+else
+{
+    <div class="table-container">
+        <table class="table is-fullwidth is-striped is-hoverable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>URL</th>
+                    <th>Status</th>
+                    <th>Last Check</th>
+                    <th>Response Time</th>
+                    <th>Interval</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var website in Model)
+                {
+                    <tr class="website-status-card @(website.LastCheckStatus?.ToLower() ?? "unknown")">
+                        <td>
+                            <strong>@website.Name</strong>
+                            @if (!website.IsActive)
+                            {
+                                <span class="tag is-warning is-small ml-2">Paused</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@website.Url" target="_blank" rel="noopener noreferrer" 
+                               class="has-text-link" title="Open website">
+                                @website.Url
+                                <i class="fas fa-external-link-alt ml-1 is-size-7"></i>
+                            </a>
+                        </td>
+                        <td>
+                            <span class="tag @GetStatusTagClass(website.LastCheckStatus)">
+                                <i class="fas @GetStatusIcon(website.LastCheckStatus) mr-1"></i>
+                                @(website.LastCheckStatus ?? "Unknown")
+                            </span>
+                        </td>
+                        <td>
+                            @if (website.LastCheckedAt.HasValue)
+                            {
+                                <span class="last-check-time" 
+                                      title="@website.LastCheckedAt.Value.ToString("F")">
+                                    @website.LastCheckedAt.Value.ToString("g")
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="has-text-grey">Never</span>
+                            }
+                        </td>
+                        <td>
+                            @if (website.LastResponseTimeMs.HasValue)
+                            {
+                                <span class="response-time-indicator @GetResponseTimeClass(website.LastResponseTimeMs.Value)">
+                                    @website.LastResponseTimeMs.Value ms
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="has-text-grey">N/A</span>
+                            }
+                        </td>
+                        <td>
+                            <span class="monitoring-interval">
+                                <i class="fas fa-clock mr-1"></i>
+                                @website.CheckIntervalMinutes min
+                            </span>
+                        </td>
+                        <td>
+                            <div class="buttons are-small">
+                                <a href="/Websites/Details?id=@website.Id" 
+                                   class="button is-info is-light" title="View details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a href="/Websites/Edit?id=@website.Id" 
+                                   class="button is-warning is-light" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <button class="button is-danger is-light" 
+                                        hx-post="@Url.Page("Websites/Index", "Delete", new { id = website.Id })"
+                                        hx-confirm="Are you sure you want to delete '@website.Name'?"
+                                        hx-target="closest tr"
+                                        hx-swap="outerHTML swap:1s"
+                                        title="Delete">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="level mt-4">
+        <div class="level-left">
+            <div class="level-item">
+                <p class="has-text-grey">
+                    Showing @Model.Count website@(Model.Count != 1 ? "s" : "")
+                </p>
+            </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <a href="/Websites/Index" class="button is-text">
+                    <i class="fas fa-list mr-2"></i>
+                    View All Websites
+                </a>
+                <a href="/Websites/Create" class="button is-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Add Website
+                </a>
+            </div>
+        </div>
+    </div>
+}
+
+@functions {
+    private string GetStatusTagClass(string? status)
+    {
+        return status?.ToLower() switch
+        {
+            "up" => "is-success",
+            "down" => "is-danger",
+            _ => "is-warning"
+        };
+    }
+
+    private string GetStatusIcon(string? status)
+    {
+        return status?.ToLower() switch
+        {
+            "up" => "fa-check-circle",
+            "down" => "fa-times-circle",
+            _ => "fa-question-circle"
+        };
+    }
+
+    private string GetResponseTimeClass(long responseTimeMs)
+    {
+        if (responseTimeMs < 500) return "fast";
+        if (responseTimeMs < 2000) return "medium";
+        return "slow";
+    }
+}

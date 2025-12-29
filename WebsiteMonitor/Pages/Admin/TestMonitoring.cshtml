@@ -1,0 +1,198 @@
+@page
+@model WebsiteMonitor.Pages.Admin.TestMonitoringModel
+@{
+    ViewData["Title"] = "Test Monitoring Service";
+}
+
+<div class="container">
+    <h1 class="title">@ViewData["Title"]</h1>
+    
+    @if (!string.IsNullOrEmpty(Model.StatusMessage))
+    {
+        <div class="notification is-info">
+            <button class="delete"></button>
+            @Model.StatusMessage
+        </div>
+    }
+    
+    <div class="columns">
+        <div class="column">
+            <div class="card">
+                <header class="card-header">
+                    <p class="card-header-title">
+                        <span class="icon"><i class="fas fa-globe"></i></span>
+                        <span>Active Websites (@Model.Websites.Count)</span>
+                    </p>
+                </header>
+                <div class="card-content">
+                    <div class="content">
+                        <form method="post" asp-page-handler="CheckAll" asp-antiforgery="true">
+                            <button type="submit" class="button is-primary is-fullwidth mb-4">
+                                <span class="icon"><i class="fas fa-sync-alt"></i></span>
+                                <span>Check All Websites</span>
+                            </button>
+                        </form>
+                        
+                        <div class="table-container">
+                            <table class="table is-striped is-fullwidth">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>URL</th>
+                                        <th>Status</th>
+                                        <th>Last Check</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var website in Model.Websites)
+                                    {
+                                        <tr>
+                                            <td>@website.Name</td>
+                                            <td>
+                                                <a href="@website.Url" target="_blank" class="is-family-monospace">
+                                                    @website.Url
+                                                </a>
+                                            </td>
+                                            <td>
+                                                @if (website.LastCheckStatus == "Up")
+                                                {
+                                                    <span class="tag is-success">@website.LastCheckStatus</span>
+                                                }
+                                                else if (website.LastCheckStatus == "Down")
+                                                {
+                                                    <span class="tag is-danger">@website.LastCheckStatus</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="tag is-warning">@website.LastCheckStatus</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (website.LastCheckedAt.HasValue)
+                                                {
+                                                    @website.LastCheckedAt.Value.ToString("yyyy-MM-dd HH:mm")
+                                                }
+                                                else
+                                                {
+                                                    <span class="has-text-grey">Never</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <form method="post" asp-page-handler="CheckSingle" asp-antiforgery="true">
+                                                    <input type="hidden" name="id" value="@website.Id" />
+                                                    <button type="submit" class="button is-small is-info">
+                                                        <span class="icon"><i class="fas fa-sync"></i></span>
+                                                        <span>Check Now</span>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="column">
+            <div class="card">
+                <header class="card-header">
+                    <p class="card-header-title">
+                        <span class="icon"><i class="fas fa-history"></i></span>
+                        <span>Recent Checks (@Model.RecentChecks.Count)</span>
+                    </p>
+                </header>
+                <div class="card-content">
+                    <div class="content">
+                        <div class="table-container">
+                            <table class="table is-striped is-fullwidth">
+                                <thead>
+                                    <tr>
+                                        <th>Website</th>
+                                        <th>Time</th>
+                                        <th>Status</th>
+                                        <th>Response Time</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var check in Model.RecentChecks)
+                                    {
+                                        <tr>
+                                            <td>@check.Website?.Name</td>
+                                            <td>@check.CheckedAt.ToString("yyyy-MM-dd HH:mm:ss")</td>
+                                            <td>
+                                                @if (check.Status == "Up")
+                                                {
+                                                    <span class="tag is-success">@check.Status</span>
+                                                }
+                                                else if (check.Status == "Down")
+                                                {
+                                                    <span class="tag is-danger">@check.Status</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="tag is-warning">@check.Status</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                @if (check.ResponseTimeMs.HasValue)
+                                                {
+                                                    <span class="is-family-monospace">@check.ResponseTimeMs.Value ms</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="has-text-grey">N/A</span>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="card mt-4">
+        <header class="card-header">
+            <p class="card-header-title">
+                <span class="icon"><i class="fas fa-info-circle"></i></span>
+                <span>About the Monitoring Service</span>
+            </p>
+        </header>
+        <div class="card-content">
+            <div class="content">
+                <p>The background monitoring service runs every minute and checks websites based on their configured intervals.</p>
+                <p><strong>Features:</strong></p>
+                <ul>
+                    <li>Automatic periodic checks based on website intervals</li>
+                    <li>Retry logic for failed checks (configurable)</li>
+                    <li>Concurrent checking with configurable limits</li>
+                    <li>Email notifications when websites go down</li>
+                    <li>Rate limiting for notifications</li>
+                    <li>Comprehensive error handling and logging</li>
+                </ul>
+                <p><strong>Configuration:</strong> Check <code>appsettings.json</code> for timeout, retry, and concurrency settings.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Auto-dismiss notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+                const $notification = $delete.parentNode;
+                $delete.addEventListener('click', () => {
+                    $notification.parentNode.removeChild($notification);
+                });
+            });
+        });
+    </script>
+}

@@ -1,0 +1,83 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ddb9778e-f143-49aa-bf1b-46df6069edd6" name="tasos@MPRZ 2025-12-20 19:24:57" runUser="MPRZ\tasos" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-20T19:24:57.6251272+02:00" queuing="2025-12-20T19:24:57.6251276+02:00" start="2025-12-20T19:24:51.4923681+02:00" finish="2025-12-20T19:24:57.6324500+02:00" />
+  <TestSettings name="default" id="d1c6a378-3c96-467f-87ab-8b0f7ba6eaad">
+    <Deployment runDeploymentRoot="tasos_MPRZ_2025-12-20_19_24_57" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7fcd9a37-e472-46e2-a968-b203d648fb9f" testId="fe1ce421-79fe-adfe-afa9-fafcd4392ae2" testName="WebsiteMonitor.Tests.DebugAuthTest.Debug_Authentication_Issue" computerName="MPRZ" duration="00:00:04.5103829" startTime="2025-12-20T19:24:52.9350323+02:00" endTime="2025-12-20T19:24:57.4594887+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7fcd9a37-e472-46e2-a968-b203d648fb9f" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WebsiteMonitor.Tests.DebugAuthTest.Debug_Authentication_Issue" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="fe1ce421-79fe-adfe-afa9-fafcd4392ae2">
+      <Execution id="7fcd9a37-e472-46e2-a968-b203d648fb9f" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.DebugAuthTest" name="Debug_Authentication_Issue" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="fe1ce421-79fe-adfe-afa9-fafcd4392ae2" executionId="7fcd9a37-e472-46e2-a968-b203d648fb9f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="1" executed="1" passed="1" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)&#xD;
+[xUnit.net 00:00:00.15]   Discovering: WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.22]   Discovered:  WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.26]   Starting:    WebsiteMonitor.Tests&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Database migrations applied successfully&#xD;
+info: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Default admin user seeded&#xD;
+info: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Database initialization completed successfully&#xD;
+info: WebsiteMonitor.Services.WebsiteMonitoringService[0]&#xD;
+      Website Monitoring Service started&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor&#xD;
+     Warning:&#xD;
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and&#xD;
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for&#xD;
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.&#xD;
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.&#xD;
+     A paid commercial license supports the development and continued increasing support of&#xD;
+     Fluent Assertions users under both commercial and community licenses. Help us&#xD;
+     keep Fluent Assertions at the forefront of unit testing.&#xD;
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/&#xD;
+Admin user found: admin, Password hash: $2a$12$Oi0JcU9ni9Z0Mamj4Yb.H.GXo0l8XRr3kUolvVIgmyXdeONVnZZza&#xD;
+Auth service result: Success&#xD;
+info: WebsiteMonitor.Services.AuthService[0]&#xD;
+      User 'admin' authenticated successfully&#xD;
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]&#xD;
+      Failed to determine the https port for redirect.&#xD;
+Login page contains 'Login' title: True&#xD;
+CSRF token extracted: True&#xD;
+info: WebsiteMonitor.Services.AuthService[0]&#xD;
+      User 'admin' authenticated successfully&#xD;
+fail: WebsiteMonitor.Pages.Account.LoginModel[0]&#xD;
+      Error during login for username: admin&#xD;
+      System.InvalidOperationException: No sign-in authentication handler is registered for the scheme 'Cookies'. The registered sign-in schemes are: CookieAuth. Did you forget to call AddAuthentication().AddCookie("Cookies",...)?&#xD;
+         at Microsoft.AspNetCore.Authentication.AuthenticationService.SignInAsync(HttpContext context, String scheme, ClaimsPrincipal principal, AuthenticationProperties properties)&#xD;
+         at Microsoft.AspNetCore.Authentication.AuthenticationServiceImpl.SignInAsync(HttpContext context, String scheme, ClaimsPrincipal principal, AuthenticationProperties properties)&#xD;
+         at WebsiteMonitor.Pages.Account.LoginModel.OnPostAsync(String returnUrl) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Pages\Account\Login.cshtml.cs:line 98&#xD;
+Login response status: OK&#xD;
+Is redirect: False&#xD;
+Response contains 'Invalid username or password': False&#xD;
+Response contains validation errors: False&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:04.86]   Finished:    WebsiteMonitor.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,168 @@
+@page
+@model WebsiteMonitor.Pages.Admin.CreateModel
+@{
+    ViewData["Title"] = "Create New User";
+}
+
+<div class="container">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <h1 class="title">Create New User</h1>
+            </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <a asp-page="Users" class="button is-light">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Users
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="notification is-danger">
+            <button class="delete"></button>
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="columns">
+        <div class="column is-half">
+            <div class="box">
+                <h2 class="subtitle">User Details</h2>
+                
+                <form method="post" asp-antiforgery="true">
+                    <div class="field">
+                        <label class="label" asp-for="NewUser.Username"></label>
+                        <div class="control">
+                            <input class="input" type="text" asp-for="NewUser.Username" required>
+                        </div>
+                        <span asp-validation-for="NewUser.Username" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="NewUser.Email"></label>
+                        <div class="control">
+                            <input class="input" type="email" asp-for="NewUser.Email">
+                        </div>
+                        <span asp-validation-for="NewUser.Email" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="NewUser.Password"></label>
+                        <div class="control">
+                            <input class="input" type="password" asp-for="NewUser.Password" required>
+                        </div>
+                        <span asp-validation-for="NewUser.Password" class="help is-danger"></span>
+                        <p class="help">Password must be at least 6 characters long.</p>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="NewUser.ConfirmPassword"></label>
+                        <div class="control">
+                            <input class="input" type="password" asp-for="NewUser.ConfirmPassword" required>
+                        </div>
+                        <span asp-validation-for="NewUser.ConfirmPassword" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="NewUser.Role"></label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="NewUser.Role">
+                                    <option value="User">User</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <label class="checkbox">
+                                <input type="checkbox" asp-for="NewUser.IsActive">
+                                <span asp-validation-for="NewUser.IsActive"></span>
+                                Active
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <button type="submit" class="button is-primary">
+                                <i class="fas fa-user-plus mr-2"></i>
+                                Create User
+                            </button>
+                        </div>
+                        <div class="control">
+                            <a asp-page="Users" class="button is-light">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="column is-half">
+            <div class="box">
+                <h2 class="subtitle">User Information</h2>
+                
+                <div class="content">
+                    <p>
+                        <strong>Username:</strong> This will be used for logging in. It must be unique and cannot be changed later.
+                    </p>
+                    <p>
+                        <strong>Email:</strong> Optional email address for notifications. If provided, it must be a valid email format.
+                    </p>
+                    <p>
+                        <strong>Password:</strong> Must be at least 6 characters long. For security, use a strong password with a mix of letters, numbers, and symbols.
+                    </p>
+                    <p>
+                        <strong>Role:</strong>
+                        <ul>
+                            <li><strong>User:</strong> Can view and manage their own websites only.</li>
+                            <li><strong>Admin:</strong> Can view and manage all websites and users.</li>
+                        </ul>
+                    </p>
+                    <p>
+                        <strong>Active:</strong> If unchecked, the user will not be able to log in.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="box">
+                <h2 class="subtitle">Password Guidelines</h2>
+                
+                <div class="content">
+                    <p>For better security, consider these guidelines:</p>
+                    <ul>
+                        <li>Use at least 8 characters</li>
+                        <li>Include uppercase and lowercase letters</li>
+                        <li>Include at least one number</li>
+                        <li>Include at least one special character (e.g., ! &#64; # $ % ^ &amp; *)</li>
+                        <li>Avoid common words or personal information</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Auto-dismiss notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+                const $notification = $delete.parentNode;
+                
+                $delete.addEventListener('click', () => {
+                    $notification.parentNode.removeChild($notification);
+                });
+            });
+        });
+    </script>
+}

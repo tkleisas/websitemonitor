@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="18099d12-33e8-45c8-b2f0-ae6214b52ceb" name="tasos@MPRZ 2025-12-20 16:07:26" runUser="MPRZ\tasos" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-20T16:07:26.9399616+02:00" queuing="2025-12-20T16:07:26.9399619+02:00" start="2025-12-20T16:07:24.9425874+02:00" finish="2025-12-20T16:07:27.4170694+02:00" />
+  <TestSettings name="default" id="46057ec7-d5bc-4826-a12a-22834245a312">
+    <Deployment runDeploymentRoot="tasos_MPRZ_2025-12-20_16_07_26" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="28b48dc8-b518-4758-a223-82e0dc9477a7" testId="ba1fcc66-c27d-de55-3721-8f80e5fbd4d6" testName="WebsiteMonitor.Tests.WebsiteServiceTests.CreateWebsiteAsync_CreatesNewWebsite" computerName="MPRZ" duration="00:00:00.0846064" startTime="2025-12-20T16:07:27.0946616+02:00" endTime="2025-12-20T16:07:27.1792271+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28b48dc8-b518-4758-a223-82e0dc9477a7" />
+    <UnitTestResult executionId="5b1abbd8-880f-448d-9372-6effa7987ccd" testId="3e60526c-f45f-6d4a-faa2-154f3a4af10d" testName="WebsiteMonitor.Tests.WebsiteServiceTests.GetAllWebsitesAsync_ReturnsAllWebsites" computerName="MPRZ" duration="00:00:00.0845901" startTime="2025-12-20T16:07:27.2538351+02:00" endTime="2025-12-20T16:07:27.3384050+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b1abbd8-880f-448d-9372-6effa7987ccd" />
+    <UnitTestResult executionId="8cd5c25f-c8e6-45e0-a46f-7ea63dfd440f" testId="3114455e-1b9a-df2b-2545-033b514fe416" testName="WebsiteMonitor.Tests.WebsiteServiceTests.UpdateWebsiteAsync_UpdatesExistingWebsite" computerName="MPRZ" duration="00:00:00.1029301" startTime="2025-12-20T16:07:26.7192968+02:00" endTime="2025-12-20T16:07:26.8136367+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8cd5c25f-c8e6-45e0-a46f-7ea63dfd440f" />
+    <UnitTestResult executionId="74a163e5-e37a-4320-967b-a418aa53358d" testId="d63cd290-6858-7c56-97b5-ccb05316b1ba" testName="WebsiteMonitor.Tests.WebsiteServiceTests.UpdateWebsiteStatusAsync_UpdatesStatusCorrectly" computerName="MPRZ" duration="00:00:00.0905586" startTime="2025-12-20T16:07:26.9185045+02:00" endTime="2025-12-20T16:07:27.0087188+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="74a163e5-e37a-4320-967b-a418aa53358d" />
+    <UnitTestResult executionId="e94ed0d3-306c-4605-b597-b30a3eeb1d76" testId="62a4263a-4f43-eaa0-34f5-2ba534966c65" testName="WebsiteMonitor.Tests.WebsiteServiceTests.GetWebsiteByIdAsync_ReturnsCorrectWebsite" computerName="MPRZ" duration="00:00:00.0857043" startTime="2025-12-20T16:07:27.0090762+02:00" endTime="2025-12-20T16:07:27.0944513+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e94ed0d3-306c-4605-b597-b30a3eeb1d76" />
+    <UnitTestResult executionId="83b916a4-b47d-4f5c-ac86-03723af1a74f" testId="3ea0391e-c475-812a-e837-2ff2dbd9b939" testName="WebsiteMonitor.Tests.WebsiteServiceTests.GetWebsiteChecksAsync_ReturnsChecksForWebsite" computerName="MPRZ" duration="00:00:00.1041693" startTime="2025-12-20T16:07:26.8149777+02:00" endTime="2025-12-20T16:07:26.9179168+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="83b916a4-b47d-4f5c-ac86-03723af1a74f" />
+    <UnitTestResult executionId="2e0f1e36-33ee-4fe7-b00e-d2c95398b063" testId="df291426-7bdc-0e7b-939e-204ce1016415" testName="WebsiteMonitor.Tests.WebsiteServiceTests.DeleteWebsiteAsync_DeletesWebsite" computerName="MPRZ" duration="00:00:00.6881790" startTime="2025-12-20T16:07:26.0145751+02:00" endTime="2025-12-20T16:07:26.7090070+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2e0f1e36-33ee-4fe7-b00e-d2c95398b063" />
+    <UnitTestResult executionId="f0efb56b-a67d-4427-8559-5db5322d2c9e" testId="6e4229ba-7f74-7bf6-2285-57f52e6d16af" testName="WebsiteMonitor.Tests.WebsiteServiceTests.GetWebsitesByUserIdAsync_ReturnsOnlyUsersWebsites" computerName="MPRZ" duration="00:00:00.0742807" startTime="2025-12-20T16:07:27.1794242+02:00" endTime="2025-12-20T16:07:27.2536259+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f0efb56b-a67d-4427-8559-5db5322d2c9e" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.GetWebsiteChecksAsync_ReturnsChecksForWebsite" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="3ea0391e-c475-812a-e837-2ff2dbd9b939">
+      <Execution id="83b916a4-b47d-4f5c-ac86-03723af1a74f" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="GetWebsiteChecksAsync_ReturnsChecksForWebsite" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.UpdateWebsiteStatusAsync_UpdatesStatusCorrectly" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="d63cd290-6858-7c56-97b5-ccb05316b1ba">
+      <Execution id="74a163e5-e37a-4320-967b-a418aa53358d" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="UpdateWebsiteStatusAsync_UpdatesStatusCorrectly" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.UpdateWebsiteAsync_UpdatesExistingWebsite" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="3114455e-1b9a-df2b-2545-033b514fe416">
+      <Execution id="8cd5c25f-c8e6-45e0-a46f-7ea63dfd440f" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="UpdateWebsiteAsync_UpdatesExistingWebsite" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.GetWebsiteByIdAsync_ReturnsCorrectWebsite" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="62a4263a-4f43-eaa0-34f5-2ba534966c65">
+      <Execution id="e94ed0d3-306c-4605-b597-b30a3eeb1d76" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="GetWebsiteByIdAsync_ReturnsCorrectWebsite" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.DeleteWebsiteAsync_DeletesWebsite" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="df291426-7bdc-0e7b-939e-204ce1016415">
+      <Execution id="2e0f1e36-33ee-4fe7-b00e-d2c95398b063" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="DeleteWebsiteAsync_DeletesWebsite" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.GetWebsitesByUserIdAsync_ReturnsOnlyUsersWebsites" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="6e4229ba-7f74-7bf6-2285-57f52e6d16af">
+      <Execution id="f0efb56b-a67d-4427-8559-5db5322d2c9e" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="GetWebsitesByUserIdAsync_ReturnsOnlyUsersWebsites" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.CreateWebsiteAsync_CreatesNewWebsite" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="ba1fcc66-c27d-de55-3721-8f80e5fbd4d6">
+      <Execution id="28b48dc8-b518-4758-a223-82e0dc9477a7" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="CreateWebsiteAsync_CreatesNewWebsite" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.WebsiteServiceTests.GetAllWebsitesAsync_ReturnsAllWebsites" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="3e60526c-f45f-6d4a-faa2-154f3a4af10d">
+      <Execution id="5b1abbd8-880f-448d-9372-6effa7987ccd" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.WebsiteServiceTests" name="GetAllWebsitesAsync_ReturnsAllWebsites" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ba1fcc66-c27d-de55-3721-8f80e5fbd4d6" executionId="28b48dc8-b518-4758-a223-82e0dc9477a7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e60526c-f45f-6d4a-faa2-154f3a4af10d" executionId="5b1abbd8-880f-448d-9372-6effa7987ccd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3114455e-1b9a-df2b-2545-033b514fe416" executionId="8cd5c25f-c8e6-45e0-a46f-7ea63dfd440f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d63cd290-6858-7c56-97b5-ccb05316b1ba" executionId="74a163e5-e37a-4320-967b-a418aa53358d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="62a4263a-4f43-eaa0-34f5-2ba534966c65" executionId="e94ed0d3-306c-4605-b597-b30a3eeb1d76" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ea0391e-c475-812a-e837-2ff2dbd9b939" executionId="83b916a4-b47d-4f5c-ac86-03723af1a74f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="df291426-7bdc-0e7b-939e-204ce1016415" executionId="2e0f1e36-33ee-4fe7-b00e-d2c95398b063" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e4229ba-7f74-7bf6-2285-57f52e6d16af" executionId="f0efb56b-a67d-4427-8559-5db5322d2c9e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="8" executed="8" passed="8" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)&#xD;
+[xUnit.net 00:00:00.22]   Discovering: WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.27]   Discovered:  WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.29]   Starting:    WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:01.64]   Finished:    WebsiteMonitor.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

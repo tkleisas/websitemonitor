@@ -1,0 +1,2133 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="d4220e0d-ba71-44ce-9c0e-c3b144ef9dd1" name="tasos@MPRZ 2025-12-20 01:10:26" runUser="MPRZ\tasos" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-20T01:10:26.0987654+02:00" queuing="2025-12-20T01:10:26.0987658+02:00" start="2025-12-20T01:10:24.0800522+02:00" finish="2025-12-20T01:10:30.7811179+02:00" />
+  <TestSettings name="default" id="0479d0de-c60f-499a-9499-c02282b646d6">
+    <Deployment runDeploymentRoot="tasos_MPRZ_2025-12-20_01_10_26" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5135707d-b50c-4ab1-aa3e-378414f6dcad" testId="715e6c3e-20a3-8db4-71c1-57a0cc7c1251" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.NotificationService_ShouldBeMocked_InTests" computerName="MPRZ" duration="00:00:03.0239221" startTime="2025-12-20T01:10:27.6541928+02:00" endTime="2025-12-20T01:10:30.6784814+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5135707d-b50c-4ab1-aa3e-378414f6dcad" />
+    <UnitTestResult executionId="35f7b4e2-55ab-4b20-b77b-7d32abf7c820" testId="0568d5b7-e189-6d72-23ad-f583c6e6d6c6" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.RoleBasedAccessControl_ShouldWork_Correctly" computerName="MPRZ" duration="00:00:00.0208904" startTime="2025-12-20T01:10:27.6199492+02:00" endTime="2025-12-20T01:10:27.6405167+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="35f7b4e2-55ab-4b20-b77b-7d32abf7c820">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected websitesContent "&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /&gt;
+    &lt;meta name="description" content="WebsiteMonitor - A modern website monitoring solution" /&gt;
+    &lt;meta name="keywords" content="website monitoring, uptime, monitoring, ASP.NET Core, Bulma, HTMX" /&gt;
+    &lt;meta name="author" content="WebsiteMonitor" /&gt;
+
+    &lt;!-- CSRF Token for AJAX requests --&gt;
+    &lt;meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYs17IElP3gCCmMCfcWSjfid6f74OX06BVnMqXt47bbJDVBsbSjb8fN5Ue990mf58S43yCdO6sjDFo86VxcrrQ7BkvMq94CkcePSWFX9QWkBrDbnv4tJHByIR_tiV8pFiI" /&gt;
+
+    &lt;title&gt;Login - WebsiteMonitor&lt;/title&gt;
+
+    &lt;!-- Favicon --&gt;
+    &lt;link rel="icon" href="/favicon.ico" type="image/x-icon" /&gt;
+
+    &lt;!-- Bulma CSS --&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+          integrity="sha512-9vz3g6Q8XqK8Q8+8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Font Awesome --&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSHbNfqGr1fUjOioZ1hA1ELeN6dLp0CbBq1V2hDlRUtw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Custom CSS --&gt;
+    &lt;link rel="stylesheet" href="/css/site.css?v=51_AsmFnooI3TvLJDCgfXYruDAlBk5eRBVYsvm2F9Io" /&gt;
+    &lt;link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" /&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcFq0aJtVc4Z8j/wpPaDd6zVnY4wpBGIrqKkFvE8eZ0tKbKtI+6SZ"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+
+    &lt;!-- HTMX extensions for better UX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/loading-states.js"&gt;&lt;/script&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/class-tools.js"&gt;&lt;/script&gt;
+
+    &lt;!-- Alpine.js --&gt;
+    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+            integrity="sha512-4Q8N6X5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip to main content link for accessibility --&gt;
+    &lt;a b-1ecnte1tra href="#main-content" class="skip-to-main"&gt;Skip to main content&lt;/a&gt;
+
+    &lt;!-- Loading overlay for HTMX requests --&gt;
+    &lt;div b-1ecnte1tra id="htmx-loading-overlay" class="loading-overlay" style="display: none;"&gt;
+        &lt;div b-1ecnte1tra class="has-text-centered"&gt;
+            &lt;div b-1ecnte1tra class="spinner" style="width: 3rem; height: 3rem;"&gt;&lt;/div&gt;
+            &lt;p b-1ecnte1tra class="mt-3"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation"&gt;
+        &lt;div b-1ecnte1tra class="navbar-brand"&gt;
+            &lt;a class="navbar-item" aria-label="WebsiteMonitor Home" href="/"&gt;
+                &lt;i b-1ecnte1tra class="fas fa-globe mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt;
+            &lt;/a&gt;
+
+            &lt;a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample"&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu"&gt;
+            &lt;div b-1ecnte1tra class="navbar-start"&gt;
+                &lt;a class="navbar-item" aria-label="Home" href="/"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-home mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Websites" href="/Websites"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-globe-americas mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Websites
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Dashboard" href="/Dashboard"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-tachometer-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Dashboard
+                &lt;/a&gt;
+                &lt;!-- Additional navigation will be added by other tasks --&gt;
+            &lt;/div&gt;
+
+            &lt;div b-1ecnte1tra class="navbar-end"&gt;
+                &lt;div b-1ecnte1tra class="navbar-item"&gt;
+                    &lt;div b-1ecnte1tra class="buttons"&gt;
+                            &lt;a class="button is-light" aria-label="Login" href="/Account/Login"&gt;
+                                &lt;i b-1ecnte1tra class="fas fa-sign-in-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                                Login
+                            &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;section b-1ecnte1tra id="main-content" class="section" tabindex="-1"&gt;
+        &lt;div b-1ecnte1tra class="container"&gt;
+
+
+
+&lt;div class="container"&gt;
+    &lt;div class="columns is-centered"&gt;
+        &lt;div class="column is-half"&gt;
+            &lt;div class="box"&gt;
+                &lt;h1 class="title has-text-centered"&gt;Login&lt;/h1&gt;
+
+                &lt;form method="post" action="/Account/Login?ReturnUrl=%2FWebsites"&gt;
+
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Username"&gt;Username&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-user"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Password"&gt;Password&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-lock"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;label class="checkbox"&gt;
+                                &lt;input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" /&gt;
+                                Remember me
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;button type="submit" class="button is-primary is-fullwidth"&gt;Login&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control has-text-centered"&gt;
+                            &lt;p class="is-size-7"&gt;
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            &lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYs17IElP3gCCmMCfcWSjfid6f74OX06BVnMqXt47bbJDVBsbSjb8fN5Ue990mf58S43yCdO6sjDFo86VxcrrQ7BkvMq94CkcePSWFX9QWkBrDbnv4tJHByIR_tiV8pFiI" /&gt;&lt;input name="Input.RememberMe" type="hidden" value="false" /&gt;&lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer b-1ecnte1tra class="footer" role="contentinfo"&gt;
+        &lt;div b-1ecnte1tra class="content has-text-centered"&gt;
+            &lt;p b-1ecnte1tra&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt; &amp;copy; 2025 - A website monitoring solution.
+                &lt;br b-1ecnte1tra /&gt;
+                &lt;a href="/Privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;/p&gt;
+            &lt;p b-1ecnte1tra class="is-size-7 has-text-grey"&gt;
+                Built with &lt;i b-1ecnte1tra class="fas fa-heart has-text-danger" aria-hidden="true"&gt;&lt;/i&gt; using ASP.NET Core, Bulma, HTMX, and Alpine.js
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Custom JavaScript --&gt;
+    &lt;script src="/js/site.js?v=dNyfOPkshBzB3toTXtYDgObzytikFs1uZbb9oQUTXsc"&gt;&lt;/script&gt;
+
+
+    &lt;script src="/lib/jquery-validation/dist/jquery.validate.min.js"&gt;&lt;/script&gt;&#xD;
+&lt;script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"&gt;&lt;/script&gt;&#xD;
+
+
+    &lt;script&gt;
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') &amp;&amp; !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    &lt;/script&gt;
+
+
+    &lt;!-- Initialize Bulma navbar burger and accessibility features --&gt;
+    &lt;script&gt;
+        document.addEventListener('DOMContentLoaded', () =&gt; {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Add a click event on each of them
+            $navbarBurgers.forEach(el =&gt; {
+                el.addEventListener('click', () =&gt; {
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = el.getAttribute('aria-expanded') === 'true';
+                    el.setAttribute('aria-expanded', !expanded);
+                });
+            });
+
+            // Close notifications when delete button is clicked
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn =&gt; {
+                deleteBtn.addEventListener('click', () =&gt; {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+
+            // Auto-remove notifications after 5 seconds
+            setTimeout(() =&gt; {
+                document.querySelectorAll('.notification').forEach(notification =&gt; {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() =&gt; notification.remove(), 500);
+                });
+            }, 5000);
+
+            // Focus management for accessibility
+            const skipLink = document.querySelector('.skip-to-main');
+            if (skipLink) {
+                skipLink.addEventListener('click', (e) =&gt; {
+                    e.preventDefault();
+                    const mainContent = document.getElementById('main-content');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // Initialize dropdowns for better accessibility
+            document.querySelectorAll('.navbar-dropdown').forEach(dropdown =&gt; {
+                dropdown.addEventListener('keydown', (e) =&gt; {
+                    if (e.key === 'Escape') {
+                        const parent = dropdown.closest('.has-dropdown');
+                        if (parent) {
+                            parent.classList.remove('is-active');
+                            const toggle = parent.querySelector('.navbar-link');
+                            if (toggle) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                                toggle.focus();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Initialize HTMX loading overlay
+            document.body.addEventListener('htmx:beforeRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay &amp;&amp; !evt.detail.target.hasAttribute('data-no-loading')) {
+                    overlay.style.display = 'flex';
+                }
+            });
+
+            document.body.addEventListener('htmx:afterRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.body.addEventListener('htmx:responseError', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Add CSRF token to all HTMX requests
+            document.body.addEventListener('htmx:configRequest', function(evt) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (csrfToken) {
+                    evt.detail.headers['X-CSRF-Token'] = csrfToken;
+                }
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" to contain "User Website".</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.RoleBasedAccessControl_ShouldWork_Correctly() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs:line 196&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="4493e244-957e-4580-b10f-21a5c440d1fc" testId="23263b09-277f-c866-9928-045e107fa922" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.DashboardFunctionality_ShouldWork_Correctly" computerName="MPRZ" duration="00:00:00.0081164" startTime="2025-12-20T01:10:30.6800774+02:00" endTime="2025-12-20T01:10:30.6875899+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4493e244-957e-4580-b10f-21a5c440d1fc">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected dashboardContent "&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /&gt;
+    &lt;meta name="description" content="WebsiteMonitor - A modern website monitoring solution" /&gt;
+    &lt;meta name="keywords" content="website monitoring, uptime, monitoring, ASP.NET Core, Bulma, HTMX" /&gt;
+    &lt;meta name="author" content="WebsiteMonitor" /&gt;
+
+    &lt;!-- CSRF Token for AJAX requests --&gt;
+    &lt;meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqbQ87oU_5Y-nbACXli5DteDlzBdfTyKIaseWeZ8j3tG1SRrugnJ1VoKYIy9LRX9Di6Xjp8o1Lk7EnAMFZo9KMjReSXafr5KUTatnEBeVarL5lxfQkwJW5IMNNY8g8GgTag" /&gt;
+
+    &lt;title&gt;Login - WebsiteMonitor&lt;/title&gt;
+
+    &lt;!-- Favicon --&gt;
+    &lt;link rel="icon" href="/favicon.ico" type="image/x-icon" /&gt;
+
+    &lt;!-- Bulma CSS --&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+          integrity="sha512-9vz3g6Q8XqK8Q8+8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Font Awesome --&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSHbNfqGr1fUjOioZ1hA1ELeN6dLp0CbBq1V2hDlRUtw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Custom CSS --&gt;
+    &lt;link rel="stylesheet" href="/css/site.css?v=51_AsmFnooI3TvLJDCgfXYruDAlBk5eRBVYsvm2F9Io" /&gt;
+    &lt;link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" /&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcFq0aJtVc4Z8j/wpPaDd6zVnY4wpBGIrqKkFvE8eZ0tKbKtI+6SZ"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+
+    &lt;!-- HTMX extensions for better UX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/loading-states.js"&gt;&lt;/script&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/class-tools.js"&gt;&lt;/script&gt;
+
+    &lt;!-- Alpine.js --&gt;
+    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+            integrity="sha512-4Q8N6X5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip to main content link for accessibility --&gt;
+    &lt;a b-1ecnte1tra href="#main-content" class="skip-to-main"&gt;Skip to main content&lt;/a&gt;
+
+    &lt;!-- Loading overlay for HTMX requests --&gt;
+    &lt;div b-1ecnte1tra id="htmx-loading-overlay" class="loading-overlay" style="display: none;"&gt;
+        &lt;div b-1ecnte1tra class="has-text-centered"&gt;
+            &lt;div b-1ecnte1tra class="spinner" style="width: 3rem; height: 3rem;"&gt;&lt;/div&gt;
+            &lt;p b-1ecnte1tra class="mt-3"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation"&gt;
+        &lt;div b-1ecnte1tra class="navbar-brand"&gt;
+            &lt;a class="navbar-item" aria-label="WebsiteMonitor Home" href="/"&gt;
+                &lt;i b-1ecnte1tra class="fas fa-globe mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt;
+            &lt;/a&gt;
+
+            &lt;a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample"&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu"&gt;
+            &lt;div b-1ecnte1tra class="navbar-start"&gt;
+                &lt;a class="navbar-item" aria-label="Home" href="/"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-home mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Websites" href="/Websites"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-globe-americas mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Websites
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Dashboard" href="/Dashboard"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-tachometer-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Dashboard
+                &lt;/a&gt;
+                &lt;!-- Additional navigation will be added by other tasks --&gt;
+            &lt;/div&gt;
+
+            &lt;div b-1ecnte1tra class="navbar-end"&gt;
+                &lt;div b-1ecnte1tra class="navbar-item"&gt;
+                    &lt;div b-1ecnte1tra class="buttons"&gt;
+                            &lt;a class="button is-light" aria-label="Login" href="/Account/Login"&gt;
+                                &lt;i b-1ecnte1tra class="fas fa-sign-in-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                                Login
+                            &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;section b-1ecnte1tra id="main-content" class="section" tabindex="-1"&gt;
+        &lt;div b-1ecnte1tra class="container"&gt;
+
+
+
+&lt;div class="container"&gt;
+    &lt;div class="columns is-centered"&gt;
+        &lt;div class="column is-half"&gt;
+            &lt;div class="box"&gt;
+                &lt;h1 class="title has-text-centered"&gt;Login&lt;/h1&gt;
+
+                &lt;form method="post" action="/Account/Login?ReturnUrl=%2FDashboard"&gt;
+
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Username"&gt;Username&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-user"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Password"&gt;Password&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-lock"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;label class="checkbox"&gt;
+                                &lt;input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" /&gt;
+                                Remember me
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;button type="submit" class="button is-primary is-fullwidth"&gt;Login&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control has-text-centered"&gt;
+                            &lt;p class="is-size-7"&gt;
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            &lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqbQ87oU_5Y-nbACXli5DteDlzBdfTyKIaseWeZ8j3tG1SRrugnJ1VoKYIy9LRX9Di6Xjp8o1Lk7EnAMFZo9KMjReSXafr5KUTatnEBeVarL5lxfQkwJW5IMNNY8g8GgTag" /&gt;&lt;input name="Input.RememberMe" type="hidden" value="false" /&gt;&lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer b-1ecnte1tra class="footer" role="contentinfo"&gt;
+        &lt;div b-1ecnte1tra class="content has-text-centered"&gt;
+            &lt;p b-1ecnte1tra&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt; &amp;copy; 2025 - A website monitoring solution.
+                &lt;br b-1ecnte1tra /&gt;
+                &lt;a href="/Privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;/p&gt;
+            &lt;p b-1ecnte1tra class="is-size-7 has-text-grey"&gt;
+                Built with &lt;i b-1ecnte1tra class="fas fa-heart has-text-danger" aria-hidden="true"&gt;&lt;/i&gt; using ASP.NET Core, Bulma, HTMX, and Alpine.js
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Custom JavaScript --&gt;
+    &lt;script src="/js/site.js?v=dNyfOPkshBzB3toTXtYDgObzytikFs1uZbb9oQUTXsc"&gt;&lt;/script&gt;
+
+
+    &lt;script src="/lib/jquery-validation/dist/jquery.validate.min.js"&gt;&lt;/script&gt;&#xD;
+&lt;script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"&gt;&lt;/script&gt;&#xD;
+
+
+    &lt;script&gt;
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') &amp;&amp; !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    &lt;/script&gt;
+
+
+    &lt;!-- Initialize Bulma navbar burger and accessibility features --&gt;
+    &lt;script&gt;
+        document.addEventListener('DOMContentLoaded', () =&gt; {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Add a click event on each of them
+            $navbarBurgers.forEach(el =&gt; {
+                el.addEventListener('click', () =&gt; {
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = el.getAttribute('aria-expanded') === 'true';
+                    el.setAttribute('aria-expanded', !expanded);
+                });
+            });
+
+            // Close notifications when delete button is clicked
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn =&gt; {
+                deleteBtn.addEventListener('click', () =&gt; {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+
+            // Auto-remove notifications after 5 seconds
+            setTimeout(() =&gt; {
+                document.querySelectorAll('.notification').forEach(notification =&gt; {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() =&gt; notification.remove(), 500);
+                });
+            }, 5000);
+
+            // Focus management for accessibility
+            const skipLink = document.querySelector('.skip-to-main');
+            if (skipLink) {
+                skipLink.addEventListener('click', (e) =&gt; {
+                    e.preventDefault();
+                    const mainContent = document.getElementById('main-content');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // Initialize dropdowns for better accessibility
+            document.querySelectorAll('.navbar-dropdown').forEach(dropdown =&gt; {
+                dropdown.addEventListener('keydown', (e) =&gt; {
+                    if (e.key === 'Escape') {
+                        const parent = dropdown.closest('.has-dropdown');
+                        if (parent) {
+                            parent.classList.remove('is-active');
+                            const toggle = parent.querySelector('.navbar-link');
+                            if (toggle) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                                toggle.focus();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Initialize HTMX loading overlay
+            document.body.addEventListener('htmx:beforeRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay &amp;&amp; !evt.detail.target.hasAttribute('data-no-loading')) {
+                    overlay.style.display = 'flex';
+                }
+            });
+
+            document.body.addEventListener('htmx:afterRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.body.addEventListener('htmx:responseError', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Add CSRF token to all HTMX requests
+            document.body.addEventListener('htmx:configRequest', function(evt) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (csrfToken) {
+                    evt.detail.headers['X-CSRF-Token'] = csrfToken;
+                }
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" to contain "Website Status".</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.DashboardFunctionality_ShouldWork_Correctly() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs:line 224&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="f619f855-fcfa-4db3-a87a-a69f164bea42" testId="94e219a9-c951-2899-d9bc-f066a6dbada1" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.BackgroundService_ShouldNotCrash_Application" computerName="MPRZ" duration="00:00:02.0468903" startTime="2025-12-20T01:10:25.5586725+02:00" endTime="2025-12-20T01:10:27.5967137+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f619f855-fcfa-4db3-a87a-a69f164bea42">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected websitesContent "&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /&gt;
+    &lt;meta name="description" content="WebsiteMonitor - A modern website monitoring solution" /&gt;
+    &lt;meta name="keywords" content="website monitoring, uptime, monitoring, ASP.NET Core, Bulma, HTMX" /&gt;
+    &lt;meta name="author" content="WebsiteMonitor" /&gt;
+
+    &lt;!-- CSRF Token for AJAX requests --&gt;
+    &lt;meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYthLSDlFLUdYntctj0shYY8E4cDK43Yipc-bzOzcXY0z37Ct4DPZDsXJeL1Csy2AavP5IvOqRQ8jKmyZ8acZYW8OypzqIcIiBDxc45QsKaSFHvhQD8I3wBMv1f2hQqNcs" /&gt;
+
+    &lt;title&gt;Login - WebsiteMonitor&lt;/title&gt;
+
+    &lt;!-- Favicon --&gt;
+    &lt;link rel="icon" href="/favicon.ico" type="image/x-icon" /&gt;
+
+    &lt;!-- Bulma CSS --&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+          integrity="sha512-9vz3g6Q8XqK8Q8+8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Font Awesome --&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSHbNfqGr1fUjOioZ1hA1ELeN6dLp0CbBq1V2hDlRUtw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Custom CSS --&gt;
+    &lt;link rel="stylesheet" href="/css/site.css?v=51_AsmFnooI3TvLJDCgfXYruDAlBk5eRBVYsvm2F9Io" /&gt;
+    &lt;link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" /&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcFq0aJtVc4Z8j/wpPaDd6zVnY4wpBGIrqKkFvE8eZ0tKbKtI+6SZ"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+
+    &lt;!-- HTMX extensions for better UX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/loading-states.js"&gt;&lt;/script&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/class-tools.js"&gt;&lt;/script&gt;
+
+    &lt;!-- Alpine.js --&gt;
+    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+            integrity="sha512-4Q8N6X5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip to main content link for accessibility --&gt;
+    &lt;a b-1ecnte1tra href="#main-content" class="skip-to-main"&gt;Skip to main content&lt;/a&gt;
+
+    &lt;!-- Loading overlay for HTMX requests --&gt;
+    &lt;div b-1ecnte1tra id="htmx-loading-overlay" class="loading-overlay" style="display: none;"&gt;
+        &lt;div b-1ecnte1tra class="has-text-centered"&gt;
+            &lt;div b-1ecnte1tra class="spinner" style="width: 3rem; height: 3rem;"&gt;&lt;/div&gt;
+            &lt;p b-1ecnte1tra class="mt-3"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation"&gt;
+        &lt;div b-1ecnte1tra class="navbar-brand"&gt;
+            &lt;a class="navbar-item" aria-label="WebsiteMonitor Home" href="/"&gt;
+                &lt;i b-1ecnte1tra class="fas fa-globe mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt;
+            &lt;/a&gt;
+
+            &lt;a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample"&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu"&gt;
+            &lt;div b-1ecnte1tra class="navbar-start"&gt;
+                &lt;a class="navbar-item" aria-label="Home" href="/"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-home mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Websites" href="/Websites"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-globe-americas mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Websites
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Dashboard" href="/Dashboard"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-tachometer-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Dashboard
+                &lt;/a&gt;
+                &lt;!-- Additional navigation will be added by other tasks --&gt;
+            &lt;/div&gt;
+
+            &lt;div b-1ecnte1tra class="navbar-end"&gt;
+                &lt;div b-1ecnte1tra class="navbar-item"&gt;
+                    &lt;div b-1ecnte1tra class="buttons"&gt;
+                            &lt;a class="button is-light" aria-label="Login" href="/Account/Login"&gt;
+                                &lt;i b-1ecnte1tra class="fas fa-sign-in-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                                Login
+                            &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;section b-1ecnte1tra id="main-content" class="section" tabindex="-1"&gt;
+        &lt;div b-1ecnte1tra class="container"&gt;
+
+
+
+&lt;div class="container"&gt;
+    &lt;div class="columns is-centered"&gt;
+        &lt;div class="column is-half"&gt;
+            &lt;div class="box"&gt;
+                &lt;h1 class="title has-text-centered"&gt;Login&lt;/h1&gt;
+
+                &lt;form method="post" action="/Account/Login?ReturnUrl=%2FWebsites"&gt;
+
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Username"&gt;Username&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-user"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Password"&gt;Password&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-lock"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;label class="checkbox"&gt;
+                                &lt;input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" /&gt;
+                                Remember me
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;button type="submit" class="button is-primary is-fullwidth"&gt;Login&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control has-text-centered"&gt;
+                            &lt;p class="is-size-7"&gt;
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            &lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYthLSDlFLUdYntctj0shYY8E4cDK43Yipc-bzOzcXY0z37Ct4DPZDsXJeL1Csy2AavP5IvOqRQ8jKmyZ8acZYW8OypzqIcIiBDxc45QsKaSFHvhQD8I3wBMv1f2hQqNcs" /&gt;&lt;input name="Input.RememberMe" type="hidden" value="false" /&gt;&lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer b-1ecnte1tra class="footer" role="contentinfo"&gt;
+        &lt;div b-1ecnte1tra class="content has-text-centered"&gt;
+            &lt;p b-1ecnte1tra&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt; &amp;copy; 2025 - A website monitoring solution.
+                &lt;br b-1ecnte1tra /&gt;
+                &lt;a href="/Privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;/p&gt;
+            &lt;p b-1ecnte1tra class="is-size-7 has-text-grey"&gt;
+                Built with &lt;i b-1ecnte1tra class="fas fa-heart has-text-danger" aria-hidden="true"&gt;&lt;/i&gt; using ASP.NET Core, Bulma, HTMX, and Alpine.js
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Custom JavaScript --&gt;
+    &lt;script src="/js/site.js?v=dNyfOPkshBzB3toTXtYDgObzytikFs1uZbb9oQUTXsc"&gt;&lt;/script&gt;
+
+
+    &lt;script src="/lib/jquery-validation/dist/jquery.validate.min.js"&gt;&lt;/script&gt;&#xD;
+&lt;script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"&gt;&lt;/script&gt;&#xD;
+
+
+    &lt;script&gt;
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') &amp;&amp; !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    &lt;/script&gt;
+
+
+    &lt;!-- Initialize Bulma navbar burger and accessibility features --&gt;
+    &lt;script&gt;
+        document.addEventListener('DOMContentLoaded', () =&gt; {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Add a click event on each of them
+            $navbarBurgers.forEach(el =&gt; {
+                el.addEventListener('click', () =&gt; {
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = el.getAttribute('aria-expanded') === 'true';
+                    el.setAttribute('aria-expanded', !expanded);
+                });
+            });
+
+            // Close notifications when delete button is clicked
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn =&gt; {
+                deleteBtn.addEventListener('click', () =&gt; {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+
+            // Auto-remove notifications after 5 seconds
+            setTimeout(() =&gt; {
+                document.querySelectorAll('.notification').forEach(notification =&gt; {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() =&gt; notification.remove(), 500);
+                });
+            }, 5000);
+
+            // Focus management for accessibility
+            const skipLink = document.querySelector('.skip-to-main');
+            if (skipLink) {
+                skipLink.addEventListener('click', (e) =&gt; {
+                    e.preventDefault();
+                    const mainContent = document.getElementById('main-content');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // Initialize dropdowns for better accessibility
+            document.querySelectorAll('.navbar-dropdown').forEach(dropdown =&gt; {
+                dropdown.addEventListener('keydown', (e) =&gt; {
+                    if (e.key === 'Escape') {
+                        const parent = dropdown.closest('.has-dropdown');
+                        if (parent) {
+                            parent.classList.remove('is-active');
+                            const toggle = parent.querySelector('.navbar-link');
+                            if (toggle) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                                toggle.focus();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Initialize HTMX loading overlay
+            document.body.addEventListener('htmx:beforeRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay &amp;&amp; !evt.detail.target.hasAttribute('data-no-loading')) {
+                    overlay.style.display = 'flex';
+                }
+            });
+
+            document.body.addEventListener('htmx:afterRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.body.addEventListener('htmx:responseError', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Add CSRF token to all HTMX requests
+            document.body.addEventListener('htmx:configRequest', function(evt) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (csrfToken) {
+                    evt.detail.headers['X-CSRF-Token'] = csrfToken;
+                }
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" to contain "Background Service Test".</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.BackgroundService_ShouldNotCrash_Application() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs:line 275&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="348c23a8-9e9b-45d4-b640-26958f9af178" testId="d6e647ee-faf9-30ce-00e5-1a2d5f1db075" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.UserManagement_ShouldWork_ForAdmin" computerName="MPRZ" duration="00:00:00.0113408" startTime="2025-12-20T01:10:27.6419150+02:00" endTime="2025-12-20T01:10:27.6529578+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="348c23a8-9e9b-45d4-b640-26958f9af178">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected createResponse.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.UserManagement_ShouldWork_ForAdmin() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs:line 76&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b1838a79-3300-46fe-873f-a80d5d6ee8c7" testId="fbff87e5-34ee-9a99-c0ed-6e01fec0ad8d" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.WebsiteMonitoringCRUD_ShouldWork_ForAuthenticatedUser" computerName="MPRZ" duration="00:00:00.0271441" startTime="2025-12-20T01:10:27.6056556+02:00" endTime="2025-12-20T01:10:27.6186475+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1838a79-3300-46fe-873f-a80d5d6ee8c7">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected createWebsiteResponse.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.WebsiteMonitoringCRUD_ShouldWork_ForAuthenticatedUser() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs:line 124&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="55d73335-6f58-4e7f-a325-c926a029f896" testId="1aaaa758-bb16-3a9f-e708-dd6e256e9606" testName="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.AuthenticationFlow_ShouldWork_EndToEnd" computerName="MPRZ" duration="00:00:00.6437455" startTime="2025-12-20T01:10:24.8807500+02:00" endTime="2025-12-20T01:10:25.5400603+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="55d73335-6f58-4e7f-a325-c926a029f896">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected loginResponse.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.BadRequest {value: 400}.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.AuthenticationFlow_ShouldWork_EndToEnd() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs:line 37&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.AuthenticationFlow_ShouldWork_EndToEnd" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="1aaaa758-bb16-3a9f-e708-dd6e256e9606">
+      <Execution id="55d73335-6f58-4e7f-a325-c926a029f896" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="AuthenticationFlow_ShouldWork_EndToEnd" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.DashboardFunctionality_ShouldWork_Correctly" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="23263b09-277f-c866-9928-045e107fa922">
+      <Execution id="4493e244-957e-4580-b10f-21a5c440d1fc" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="DashboardFunctionality_ShouldWork_Correctly" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.BackgroundService_ShouldNotCrash_Application" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="94e219a9-c951-2899-d9bc-f066a6dbada1">
+      <Execution id="f619f855-fcfa-4db3-a87a-a69f164bea42" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="BackgroundService_ShouldNotCrash_Application" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.UserManagement_ShouldWork_ForAdmin" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="d6e647ee-faf9-30ce-00e5-1a2d5f1db075">
+      <Execution id="348c23a8-9e9b-45d4-b640-26958f9af178" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="UserManagement_ShouldWork_ForAdmin" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.NotificationService_ShouldBeMocked_InTests" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="715e6c3e-20a3-8db4-71c1-57a0cc7c1251">
+      <Execution id="5135707d-b50c-4ab1-aa3e-378414f6dcad" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="NotificationService_ShouldBeMocked_InTests" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.RoleBasedAccessControl_ShouldWork_Correctly" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="0568d5b7-e189-6d72-23ad-f583c6e6d6c6">
+      <Execution id="35f7b4e2-55ab-4b20-b77b-7d32abf7c820" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="RoleBasedAccessControl_ShouldWork_Correctly" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ComprehensiveIntegrationTests.WebsiteMonitoringCRUD_ShouldWork_ForAuthenticatedUser" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="fbff87e5-34ee-9a99-c0ed-6e01fec0ad8d">
+      <Execution id="b1838a79-3300-46fe-873f-a80d5d6ee8c7" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ComprehensiveIntegrationTests" name="WebsiteMonitoringCRUD_ShouldWork_ForAuthenticatedUser" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="715e6c3e-20a3-8db4-71c1-57a0cc7c1251" executionId="5135707d-b50c-4ab1-aa3e-378414f6dcad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0568d5b7-e189-6d72-23ad-f583c6e6d6c6" executionId="35f7b4e2-55ab-4b20-b77b-7d32abf7c820" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="23263b09-277f-c866-9928-045e107fa922" executionId="4493e244-957e-4580-b10f-21a5c440d1fc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="94e219a9-c951-2899-d9bc-f066a6dbada1" executionId="f619f855-fcfa-4db3-a87a-a69f164bea42" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d6e647ee-faf9-30ce-00e5-1a2d5f1db075" executionId="348c23a8-9e9b-45d4-b640-26958f9af178" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fbff87e5-34ee-9a99-c0ed-6e01fec0ad8d" executionId="b1838a79-3300-46fe-873f-a80d5d6ee8c7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1aaaa758-bb16-3a9f-e708-dd6e256e9606" executionId="55d73335-6f58-4e7f-a325-c926a029f896" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="7" executed="7" passed="1" failed="6" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)&#xD;
+[xUnit.net 00:00:00.11]   Discovering: WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.15]   Discovered:  WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.18]   Starting:    WebsiteMonitor.Tests&#xD;
+fail: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Error initializing database&#xD;
+      System.InvalidOperationException: Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Microsoft.EntityFrameworkCore.InMemory' have been registered in the service provider. Only a single database provider can be registered in a service provider. If possible, ensure that Entity Framework is managing its service provider by removing the call to 'UseInternalServiceProvider'. Otherwise, consider conditionally registering the database provider, or maintaining one service provider per database provider.&#xD;
+         at Microsoft.EntityFrameworkCore.Internal.DbContextServices.Initialize(IServiceProvider scopedProvider, DbContextOptions contextOptions, DbContext context)&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.get_ContextServices()&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.get_InternalServiceProvider()&#xD;
+         at Microsoft.EntityFrameworkCore.DbContext.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure&lt;System.IServiceProvider&gt;.get_Instance()&#xD;
+         at Microsoft.EntityFrameworkCore.Infrastructure.DatabaseFacade.Microsoft.EntityFrameworkCore.Infrastructure.IInfrastructure&lt;System.IServiceProvider&gt;.get_Instance()&#xD;
+         at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.GetRelationalService[TService](IInfrastructure`1 databaseFacade)&#xD;
+         at Microsoft.EntityFrameworkCore.RelationalDatabaseFacadeExtensions.MigrateAsync(DatabaseFacade databaseFacade, CancellationToken cancellationToken)&#xD;
+         at WebsiteMonitor.Data.DbInitializer.InitializeAsync() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Data\DbInitializer.cs:line 34&#xD;
+Error initializing database: Services for database providers 'Microsoft.EntityFrameworkCore.Sqlite', 'Microsoft.EntityFrameworkCore.InMemory' have been registered in the service provider. Only a single database provider can be registered in a service provider. If possible, ensure that Entity Framework is managing its service provider by removing the call to 'UseInternalServiceProvider'. Otherwise, consider conditionally registering the database provider, or maintaining one service provider per database provider.&#xD;
+info: WebsiteMonitor.Services.WebsiteMonitoringService[0]&#xD;
+      Website Monitoring Service started&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor&#xD;
+warn: Microsoft.AspNetCore.HttpsPolicy.HttpsRedirectionMiddleware[3]&#xD;
+      Failed to determine the https port for redirect.&#xD;
+     Warning:&#xD;
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and&#xD;
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for&#xD;
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.&#xD;
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.&#xD;
+     A paid commercial license supports the development and continued increasing support of&#xD;
+     Fluent Assertions users under both commercial and community licenses. Help us&#xD;
+     keep Fluent Assertions at the forefront of unit testing.&#xD;
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/&#xD;
+[xUnit.net 00:00:00.87]       Expected loginResponse.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.BadRequest {value: 400}.&#xD;
+[xUnit.net 00:00:00.87]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:00.87]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:00.87]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs(37,0): at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.AuthenticationFlow_ShouldWork_EndToEnd()&#xD;
+[xUnit.net 00:00:00.87]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.92]       Expected websitesContent "&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /&gt;
+    &lt;meta name="description" content="WebsiteMonitor - A modern website monitoring solution" /&gt;
+    &lt;meta name="keywords" content="website monitoring, uptime, monitoring, ASP.NET Core, Bulma, HTMX" /&gt;
+    &lt;meta name="author" content="WebsiteMonitor" /&gt;
+
+    &lt;!-- CSRF Token for AJAX requests --&gt;
+    &lt;meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYthLSDlFLUdYntctj0shYY8E4cDK43Yipc-bzOzcXY0z37Ct4DPZDsXJeL1Csy2AavP5IvOqRQ8jKmyZ8acZYW8OypzqIcIiBDxc45QsKaSFHvhQD8I3wBMv1f2hQqNcs" /&gt;
+
+    &lt;title&gt;Login - WebsiteMonitor&lt;/title&gt;
+
+    &lt;!-- Favicon --&gt;
+    &lt;link rel="icon" href="/favicon.ico" type="image/x-icon" /&gt;
+
+    &lt;!-- Bulma CSS --&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+          integrity="sha512-9vz3g6Q8XqK8Q8+8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Font Awesome --&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSHbNfqGr1fUjOioZ1hA1ELeN6dLp0CbBq1V2hDlRUtw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Custom CSS --&gt;
+    &lt;link rel="stylesheet" href="/css/site.css?v=51_AsmFnooI3TvLJDCgfXYruDAlBk5eRBVYsvm2F9Io" /&gt;
+    &lt;link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" /&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcFq0aJtVc4Z8j/wpPaDd6zVnY4wpBGIrqKkFvE8eZ0tKbKtI+6SZ"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+
+    &lt;!-- HTMX extensions for better UX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/loading-states.js"&gt;&lt;/script&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/class-tools.js"&gt;&lt;/script&gt;
+
+    &lt;!-- Alpine.js --&gt;
+    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+            integrity="sha512-4Q8N6X5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip to main content link for accessibility --&gt;
+    &lt;a b-1ecnte1tra href="#main-content" class="skip-to-main"&gt;Skip to main content&lt;/a&gt;
+
+    &lt;!-- Loading overlay for HTMX requests --&gt;
+    &lt;div b-1ecnte1tra id="htmx-loading-overlay" class="loading-overlay" style="display: none;"&gt;
+        &lt;div b-1ecnte1tra class="has-text-centered"&gt;
+            &lt;div b-1ecnte1tra class="spinner" style="width: 3rem; height: 3rem;"&gt;&lt;/div&gt;
+            &lt;p b-1ecnte1tra class="mt-3"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation"&gt;
+        &lt;div b-1ecnte1tra class="navbar-brand"&gt;
+            &lt;a class="navbar-item" aria-label="WebsiteMonitor Home" href="/"&gt;
+                &lt;i b-1ecnte1tra class="fas fa-globe mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt;
+            &lt;/a&gt;
+
+            &lt;a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample"&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu"&gt;
+            &lt;div b-1ecnte1tra class="navbar-start"&gt;
+                &lt;a class="navbar-item" aria-label="Home" href="/"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-home mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Websites" href="/Websites"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-globe-americas mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Websites
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Dashboard" href="/Dashboard"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-tachometer-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Dashboard
+                &lt;/a&gt;
+                &lt;!-- Additional navigation will be added by other tasks --&gt;
+            &lt;/div&gt;
+
+            &lt;div b-1ecnte1tra class="navbar-end"&gt;
+                &lt;div b-1ecnte1tra class="navbar-item"&gt;
+                    &lt;div b-1ecnte1tra class="buttons"&gt;
+                            &lt;a class="button is-light" aria-label="Login" href="/Account/Login"&gt;
+                                &lt;i b-1ecnte1tra class="fas fa-sign-in-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                                Login
+                            &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;section b-1ecnte1tra id="main-content" class="section" tabindex="-1"&gt;
+        &lt;div b-1ecnte1tra class="container"&gt;
+
+
+
+&lt;div class="container"&gt;
+    &lt;div class="columns is-centered"&gt;
+        &lt;div class="column is-half"&gt;
+            &lt;div class="box"&gt;
+                &lt;h1 class="title has-text-centered"&gt;Login&lt;/h1&gt;
+
+                &lt;form method="post" action="/Account/Login?ReturnUrl=%2FWebsites"&gt;
+
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Username"&gt;Username&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-user"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Password"&gt;Password&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-lock"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;label class="checkbox"&gt;
+                                &lt;input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" /&gt;
+                                Remember me
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;button type="submit" class="button is-primary is-fullwidth"&gt;Login&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control has-text-centered"&gt;
+                            &lt;p class="is-size-7"&gt;
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            &lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYthLSDlFLUdYntctj0shYY8E4cDK43Yipc-bzOzcXY0z37Ct4DPZDsXJeL1Csy2AavP5IvOqRQ8jKmyZ8acZYW8OypzqIcIiBDxc45QsKaSFHvhQD8I3wBMv1f2hQqNcs" /&gt;&lt;input name="Input.RememberMe" type="hidden" value="false" /&gt;&lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer b-1ecnte1tra class="footer" role="contentinfo"&gt;
+        &lt;div b-1ecnte1tra class="content has-text-centered"&gt;
+            &lt;p b-1ecnte1tra&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt; &amp;copy; 2025 - A website monitoring solution.
+                &lt;br b-1ecnte1tra /&gt;
+                &lt;a href="/Privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;/p&gt;
+            &lt;p b-1ecnte1tra class="is-size-7 has-text-grey"&gt;
+                Built with &lt;i b-1ecnte1tra class="fas fa-heart has-text-danger" aria-hidden="true"&gt;&lt;/i&gt; using ASP.NET Core, Bulma, HTMX, and Alpine.js
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Custom JavaScript --&gt;
+    &lt;script src="/js/site.js?v=dNyfOPkshBzB3toTXtYDgObzytikFs1uZbb9oQUTXsc"&gt;&lt;/script&gt;
+
+
+    &lt;script src="/lib/jquery-validation/dist/jquery.validate.min.js"&gt;&lt;/script&gt;&#xD;
+[xUnit.net 00:00:02.92]       &lt;script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"&gt;&lt;/script&gt;&#xD;
+[xUnit.net 00:00:02.92]       
+
+    &lt;script&gt;
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') &amp;&amp; !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    &lt;/script&gt;
+
+
+    &lt;!-- Initialize Bulma navbar burger and accessibility features --&gt;
+    &lt;script&gt;
+        document.addEventListener('DOMContentLoaded', () =&gt; {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Add a click event on each of them
+            $navbarBurgers.forEach(el =&gt; {
+                el.addEventListener('click', () =&gt; {
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = el.getAttribute('aria-expanded') === 'true';
+                    el.setAttribute('aria-expanded', !expanded);
+                });
+            });
+
+            // Close notifications when delete button is clicked
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn =&gt; {
+                deleteBtn.addEventListener('click', () =&gt; {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+
+            // Auto-remove notifications after 5 seconds
+            setTimeout(() =&gt; {
+                document.querySelectorAll('.notification').forEach(notification =&gt; {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() =&gt; notification.remove(), 500);
+                });
+            }, 5000);
+
+            // Focus management for accessibility
+            const skipLink = document.querySelector('.skip-to-main');
+            if (skipLink) {
+                skipLink.addEventListener('click', (e) =&gt; {
+                    e.preventDefault();
+                    const mainContent = document.getElementById('main-content');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // Initialize dropdowns for better accessibility
+            document.querySelectorAll('.navbar-dropdown').forEach(dropdown =&gt; {
+                dropdown.addEventListener('keydown', (e) =&gt; {
+                    if (e.key === 'Escape') {
+                        const parent = dropdown.closest('.has-dropdown');
+                        if (parent) {
+                            parent.classList.remove('is-active');
+                            const toggle = parent.querySelector('.navbar-link');
+                            if (toggle) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                                toggle.focus();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Initialize HTMX loading overlay
+            document.body.addEventListener('htmx:beforeRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay &amp;&amp; !evt.detail.target.hasAttribute('data-no-loading')) {
+                    overlay.style.display = 'flex';
+                }
+            });
+
+            document.body.addEventListener('htmx:afterRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.body.addEventListener('htmx:responseError', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Add CSRF token to all HTMX requests
+            document.body.addEventListener('htmx:configRequest', function(evt) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (csrfToken) {
+                    evt.detail.headers['X-CSRF-Token'] = csrfToken;
+                }
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" to contain "Background Service Test".&#xD;
+[xUnit.net 00:00:02.92]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:02.92]            at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:02.92]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs(275,0): at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.BackgroundService_ShouldNotCrash_Application()&#xD;
+[xUnit.net 00:00:02.92]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.94]       Expected createWebsiteResponse.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.&#xD;
+[xUnit.net 00:00:02.94]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:02.94]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:02.94]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs(124,0): at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.WebsiteMonitoringCRUD_ShouldWork_ForAuthenticatedUser()&#xD;
+[xUnit.net 00:00:02.94]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.96]       Expected websitesContent "&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /&gt;
+    &lt;meta name="description" content="WebsiteMonitor - A modern website monitoring solution" /&gt;
+    &lt;meta name="keywords" content="website monitoring, uptime, monitoring, ASP.NET Core, Bulma, HTMX" /&gt;
+    &lt;meta name="author" content="WebsiteMonitor" /&gt;
+
+    &lt;!-- CSRF Token for AJAX requests --&gt;
+    &lt;meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYs17IElP3gCCmMCfcWSjfid6f74OX06BVnMqXt47bbJDVBsbSjb8fN5Ue990mf58S43yCdO6sjDFo86VxcrrQ7BkvMq94CkcePSWFX9QWkBrDbnv4tJHByIR_tiV8pFiI" /&gt;
+
+    &lt;title&gt;Login - WebsiteMonitor&lt;/title&gt;
+
+    &lt;!-- Favicon --&gt;
+    &lt;link rel="icon" href="/favicon.ico" type="image/x-icon" /&gt;
+
+    &lt;!-- Bulma CSS --&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+          integrity="sha512-9vz3g6Q8XqK8Q8+8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Font Awesome --&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSHbNfqGr1fUjOioZ1hA1ELeN6dLp0CbBq1V2hDlRUtw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Custom CSS --&gt;
+    &lt;link rel="stylesheet" href="/css/site.css?v=51_AsmFnooI3TvLJDCgfXYruDAlBk5eRBVYsvm2F9Io" /&gt;
+    &lt;link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" /&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcFq0aJtVc4Z8j/wpPaDd6zVnY4wpBGIrqKkFvE8eZ0tKbKtI+6SZ"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+
+    &lt;!-- HTMX extensions for better UX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/loading-states.js"&gt;&lt;/script&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/class-tools.js"&gt;&lt;/script&gt;
+
+    &lt;!-- Alpine.js --&gt;
+    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+            integrity="sha512-4Q8N6X5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip to main content link for accessibility --&gt;
+    &lt;a b-1ecnte1tra href="#main-content" class="skip-to-main"&gt;Skip to main content&lt;/a&gt;
+
+    &lt;!-- Loading overlay for HTMX requests --&gt;
+    &lt;div b-1ecnte1tra id="htmx-loading-overlay" class="loading-overlay" style="display: none;"&gt;
+        &lt;div b-1ecnte1tra class="has-text-centered"&gt;
+            &lt;div b-1ecnte1tra class="spinner" style="width: 3rem; height: 3rem;"&gt;&lt;/div&gt;
+            &lt;p b-1ecnte1tra class="mt-3"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation"&gt;
+        &lt;div b-1ecnte1tra class="navbar-brand"&gt;
+            &lt;a class="navbar-item" aria-label="WebsiteMonitor Home" href="/"&gt;
+                &lt;i b-1ecnte1tra class="fas fa-globe mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt;
+            &lt;/a&gt;
+
+            &lt;a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample"&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu"&gt;
+            &lt;div b-1ecnte1tra class="navbar-start"&gt;
+                &lt;a class="navbar-item" aria-label="Home" href="/"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-home mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Websites" href="/Websites"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-globe-americas mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Websites
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Dashboard" href="/Dashboard"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-tachometer-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Dashboard
+                &lt;/a&gt;
+                &lt;!-- Additional navigation will be added by other tasks --&gt;
+            &lt;/div&gt;
+
+            &lt;div b-1ecnte1tra class="navbar-end"&gt;
+                &lt;div b-1ecnte1tra class="navbar-item"&gt;
+                    &lt;div b-1ecnte1tra class="buttons"&gt;
+                            &lt;a class="button is-light" aria-label="Login" href="/Account/Login"&gt;
+                                &lt;i b-1ecnte1tra class="fas fa-sign-in-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                                Login
+                            &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;section b-1ecnte1tra id="main-content" class="section" tabindex="-1"&gt;
+        &lt;div b-1ecnte1tra class="container"&gt;
+
+
+
+&lt;div class="container"&gt;
+    &lt;div class="columns is-centered"&gt;
+        &lt;div class="column is-half"&gt;
+            &lt;div class="box"&gt;
+                &lt;h1 class="title has-text-centered"&gt;Login&lt;/h1&gt;
+
+                &lt;form method="post" action="/Account/Login?ReturnUrl=%2FWebsites"&gt;
+
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Username"&gt;Username&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-user"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Password"&gt;Password&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-lock"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;label class="checkbox"&gt;
+                                &lt;input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" /&gt;
+                                Remember me
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;button type="submit" class="button is-primary is-fullwidth"&gt;Login&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control has-text-centered"&gt;
+                            &lt;p class="is-size-7"&gt;
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            &lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqYs17IElP3gCCmMCfcWSjfid6f74OX06BVnMqXt47bbJDVBsbSjb8fN5Ue990mf58S43yCdO6sjDFo86VxcrrQ7BkvMq94CkcePSWFX9QWkBrDbnv4tJHByIR_tiV8pFiI" /&gt;&lt;input name="Input.RememberMe" type="hidden" value="false" /&gt;&lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer b-1ecnte1tra class="footer" role="contentinfo"&gt;
+        &lt;div b-1ecnte1tra class="content has-text-centered"&gt;
+            &lt;p b-1ecnte1tra&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt; &amp;copy; 2025 - A website monitoring solution.
+                &lt;br b-1ecnte1tra /&gt;
+                &lt;a href="/Privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;/p&gt;
+            &lt;p b-1ecnte1tra class="is-size-7 has-text-grey"&gt;
+                Built with &lt;i b-1ecnte1tra class="fas fa-heart has-text-danger" aria-hidden="true"&gt;&lt;/i&gt; using ASP.NET Core, Bulma, HTMX, and Alpine.js
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Custom JavaScript --&gt;
+    &lt;script src="/js/site.js?v=dNyfOPkshBzB3toTXtYDgObzytikFs1uZbb9oQUTXsc"&gt;&lt;/script&gt;
+
+
+    &lt;script src="/lib/jquery-validation/dist/jquery.validate.min.js"&gt;&lt;/script&gt;&#xD;
+[xUnit.net 00:00:02.96]       &lt;script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"&gt;&lt;/script&gt;&#xD;
+[xUnit.net 00:00:02.96]       
+
+    &lt;script&gt;
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') &amp;&amp; !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    &lt;/script&gt;
+
+
+    &lt;!-- Initialize Bulma navbar burger and accessibility features --&gt;
+    &lt;script&gt;
+        document.addEventListener('DOMContentLoaded', () =&gt; {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Add a click event on each of them
+            $navbarBurgers.forEach(el =&gt; {
+                el.addEventListener('click', () =&gt; {
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = el.getAttribute('aria-expanded') === 'true';
+                    el.setAttribute('aria-expanded', !expanded);
+                });
+            });
+
+            // Close notifications when delete button is clicked
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn =&gt; {
+                deleteBtn.addEventListener('click', () =&gt; {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+
+            // Auto-remove notifications after 5 seconds
+            setTimeout(() =&gt; {
+                document.querySelectorAll('.notification').forEach(notification =&gt; {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() =&gt; notification.remove(), 500);
+                });
+            }, 5000);
+
+            // Focus management for accessibility
+            const skipLink = document.querySelector('.skip-to-main');
+            if (skipLink) {
+                skipLink.addEventListener('click', (e) =&gt; {
+                    e.preventDefault();
+                    const mainContent = document.getElementById('main-content');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // Initialize dropdowns for better accessibility
+            document.querySelectorAll('.navbar-dropdown').forEach(dropdown =&gt; {
+                dropdown.addEventListener('keydown', (e) =&gt; {
+                    if (e.key === 'Escape') {
+                        const parent = dropdown.closest('.has-dropdown');
+                        if (parent) {
+                            parent.classList.remove('is-active');
+                            const toggle = parent.querySelector('.navbar-link');
+                            if (toggle) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                                toggle.focus();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Initialize HTMX loading overlay
+            document.body.addEventListener('htmx:beforeRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay &amp;&amp; !evt.detail.target.hasAttribute('data-no-loading')) {
+                    overlay.style.display = 'flex';
+                }
+            });
+
+            document.body.addEventListener('htmx:afterRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.body.addEventListener('htmx:responseError', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Add CSRF token to all HTMX requests
+            document.body.addEventListener('htmx:configRequest', function(evt) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (csrfToken) {
+                    evt.detail.headers['X-CSRF-Token'] = csrfToken;
+                }
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" to contain "User Website".&#xD;
+[xUnit.net 00:00:02.96]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:02.96]            at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:02.96]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs(196,0): at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.RoleBasedAccessControl_ShouldWork_Correctly()&#xD;
+[xUnit.net 00:00:02.96]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:02.98]       Expected createResponse.StatusCode to be HttpStatusCode.Found {value: 302}, but found HttpStatusCode.OK {value: 200}.&#xD;
+[xUnit.net 00:00:02.98]       Stack Trace:&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:02.98]            at FluentAssertions.Primitives.EnumAssertions`2.Be(TEnum expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:02.98]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs(76,0): at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.UserManagement_ShouldWork_ForAdmin()&#xD;
+[xUnit.net 00:00:02.98]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:06.01]       Expected dashboardContent "&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="utf-8" /&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" /&gt;
+    &lt;meta name="description" content="WebsiteMonitor - A modern website monitoring solution" /&gt;
+    &lt;meta name="keywords" content="website monitoring, uptime, monitoring, ASP.NET Core, Bulma, HTMX" /&gt;
+    &lt;meta name="author" content="WebsiteMonitor" /&gt;
+
+    &lt;!-- CSRF Token for AJAX requests --&gt;
+    &lt;meta name="csrf-token" content="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqbQ87oU_5Y-nbACXli5DteDlzBdfTyKIaseWeZ8j3tG1SRrugnJ1VoKYIy9LRX9Di6Xjp8o1Lk7EnAMFZo9KMjReSXafr5KUTatnEBeVarL5lxfQkwJW5IMNNY8g8GgTag" /&gt;
+
+    &lt;title&gt;Login - WebsiteMonitor&lt;/title&gt;
+
+    &lt;!-- Favicon --&gt;
+    &lt;link rel="icon" href="/favicon.ico" type="image/x-icon" /&gt;
+
+    &lt;!-- Bulma CSS --&gt;
+    &lt;link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.2/css/bulma.min.css"
+          integrity="sha512-9vz3g6Q8XqK8Q8+8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q8Q=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Font Awesome --&gt;
+    &lt;link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+          integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSHbNfqGr1fUjOioZ1hA1ELeN6dLp0CbBq1V2hDlRUtw=="
+          crossorigin="anonymous"
+          referrerpolicy="no-referrer" /&gt;
+
+    &lt;!-- Custom CSS --&gt;
+    &lt;link rel="stylesheet" href="/css/site.css?v=51_AsmFnooI3TvLJDCgfXYruDAlBk5eRBVYsvm2F9Io" /&gt;
+    &lt;link rel="stylesheet" href="/WebsiteMonitor.styles.css?v=C2XqrRlILOlVab42u-tSZndZRnFyRnKA11YnfT6ovSM" /&gt;
+
+    &lt;!-- HTMX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4"
+            integrity="sha384-HGfztofotfshcFq0aJtVc4Z8j/wpPaDd6zVnY4wpBGIrqKkFvE8eZ0tKbKtI+6SZ"
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+
+    &lt;!-- HTMX extensions for better UX --&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/loading-states.js"&gt;&lt;/script&gt;
+    &lt;script src="https://unpkg.com/htmx.org@2.0.4/dist/ext/class-tools.js"&gt;&lt;/script&gt;
+
+    &lt;!-- Alpine.js --&gt;
+    &lt;script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"
+            integrity="sha512-4Q8N6X5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q5Q=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer"&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Skip to main content link for accessibility --&gt;
+    &lt;a b-1ecnte1tra href="#main-content" class="skip-to-main"&gt;Skip to main content&lt;/a&gt;
+
+    &lt;!-- Loading overlay for HTMX requests --&gt;
+    &lt;div b-1ecnte1tra id="htmx-loading-overlay" class="loading-overlay" style="display: none;"&gt;
+        &lt;div b-1ecnte1tra class="has-text-centered"&gt;
+            &lt;div b-1ecnte1tra class="spinner" style="width: 3rem; height: 3rem;"&gt;&lt;/div&gt;
+            &lt;p b-1ecnte1tra class="mt-3"&gt;Loading...&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- Navigation --&gt;
+    &lt;nav b-1ecnte1tra class="navbar is-primary" role="navigation" aria-label="main navigation"&gt;
+        &lt;div b-1ecnte1tra class="navbar-brand"&gt;
+            &lt;a class="navbar-item" aria-label="WebsiteMonitor Home" href="/"&gt;
+                &lt;i b-1ecnte1tra class="fas fa-globe mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt;
+            &lt;/a&gt;
+
+            &lt;a b-1ecnte1tra role="button" class="navbar-burger" aria-label="menu" aria-expanded="false" data-target="navbarBasicExample"&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+                &lt;span b-1ecnte1tra aria-hidden="true"&gt;&lt;/span&gt;
+            &lt;/a&gt;
+        &lt;/div&gt;
+
+        &lt;div b-1ecnte1tra id="navbarBasicExample" class="navbar-menu"&gt;
+            &lt;div b-1ecnte1tra class="navbar-start"&gt;
+                &lt;a class="navbar-item" aria-label="Home" href="/"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-home mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Home
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Websites" href="/Websites"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-globe-americas mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Websites
+                &lt;/a&gt;
+                &lt;a class="navbar-item" aria-label="Dashboard" href="/Dashboard"&gt;
+                    &lt;i b-1ecnte1tra class="fas fa-tachometer-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                    Dashboard
+                &lt;/a&gt;
+                &lt;!-- Additional navigation will be added by other tasks --&gt;
+            &lt;/div&gt;
+
+            &lt;div b-1ecnte1tra class="navbar-end"&gt;
+                &lt;div b-1ecnte1tra class="navbar-item"&gt;
+                    &lt;div b-1ecnte1tra class="buttons"&gt;
+                            &lt;a class="button is-light" aria-label="Login" href="/Account/Login"&gt;
+                                &lt;i b-1ecnte1tra class="fas fa-sign-in-alt mr-2" aria-hidden="true"&gt;&lt;/i&gt;
+                                Login
+                            &lt;/a&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/nav&gt;
+
+    &lt;!-- Main Content --&gt;
+    &lt;section b-1ecnte1tra id="main-content" class="section" tabindex="-1"&gt;
+        &lt;div b-1ecnte1tra class="container"&gt;
+
+
+
+&lt;div class="container"&gt;
+    &lt;div class="columns is-centered"&gt;
+        &lt;div class="column is-half"&gt;
+            &lt;div class="box"&gt;
+                &lt;h1 class="title has-text-centered"&gt;Login&lt;/h1&gt;
+
+                &lt;form method="post" action="/Account/Login?ReturnUrl=%2FDashboard"&gt;
+
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Username"&gt;Username&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" placeholder="Enter your username" type="text" data-val="true" data-val-required="Username is required" id="Input_Username" name="Input.Username" value="" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-user"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Username" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;label class="label" for="Input_Password"&gt;Password&lt;/label&gt;
+                        &lt;div class="control has-icons-left"&gt;
+                            &lt;input class="input" type="password" placeholder="Enter your password" data-val="true" data-val-required="Password is required" id="Input_Password" name="Input.Password" /&gt;
+                            &lt;span class="icon is-small is-left"&gt;
+                                &lt;i class="fas fa-lock"&gt;&lt;/i&gt;
+                            &lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;span class="help is-danger field-validation-valid" data-valmsg-for="Input.Password" data-valmsg-replace="true"&gt;&lt;/span&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;label class="checkbox"&gt;
+                                &lt;input type="checkbox" data-val="true" data-val-required="The Remember me field is required." id="Input_RememberMe" name="Input.RememberMe" value="true" /&gt;
+                                Remember me
+                            &lt;/label&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control"&gt;
+                            &lt;button type="submit" class="button is-primary is-fullwidth"&gt;Login&lt;/button&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+
+                    &lt;div class="field"&gt;
+                        &lt;div class="control has-text-centered"&gt;
+                            &lt;p class="is-size-7"&gt;
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            &lt;/p&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;input name="__RequestVerificationToken" type="hidden" value="CfDJ8HXZ5BFUbjxPiDS_xcb7ZqbQ87oU_5Y-nbACXli5DteDlzBdfTyKIaseWeZ8j3tG1SRrugnJ1VoKYIy9LRX9Di6Xjp8o1Lk7EnAMFZo9KMjReSXafr5KUTatnEBeVarL5lxfQkwJW5IMNNY8g8GgTag" /&gt;&lt;input name="Input.RememberMe" type="hidden" value="false" /&gt;&lt;/form&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;
+
+
+        &lt;/div&gt;
+    &lt;/section&gt;
+
+    &lt;!-- Footer --&gt;
+    &lt;footer b-1ecnte1tra class="footer" role="contentinfo"&gt;
+        &lt;div b-1ecnte1tra class="content has-text-centered"&gt;
+            &lt;p b-1ecnte1tra&gt;
+                &lt;strong b-1ecnte1tra&gt;WebsiteMonitor&lt;/strong&gt; &amp;copy; 2025 - A website monitoring solution.
+                &lt;br b-1ecnte1tra /&gt;
+                &lt;a href="/Privacy"&gt;Privacy Policy&lt;/a&gt;
+            &lt;/p&gt;
+            &lt;p b-1ecnte1tra class="is-size-7 has-text-grey"&gt;
+                Built with &lt;i b-1ecnte1tra class="fas fa-heart has-text-danger" aria-hidden="true"&gt;&lt;/i&gt; using ASP.NET Core, Bulma, HTMX, and Alpine.js
+            &lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/footer&gt;
+
+    &lt;!-- Custom JavaScript --&gt;
+    &lt;script src="/js/site.js?v=dNyfOPkshBzB3toTXtYDgObzytikFs1uZbb9oQUTXsc"&gt;&lt;/script&gt;
+
+
+    &lt;script src="/lib/jquery-validation/dist/jquery.validate.min.js"&gt;&lt;/script&gt;&#xD;
+[xUnit.net 00:00:06.01]       &lt;script src="/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"&gt;&lt;/script&gt;&#xD;
+[xUnit.net 00:00:06.01]       
+
+    &lt;script&gt;
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') &amp;&amp; !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    &lt;/script&gt;
+
+
+    &lt;!-- Initialize Bulma navbar burger and accessibility features --&gt;
+    &lt;script&gt;
+        document.addEventListener('DOMContentLoaded', () =&gt; {
+            // Get all "navbar-burger" elements
+            const $navbarBurgers = Array.prototype.slice.call(document.querySelectorAll('.navbar-burger'), 0);
+
+            // Add a click event on each of them
+            $navbarBurgers.forEach(el =&gt; {
+                el.addEventListener('click', () =&gt; {
+                    // Get the target from the "data-target" attribute
+                    const target = el.dataset.target;
+                    const $target = document.getElementById(target);
+
+                    // Toggle the "is-active" class on both the "navbar-burger" and the "navbar-menu"
+                    el.classList.toggle('is-active');
+                    $target.classList.toggle('is-active');
+
+                    // Update aria-expanded attribute for accessibility
+                    const expanded = el.getAttribute('aria-expanded') === 'true';
+                    el.setAttribute('aria-expanded', !expanded);
+                });
+            });
+
+            // Close notifications when delete button is clicked
+            document.querySelectorAll('.notification .delete').forEach(deleteBtn =&gt; {
+                deleteBtn.addEventListener('click', () =&gt; {
+                    deleteBtn.parentElement.remove();
+                });
+            });
+
+            // Auto-remove notifications after 5 seconds
+            setTimeout(() =&gt; {
+                document.querySelectorAll('.notification').forEach(notification =&gt; {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s';
+                    setTimeout(() =&gt; notification.remove(), 500);
+                });
+            }, 5000);
+
+            // Focus management for accessibility
+            const skipLink = document.querySelector('.skip-to-main');
+            if (skipLink) {
+                skipLink.addEventListener('click', (e) =&gt; {
+                    e.preventDefault();
+                    const mainContent = document.getElementById('main-content');
+                    if (mainContent) {
+                        mainContent.focus();
+                        mainContent.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            }
+
+            // Initialize dropdowns for better accessibility
+            document.querySelectorAll('.navbar-dropdown').forEach(dropdown =&gt; {
+                dropdown.addEventListener('keydown', (e) =&gt; {
+                    if (e.key === 'Escape') {
+                        const parent = dropdown.closest('.has-dropdown');
+                        if (parent) {
+                            parent.classList.remove('is-active');
+                            const toggle = parent.querySelector('.navbar-link');
+                            if (toggle) {
+                                toggle.setAttribute('aria-expanded', 'false');
+                                toggle.focus();
+                            }
+                        }
+                    }
+                });
+            });
+
+            // Initialize HTMX loading overlay
+            document.body.addEventListener('htmx:beforeRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay &amp;&amp; !evt.detail.target.hasAttribute('data-no-loading')) {
+                    overlay.style.display = 'flex';
+                }
+            });
+
+            document.body.addEventListener('htmx:afterRequest', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            document.body.addEventListener('htmx:responseError', function(evt) {
+                const overlay = document.getElementById('htmx-loading-overlay');
+                if (overlay) {
+                    overlay.style.display = 'none';
+                }
+            });
+
+            // Add CSRF token to all HTMX requests
+            document.body.addEventListener('htmx:configRequest', function(evt) {
+                const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
+                if (csrfToken) {
+                    evt.detail.headers['X-CSRF-Token'] = csrfToken;
+                }
+            });
+        });
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;" to contain "Website Status".&#xD;
+[xUnit.net 00:00:06.01]       Stack Trace:&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:06.01]            at FluentAssertions.Primitives.StringAssertions`1.Contain(String expected, String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:06.01]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ComprehensiveIntegrationTests.cs(224,0): at WebsiteMonitor.Tests.ComprehensiveIntegrationTests.DashboardFunctionality_ShouldWork_Correctly()&#xD;
+[xUnit.net 00:00:06.01]         --- End of stack trace from previous location ---&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:06.02]   Finished:    WebsiteMonitor.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:10:25.5434412+02:00">
+        <Text>[xUnit.net 00:00:00.87]     WebsiteMonitor.Tests.ComprehensiveIntegrationTests.AuthenticationFlow_ShouldWork_EndToEnd [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:10:27.5982519+02:00">
+        <Text>[xUnit.net 00:00:02.92]     WebsiteMonitor.Tests.ComprehensiveIntegrationTests.BackgroundService_ShouldNotCrash_Application [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:10:27.6192520+02:00">
+        <Text>[xUnit.net 00:00:02.94]     WebsiteMonitor.Tests.ComprehensiveIntegrationTests.WebsiteMonitoringCRUD_ShouldWork_ForAuthenticatedUser [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:10:27.6409369+02:00">
+        <Text>[xUnit.net 00:00:02.96]     WebsiteMonitor.Tests.ComprehensiveIntegrationTests.RoleBasedAccessControl_ShouldWork_Correctly [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:10:27.6534055+02:00">
+        <Text>[xUnit.net 00:00:02.98]     WebsiteMonitor.Tests.ComprehensiveIntegrationTests.UserManagement_ShouldWork_ForAdmin [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:10:30.6880199+02:00">
+        <Text>[xUnit.net 00:00:06.01]     WebsiteMonitor.Tests.ComprehensiveIntegrationTests.DashboardFunctionality_ShouldWork_Correctly [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

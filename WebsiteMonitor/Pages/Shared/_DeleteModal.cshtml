@@ -1,0 +1,66 @@
+@model WebsiteMonitor.Pages.Shared.DeleteModalModel
+
+<div id="delete-modal" class="modal" :class="{ 'is-active': showModal }" x-data="deleteModal()">
+    <div class="modal-background" x-on:click="closeModal()"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">Confirm Delete</p>
+            <button class="delete" aria-label="close" x-on:click="closeModal()"></button>
+        </header>
+        <section class="modal-card-body">
+            <p>Are you sure you want to delete <strong x-text="itemName"></strong>?</p>
+            <p class="has-text-danger mt-2">This action cannot be undone.</p>
+        </section>
+        <footer class="modal-card-foot">
+            <form method="post" :action="deleteUrl" id="delete-form" asp-antiforgery="true">
+                <button type="submit" class="button is-danger">Delete</button>
+                <button type="button" class="button" x-on:click="closeModal()">Cancel</button>
+            </form>
+        </footer>
+    </div>
+</div>
+
+<script>
+    function deleteModal() {
+        return {
+            showModal: false,
+            itemName: '',
+            deleteUrl: '',
+            
+            openModal(name, url) {
+                this.itemName = name;
+                this.deleteUrl = url;
+                this.showModal = true;
+            },
+            
+            closeModal() {
+                this.showModal = false;
+                this.itemName = '';
+                this.deleteUrl = '';
+            }
+        };
+    }
+    
+    // Global function to open delete modal
+    window.openDeleteModal = function(name, url) {
+        Alpine.store('deleteModal').openModal(name, url);
+    };
+    
+    // Initialize store
+    document.addEventListener('alpine:init', () => {
+        Alpine.store('deleteModal', {
+            openModal(name, url) {
+                const modal = document.querySelector('[x-data="deleteModal()"]');
+                if (modal) {
+                    modal.__x.$data.openModal(name, url);
+                }
+            },
+            closeModal() {
+                const modal = document.querySelector('[x-data="deleteModal()"]');
+                if (modal) {
+                    modal.__x.$data.closeModal();
+                }
+            }
+        });
+    });
+</script>

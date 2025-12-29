@@ -1,0 +1,50 @@
+@page
+@using WebsiteMonitor.Pages.Shared
+@model WebsiteMonitor.Pages.Websites.IndexModel
+@{
+    ViewData["Title"] = "Monitored Websites";
+}
+
+<div class="level">
+    <div class="level-left">
+        <div class="level-item">
+            <h1 class="title">Monitored Websites</h1>
+        </div>
+    </div>
+    <div class="level-right">
+        <div class="level-item">
+            <a asp-page="Create" class="button is-primary">
+                <i class="fas fa-plus mr-2"></i>
+                Add Website
+            </a>
+        </div>
+    </div>
+</div>
+
+@if (Model.Websites.Any())
+{
+    <partial name="_WebsitesTable" model="Model" />
+}
+else
+{
+    <div class="notification is-info">
+        <div class="content">
+            <p class="has-text-centered">
+                <i class="fas fa-globe fa-3x mb-4"></i>
+            </p>
+            <p class="has-text-centered">
+                No websites are being monitored yet.
+            </p>
+            <p class="has-text-centered mt-3">
+                <a asp-page="Create" class="button is-primary">
+                    <i class="fas fa-plus mr-2"></i>
+                    Add Your First Website
+                </a>
+            </p>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <!-- Initialize HTMX for delete operations -->
+}

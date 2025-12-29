@@ -1,0 +1,169 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="adaf8c86-738a-4479-a074-2b0dc545ac6d" name="tasos@MPRZ 2025-12-20 19:34:25" runUser="MPRZ\tasos" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-20T19:34:25.5826364+02:00" queuing="2025-12-20T19:34:25.5826370+02:00" start="2025-12-20T19:34:21.6155124+02:00" finish="2025-12-20T19:34:27.7129418+02:00" />
+  <TestSettings name="default" id="994b201b-a684-4d8b-aad9-6f51baf4ba98">
+    <Deployment runDeploymentRoot="tasos_MPRZ_2025-12-20_19_34_25" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="173a302f-1385-4319-bcb3-83be7340fa00" testId="a03246bf-ad9a-e00e-2b49-1d09b0f72174" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.Database_Should_Maintain_Referential_Integrity" computerName="MPRZ" duration="00:00:02.4913248" startTime="2025-12-20T19:34:23.0125193+02:00" endTime="2025-12-20T19:34:25.5158339+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="173a302f-1385-4319-bcb3-83be7340fa00" />
+    <UnitTestResult executionId="b91d06b3-c0be-40f8-a2e8-fa0a0b941c07" testId="586126a9-5379-3d08-40b0-3eb8f354250f" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.PasswordValidator_Should_Validate_Password_Strength" computerName="MPRZ" duration="00:00:00.0570754" startTime="2025-12-20T19:34:26.4653814+02:00" endTime="2025-12-20T19:34:26.5239190+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b91d06b3-c0be-40f8-a2e8-fa0a0b941c07">
+      <Output>
+        <ErrorInfo>
+          <Message>Expected strongResult.IsValid to be True, but found False.</Message>
+          <StackTrace>   at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+   at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+   at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+   at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+   at FluentAssertions.Primitives.BooleanAssertions`1.BeTrue(String because, Object[] becauseArgs)&#xD;
+   at WebsiteMonitor.Tests.ServiceLayerIntegrationTests.PasswordValidator_Should_Validate_Password_Strength() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ServiceLayerIntegrationTests.cs:line 69&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b6aaec3e-63f1-4ab4-8f0d-ce1b1c76a0ca" testId="71888c70-8fc4-1dd2-c613-0a9be136d2db" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.BackgroundService_Should_Start_Without_Crashing" computerName="MPRZ" duration="00:00:00.0015232" startTime="2025-12-20T19:34:26.7032538+02:00" endTime="2025-12-20T19:34:26.7065796+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b6aaec3e-63f1-4ab4-8f0d-ce1b1c76a0ca">
+      <Output>
+        <ErrorInfo>
+          <Message>System.InvalidOperationException : No service for type 'WebsiteMonitor.Services.WebsiteMonitoringService' has been registered.</Message>
+          <StackTrace>   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)&#xD;
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)&#xD;
+   at WebsiteMonitor.Tests.ServiceLayerIntegrationTests.BackgroundService_Should_Start_Without_Crashing() in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ServiceLayerIntegrationTests.cs:line 139&#xD;
+--- End of stack trace from previous location ---</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0e4e2a2c-6c90-4352-839d-31ad4f48bb26" testId="6e70e73d-4703-cc91-86ec-9e9d557dbf3a" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.NotificationService_Should_Be_Mocked" computerName="MPRZ" duration="00:00:00.0072671" startTime="2025-12-20T19:34:26.6702697+02:00" endTime="2025-12-20T19:34:26.6774825+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e4e2a2c-6c90-4352-839d-31ad4f48bb26" />
+    <UnitTestResult executionId="49ae9a52-2532-413f-b217-f5e10b105e6b" testId="607ad410-35b3-234c-060d-1d74673c2b05" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.AuthService_Should_Authenticate_Admin_User" computerName="MPRZ" duration="00:00:00.8721108" startTime="2025-12-20T19:34:26.7078047+02:00" endTime="2025-12-20T19:34:27.5786379+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="49ae9a52-2532-413f-b217-f5e10b105e6b" />
+    <UnitTestResult executionId="c15923f6-8ec5-41a0-bbe2-69dc7df4908b" testId="88804f24-7490-c336-88c3-4eca7c7c902f" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.WebsiteService_Should_Return_Websites_For_User" computerName="MPRZ" duration="00:00:00.1437378" startTime="2025-12-20T19:34:26.5352802+02:00" endTime="2025-12-20T19:34:26.6669112+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c15923f6-8ec5-41a0-bbe2-69dc7df4908b" />
+    <UnitTestResult executionId="660cc4be-4f41-4886-bb5b-21aebb47dc2b" testId="d952676e-bec9-0de1-aef5-c73809d84e1b" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.AuthService_Should_Reject_Invalid_Credentials" computerName="MPRZ" duration="00:00:00.9470360" startTime="2025-12-20T19:34:25.5521232+02:00" endTime="2025-12-20T19:34:26.4635304+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="660cc4be-4f41-4886-bb5b-21aebb47dc2b" />
+    <UnitTestResult executionId="a83cd304-3b2a-40df-80b6-716299e5a611" testId="74bb9624-43a9-b612-b531-625c091bbb4c" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.Test_Database_Seeding_Works" computerName="MPRZ" duration="00:00:00.0250559" startTime="2025-12-20T19:34:26.6778088+02:00" endTime="2025-12-20T19:34:26.7028157+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a83cd304-3b2a-40df-80b6-716299e5a611" />
+    <UnitTestResult executionId="5b5f1e0f-c2de-4747-a2ed-2f4e62f80a65" testId="3a80f9e2-4df8-fec8-3902-f8f7f7f0d13e" testName="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.Test_Role_Constants_Are_Correct" computerName="MPRZ" duration="00:00:00.0029570" startTime="2025-12-20T19:34:26.6673004+02:00" endTime="2025-12-20T19:34:26.6699700+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5b5f1e0f-c2de-4747-a2ed-2f4e62f80a65" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.AuthService_Should_Reject_Invalid_Credentials" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="d952676e-bec9-0de1-aef5-c73809d84e1b">
+      <Execution id="660cc4be-4f41-4886-bb5b-21aebb47dc2b" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="AuthService_Should_Reject_Invalid_Credentials" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.Test_Role_Constants_Are_Correct" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="3a80f9e2-4df8-fec8-3902-f8f7f7f0d13e">
+      <Execution id="5b5f1e0f-c2de-4747-a2ed-2f4e62f80a65" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="Test_Role_Constants_Are_Correct" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.WebsiteService_Should_Return_Websites_For_User" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="88804f24-7490-c336-88c3-4eca7c7c902f">
+      <Execution id="c15923f6-8ec5-41a0-bbe2-69dc7df4908b" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="WebsiteService_Should_Return_Websites_For_User" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.BackgroundService_Should_Start_Without_Crashing" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="71888c70-8fc4-1dd2-c613-0a9be136d2db">
+      <Execution id="b6aaec3e-63f1-4ab4-8f0d-ce1b1c76a0ca" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="BackgroundService_Should_Start_Without_Crashing" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.PasswordValidator_Should_Validate_Password_Strength" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="586126a9-5379-3d08-40b0-3eb8f354250f">
+      <Execution id="b91d06b3-c0be-40f8-a2e8-fa0a0b941c07" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="PasswordValidator_Should_Validate_Password_Strength" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.NotificationService_Should_Be_Mocked" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="6e70e73d-4703-cc91-86ec-9e9d557dbf3a">
+      <Execution id="0e4e2a2c-6c90-4352-839d-31ad4f48bb26" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="NotificationService_Should_Be_Mocked" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.Test_Database_Seeding_Works" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="74bb9624-43a9-b612-b531-625c091bbb4c">
+      <Execution id="a83cd304-3b2a-40df-80b6-716299e5a611" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="Test_Database_Seeding_Works" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.Database_Should_Maintain_Referential_Integrity" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="a03246bf-ad9a-e00e-2b49-1d09b0f72174">
+      <Execution id="173a302f-1385-4319-bcb3-83be7340fa00" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="Database_Should_Maintain_Referential_Integrity" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.ServiceLayerIntegrationTests.AuthService_Should_Authenticate_Admin_User" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="607ad410-35b3-234c-060d-1d74673c2b05">
+      <Execution id="49ae9a52-2532-413f-b217-f5e10b105e6b" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.ServiceLayerIntegrationTests" name="AuthService_Should_Authenticate_Admin_User" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="a03246bf-ad9a-e00e-2b49-1d09b0f72174" executionId="173a302f-1385-4319-bcb3-83be7340fa00" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="586126a9-5379-3d08-40b0-3eb8f354250f" executionId="b91d06b3-c0be-40f8-a2e8-fa0a0b941c07" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="71888c70-8fc4-1dd2-c613-0a9be136d2db" executionId="b6aaec3e-63f1-4ab4-8f0d-ce1b1c76a0ca" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6e70e73d-4703-cc91-86ec-9e9d557dbf3a" executionId="0e4e2a2c-6c90-4352-839d-31ad4f48bb26" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="607ad410-35b3-234c-060d-1d74673c2b05" executionId="49ae9a52-2532-413f-b217-f5e10b105e6b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="88804f24-7490-c336-88c3-4eca7c7c902f" executionId="c15923f6-8ec5-41a0-bbe2-69dc7df4908b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d952676e-bec9-0de1-aef5-c73809d84e1b" executionId="660cc4be-4f41-4886-bb5b-21aebb47dc2b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="74bb9624-43a9-b612-b531-625c091bbb4c" executionId="a83cd304-3b2a-40df-80b6-716299e5a611" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a80f9e2-4df8-fec8-3902-f8f7f7f0d13e" executionId="5b5f1e0f-c2de-4747-a2ed-2f4e62f80a65" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="9" executed="9" passed="7" failed="2" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)&#xD;
+[xUnit.net 00:00:00.14]   Discovering: WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.20]   Discovered:  WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.24]   Starting:    WebsiteMonitor.Tests&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20411]&#xD;
+      Acquiring an exclusive lock for migration application. See https://aka.ms/efcore-docs-migrations-lock for more information if this takes too long.&#xD;
+info: Microsoft.EntityFrameworkCore.Migrations[20405]&#xD;
+      No migrations were applied. The database is already up to date.&#xD;
+info: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Database migrations applied successfully&#xD;
+info: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Default admin user seeded&#xD;
+info: WebsiteMonitor.Data.DbInitializer[0]&#xD;
+      Database initialization completed successfully&#xD;
+info: WebsiteMonitor.Services.WebsiteMonitoringService[0]&#xD;
+      Website Monitoring Service started&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application started. Press Ctrl+C to shut down.&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Hosting environment: Development&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Content root path: C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor&#xD;
+     Warning:&#xD;
+     The component "Fluent Assertions" is governed by the rules defined in the Xceed License Agreement and&#xD;
+     the Xceed Fluent Assertions Community License. You may use Fluent Assertions free of charge for&#xD;
+     non-commercial use only. An active subscription is required to use Fluent Assertions for commercial use.&#xD;
+     Please contact Xceed Sales mailto:sales@xceed.com to acquire a subscription at a very low cost.&#xD;
+     A paid commercial license supports the development and continued increasing support of&#xD;
+     Fluent Assertions users under both commercial and community licenses. Help us&#xD;
+     keep Fluent Assertions at the forefront of unit testing.&#xD;
+     For more information, visit https://xceed.com/products/unit-testing/fluent-assertions/&#xD;
+warn: WebsiteMonitor.Services.AuthService[0]&#xD;
+      Authentication failed: Invalid password for user 'admin'&#xD;
+warn: WebsiteMonitor.Services.PasswordValidator[0]&#xD;
+      Password validation failed with 4 errors&#xD;
+warn: WebsiteMonitor.Services.PasswordValidator[0]&#xD;
+      Password validation failed with 1 errors&#xD;
+[xUnit.net 00:00:03.79]       Expected strongResult.IsValid to be True, but found False.&#xD;
+[xUnit.net 00:00:03.80]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Execution.LateBoundTestFramework.Throw(String message)&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Execution.DefaultAssertionStrategy.HandleFailure(String message)&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Execution.AssertionScope.AddPreFormattedFailure(String formattedFailureMessage)&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Execution.AssertionChain.FailWith(Func`1 getFailureReason)&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Execution.AssertionChain.FailWith(String message, Object[] args)&#xD;
+[xUnit.net 00:00:03.80]            at FluentAssertions.Primitives.BooleanAssertions`1.BeTrue(String because, Object[] becauseArgs)&#xD;
+[xUnit.net 00:00:03.80]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ServiceLayerIntegrationTests.cs(69,0): at WebsiteMonitor.Tests.ServiceLayerIntegrationTests.PasswordValidator_Should_Validate_Password_Strength()&#xD;
+[xUnit.net 00:00:03.80]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:03.97]       System.InvalidOperationException : No service for type 'WebsiteMonitor.Services.WebsiteMonitoringService' has been registered.&#xD;
+[xUnit.net 00:00:03.97]       Stack Trace:&#xD;
+[xUnit.net 00:00:03.97]            at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)&#xD;
+[xUnit.net 00:00:03.97]            at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)&#xD;
+[xUnit.net 00:00:03.97]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\ServiceLayerIntegrationTests.cs(139,0): at WebsiteMonitor.Tests.ServiceLayerIntegrationTests.BackgroundService_Should_Start_Without_Crashing()&#xD;
+[xUnit.net 00:00:03.97]         --- End of stack trace from previous location ---&#xD;
+info: WebsiteMonitor.Services.AuthService[0]&#xD;
+      User 'admin' authenticated successfully&#xD;
+info: Microsoft.Hosting.Lifetime[0]&#xD;
+      Application is shutting down...&#xD;
+[xUnit.net 00:00:04.87]   Finished:    WebsiteMonitor.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T19:34:26.5289574+02:00">
+        <Text>[xUnit.net 00:00:03.79]     WebsiteMonitor.Tests.ServiceLayerIntegrationTests.PasswordValidator_Should_Validate_Password_Strength [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T19:34:26.7076086+02:00">
+        <Text>[xUnit.net 00:00:03.97]     WebsiteMonitor.Tests.ServiceLayerIntegrationTests.BackgroundService_Should_Start_Without_Crashing [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,86 @@
+@model WebsiteMonitor.Pages.Websites.IndexModel
+
+<div class="table-container" id="websites-table">
+    <table class="table is-fullwidth is-striped is-hoverable">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>URL</th>
+                <th>Method</th>
+                <th>Interval</th>
+                <th>Status</th>
+                <th>Last Check</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var website in Model.Websites)
+            {
+                <tr>
+                    <td>
+                        <strong>@website.Name</strong>
+                        @if (!website.IsActive)
+                        {
+                            <span class="tag is-warning ml-2">Inactive</span>
+                        }
+                    </td>
+                    <td>
+                        <a href="@website.Url" target="_blank" class="is-family-monospace">
+                            @website.Url
+                        </a>
+                    </td>
+                    <td>
+                        <span class="tag is-info">@website.Method</span>
+                    </td>
+                    <td>@website.CheckIntervalMinutes min</td>
+                    <td>
+                        @{
+                            var statusClass = website.LastCheckStatus switch
+                            {
+                                "Up" => "is-success",
+                                "Down" => "is-danger",
+                                _ => "is-warning"
+                            };
+                        }
+                        <span class="tag @statusClass">
+                            @website.LastCheckStatus
+                        </span>
+                        @if (website.LastResponseTimeMs.HasValue)
+                        {
+                            <span class="ml-2">@website.LastResponseTimeMs ms</span>
+                        }
+                    </td>
+                    <td>
+                        @if (website.LastCheckedAt.HasValue)
+                        {
+                            <span title="@website.LastCheckedAt.Value.ToString("yyyy-MM-dd HH:mm:ss")">
+                                @website.LastCheckedAt.Value.ToLocalTime().ToString("MMM dd, HH:mm")
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="has-text-grey">Never</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="buttons are-small">
+                            <a asp-page="Edit" asp-route-id="@website.Id" class="button is-info is-light">
+                                <i class="fas fa-edit"></i>
+                            </a>
+                            <a asp-page="Details" asp-route-id="@website.Id" class="button is-link is-light">
+                                <i class="fas fa-eye"></i>
+                            </a>
+                            <form method="post" asp-page-handler="Delete" asp-route-id="@website.Id" asp-antiforgery="true"
+                                  onsubmit="return confirm('Are you sure you want to delete @website.Name?');"
+                                  hx-post="@Url.Page("Index", "Delete", new { id = website.Id })" hx-target="#websites-table" hx-swap="outerHTML">
+                                <button type="submit" class="button is-danger is-light" title="Delete website">
+                                    <i class="fas fa-trash"></i>
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

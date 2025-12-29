@@ -1,0 +1,249 @@
+@page "{id:int}"
+@model WebsiteMonitor.Pages.Websites.DetailsModel
+@{
+    ViewData["Title"] = "Website Details";
+}
+
+<div class="columns">
+    <div class="column is-two-thirds">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-title">
+                    <h2 class="title is-4">@Model.Website.Name</h2>
+                </div>
+                <div class="card-header-icon">
+                    @{
+                        var statusClass = Model.Website.LastCheckStatus switch
+                        {
+                            "Up" => "has-text-success",
+                            "Down" => "has-text-danger",
+                            _ => "has-text-warning"
+                        };
+                    }
+                    <span class="tag is-medium @statusClass">
+                        @Model.Website.LastCheckStatus
+                    </span>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="content">
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">URL</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    <a href="@Model.Website.Url" target="_blank" class="is-family-monospace">
+                                        @Model.Website.Url
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">Method</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    <span class="tag is-info">@Model.Website.Method</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">Check Interval</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    <span>@Model.Website.CheckIntervalMinutes minutes</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">Status</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    <span class="tag @statusClass">
+                                        @Model.Website.LastCheckStatus
+                                    </span>
+                                    @if (Model.Website.LastResponseTimeMs.HasValue)
+                                    {
+                                        <span class="ml-2">@Model.Website.LastResponseTimeMs ms</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">Last Check</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    @if (Model.Website.LastCheckedAt.HasValue)
+                                    {
+                                        <span title="@Model.Website.LastCheckedAt.Value.ToString("yyyy-MM-dd HH:mm:ss")">
+                                            @Model.Website.LastCheckedAt.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="has-text-grey">Never</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">Created</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    <span title="@Model.Website.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")">
+                                        @Model.Website.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="field is-horizontal">
+                        <div class="field-label is-normal">
+                            <label class="label">Active</label>
+                        </div>
+                        <div class="field-body">
+                            <div class="field">
+                                <div class="control">
+                                    <span class="tag @(Model.Website.IsActive ? "is-success" : "is-warning")">
+                                        @(Model.Website.IsActive ? "Yes" : "No")
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.Website.Headers))
+                    {
+                        <div class="field is-horizontal">
+                            <div class="field-label is-normal">
+                                <label class="label">Headers</label>
+                            </div>
+                            <div class="field-body">
+                                <div class="field">
+                                    <div class="control">
+                                        <pre class="is-family-monospace" style="font-size: 0.8rem;">@Model.Website.Headers</pre>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (Model.Website.User != null)
+                    {
+                        <div class="field is-horizontal">
+                            <div class="field-label is-normal">
+                                <label class="label">Owner</label>
+                            </div>
+                            <div class="field-body">
+                                <div class="field">
+                                    <div class="control">
+                                        <span>@Model.Website.User.Username</span>
+                                        <span class="tag is-light ml-2">@Model.Website.User.Role</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+            <footer class="card-footer">
+                <a asp-page="Edit" asp-route-id="@Model.Website.Id" class="card-footer-item">
+                    <i class="fas fa-edit mr-2"></i>
+                    Edit
+                </a>
+                <a asp-page="Index" class="card-footer-item">
+                    <i class="fas fa-list mr-2"></i>
+                    Back to List
+                </a>
+            </footer>
+        </div>
+    </div>
+
+    <div class="column is-one-third">
+        <div class="card">
+            <div class="card-header">
+                <div class="card-header-title">
+                    <h3 class="title is-5">Recent Checks</h3>
+                </div>
+            </div>
+            <div class="card-content">
+                @if (Model.RecentChecks.Any())
+                {
+                    <div class="content">
+                        @foreach (var check in Model.RecentChecks)
+                        {
+                            <div class="box mb-2">
+                                <div class="level is-mobile">
+                                    <div class="level-left">
+                                        <div class="level-item">
+                                            <span class="tag @(check.Success ? "is-success" : "is-danger")">
+                                                @(check.Success ? "Success" : "Failed")
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="level-right">
+                                        <div class="level-item">
+                                            <small class="has-text-grey">
+                                                @check.CheckedAt.ToLocalTime().ToString("HH:mm:ss")
+                                            </small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="content is-small">
+                                    <p>
+                                        <strong>Status:</strong> @check.StatusCode
+                                        @if (check.ResponseTimeMs.HasValue)
+                                        {
+                                            <span class="ml-2">
+                                                <strong>Time:</strong> @check.ResponseTimeMs ms
+                                            </span>
+                                        }
+                                    </p>
+                                    @if (!string.IsNullOrEmpty(check.ErrorMessage))
+                                    {
+                                        <p class="has-text-danger">
+                                            <strong>Error:</strong> @check.ErrorMessage
+                                        </p>
+                                    }
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="content has-text-centered">
+                        <p class="has-text-grey">No checks recorded yet.</p>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

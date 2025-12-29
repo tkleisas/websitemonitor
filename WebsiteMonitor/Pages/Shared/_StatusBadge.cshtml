@@ -1,0 +1,13 @@
+@model string
+
+@{
+    var status = Model ?? "Unknown";
+    var statusClass = status switch
+    {
+        "Up" => "is-success",
+        "Down" => "is-danger",
+        _ => "is-warning"
+    };
+}
+
+<span class="tag @statusClass">@status</span>

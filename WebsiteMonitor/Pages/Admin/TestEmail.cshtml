@@ -1,0 +1,91 @@
+@page
+@model WebsiteMonitor.Pages.Admin.TestEmailModel
+@{
+    ViewData["Title"] = "Test Email Notifications";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title">Test Email Notifications</h1>
+                <p class="subtitle">Send a test email to verify SMTP configuration</p>
+                
+                @if (!string.IsNullOrEmpty(Model.StatusMessage))
+                {
+                    <div class="notification @(Model.StatusMessage.Contains("Error") ? "is-danger" : "is-success")">
+                        <button class="delete"></button>
+                        @Model.StatusMessage
+                    </div>
+                }
+                
+                <div class="content">
+                    <p>Use this page to test the email notification system. Enter an email address below to send a test email.</p>
+                    
+                    <div class="notification is-info">
+                        <p><strong>Note:</strong> Make sure SMTP settings are properly configured in <code>appsettings.json</code> before testing.</p>
+                        <p>Current SMTP settings:</p>
+                        <ul>
+                            <li><strong>Host:</strong> @(Model.Configuration["SmtpSettings:Host"] ?? "Not configured")</li>
+                            <li><strong>Port:</strong> @(Model.Configuration["SmtpSettings:Port"] ?? "Not configured")</li>
+                            <li><strong>From Email:</strong> @(Model.Configuration["SmtpSettings:FromEmail"] ?? "Not configured")</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <form method="post" asp-antiforgery="true">
+                    <div class="field">
+                        <label class="label">Email Address</label>
+                        <div class="control">
+                            <input class="input" type="email" asp-for="EmailAddress" placeholder="Enter email address to test" required>
+                        </div>
+                        <span asp-validation-for="EmailAddress" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <button type="submit" class="button is-primary">Send Test Email</button>
+                        </div>
+                        <div class="control">
+                            <a href="/Admin" class="button is-light">Back to Admin</a>
+                        </div>
+                    </div>
+                </form>
+                
+                <hr>
+                
+                <div class="content">
+                    <h3>SMTP Configuration</h3>
+                    <p>To configure SMTP settings, edit the <code>appsettings.json</code> file:</p>
+                    <pre><code>"SmtpSettings": {
+    "Host": "smtp.gmail.com",
+    "Port": 587,
+    "EnableSsl": true,
+    "Username": "your-email@gmail.com",
+    "Password": "your-app-password",
+    "FromEmail": "noreply@websitemonitor.com",
+    "FromName": "Website Monitor",
+    "AdminEmail": "admin@example.com"
+}</code></pre>
+                    
+                    <div class="notification is-warning">
+                        <p><strong>Important:</strong> For Gmail, you need to use an App Password instead of your regular password. Enable 2-factor authentication and generate an App Password from your Google Account settings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Add delete button functionality for notifications
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.notification .delete').forEach(function(deleteButton) {
+                deleteButton.addEventListener('click', function() {
+                    this.parentElement.remove();
+                });
+            });
+        });
+    </script>
+}

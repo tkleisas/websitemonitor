@@ -1,0 +1,153 @@
+@page "{id:int}"
+@model WebsiteMonitor.Pages.Admin.EditModel
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="container">
+    <div class="level">
+        <div class="level-left">
+            <div class="level-item">
+                <h1 class="title">Edit User</h1>
+            </div>
+        </div>
+        <div class="level-right">
+            <div class="level-item">
+                <a asp-page="Users" class="button is-light">
+                    <i class="fas fa-arrow-left mr-2"></i>
+                    Back to Users
+                </a>
+            </div>
+        </div>
+    </div>
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="notification is-danger">
+            <button class="delete"></button>
+            @TempData["ErrorMessage"]
+        </div>
+    }
+
+    <div class="columns">
+        <div class="column is-half">
+            <div class="box">
+                <h2 class="subtitle">User Details</h2>
+                
+                <form method="post" asp-antiforgery="true">
+                    <input type="hidden" asp-for="UserModel.Id" />
+                    
+                    <div class="field">
+                        <label class="label">Username</label>
+                        <div class="control">
+                            <input class="input" type="text" asp-for="UserModel.Username" required>
+                        </div>
+                        <span asp-validation-for="UserModel.Username" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label">Email (Optional)</label>
+                        <div class="control">
+                            <input class="input" type="email" asp-for="UserModel.Email">
+                        </div>
+                        <span asp-validation-for="UserModel.Email" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label">Role</label>
+                        <div class="control">
+                            <div class="select">
+                                <select asp-for="UserModel.Role">
+                                    <option value="User">User</option>
+                                    <option value="Admin">Admin</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <label class="checkbox">
+                                <input type="checkbox" asp-for="UserModel.IsActive">
+                                Active
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="field is-grouped">
+                        <div class="control">
+                            <button type="submit" class="button is-primary">Update User</button>
+                        </div>
+                        <div class="control">
+                            <a asp-page="Users" class="button is-light">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="column is-half">
+            <div class="box">
+                <h2 class="subtitle">Password Management</h2>
+                
+                <div class="content">
+                    <p>
+                        Use the button below to reset this user's password. A new random password will be generated
+                        and displayed on the next screen.
+                    </p>
+                    <p class="has-text-danger">
+                        <strong>Warning:</strong> The user will need to use the new password to log in.
+                    </p>
+                </div>
+                
+                <form method="post" asp-page-handler="ResetPassword" asp-antiforgery="true"
+                      onsubmit="return confirm('Are you sure you want to reset this user\\'s password?');">
+                    <input type="hidden" asp-for="UserModel.Id" />
+                    <input type="hidden" asp-for="UserModel.Username" />
+                    
+                    <div class="field">
+                        <div class="control">
+                            <button type="submit" class="button is-danger">
+                                <i class="fas fa-key mr-2"></i>
+                                Reset Password
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="box">
+                <h2 class="subtitle">User Information</h2>
+                
+                <div class="content">
+                    <p>
+                        <strong>Note:</strong> When editing a user, you can change their role, email, and status.
+                        Username changes are allowed but should be used with caution as it may affect the user's
+                        ability to log in if they don't know their new username.
+                    </p>
+                    <p>
+                        To change a user's password, use the "Reset Password" button. The user will receive a
+                        new random password that they can use to log in.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Auto-dismiss notifications
+        document.addEventListener('DOMContentLoaded', () => {
+            (document.querySelectorAll('.notification .delete') || []).forEach(($delete) => {
+                const $notification = $delete.parentNode;
+                
+                $delete.addEventListener('click', () => {
+                    $notification.parentNode.removeChild($notification);
+                });
+            });
+        });
+    </script>
+}

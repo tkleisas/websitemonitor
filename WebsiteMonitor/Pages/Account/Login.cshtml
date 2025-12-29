@@ -1,0 +1,78 @@
+@page
+@model WebsiteMonitor.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="container">
+    <div class="columns is-centered">
+        <div class="column is-half">
+            <div class="box">
+                <h1 class="title has-text-centered">Login</h1>
+                
+                <form method="post" asp-antiforgery="true">
+                    <div asp-validation-summary="ModelOnly" class="notification is-danger"></div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="Input.Username"></label>
+                        <div class="control has-icons-left">
+                            <input class="input" asp-for="Input.Username" placeholder="Enter your username" />
+                            <span class="icon is-small is-left">
+                                <i class="fas fa-user"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Input.Username" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <label class="label" asp-for="Input.Password"></label>
+                        <div class="control has-icons-left">
+                            <input class="input" asp-for="Input.Password" type="password" placeholder="Enter your password" />
+                            <span class="icon is-small is-left">
+                                <i class="fas fa-lock"></i>
+                            </span>
+                        </div>
+                        <span asp-validation-for="Input.Password" class="help is-danger"></span>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <label class="checkbox">
+                                <input asp-for="Input.RememberMe" />
+                                @Html.DisplayNameFor(m => m.Input.RememberMe)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control">
+                            <button type="submit" class="button is-primary is-fullwidth">Login</button>
+                        </div>
+                    </div>
+                    
+                    <div class="field">
+                        <div class="control has-text-centered">
+                            <p class="is-size-7">
+                                Default admin credentials: username "admin", password "!$3cur3"
+                            </p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    
+    <script>
+        // Add Font Awesome icons if not already loaded
+        if (!document.querySelector('link[href*="font-awesome"]') && !document.querySelector('link[href*="fontawesome"]')) {
+            const faLink = document.createElement('link');
+            faLink.rel = 'stylesheet';
+            faLink.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
+            document.head.appendChild(faLink);
+        }
+    </script>
+}

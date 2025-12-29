@@ -1,0 +1,53 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Visual Studio / IDE
+.vs
+.vscode
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+bin/
+obj/
+publish/
+out/
+
+# NuGet
+*.nupkg
+*.snupkg
+
+# Docker
+Dockerfile*
+docker-compose*
+*.tar
+*.tar.gz
+
+# Documentation
+*.md
+LICENSE
+README*
+
+# Database files (will be created in container)
+*.db
+*.db-shm
+*.db-wal
+
+# Test files
+**/Tests/
+**/TestResults/
+*.trx
+
+# Scripts
+*.sh
+*.ps1
+*.cmd
+*.bat
+
+# OS files
+.DS_Store
+Thumbs.db

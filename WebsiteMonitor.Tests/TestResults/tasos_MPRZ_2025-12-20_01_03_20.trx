@@ -1,0 +1,598 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="18ea26aa-1383-4b33-9cd3-3c992f2a973c" name="tasos@MPRZ 2025-12-20 01:03:20" runUser="MPRZ\tasos" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-12-20T01:03:20.2976509+02:00" queuing="2025-12-20T01:03:20.2976513+02:00" start="2025-12-20T01:03:18.2101539+02:00" finish="2025-12-20T01:03:20.3118652+02:00" />
+  <TestSettings name="default" id="2f0ba0b8-d35e-4009-b74c-dc7109df8f3c">
+    <Deployment runDeploymentRoot="tasos_MPRZ_2025-12-20_01_03_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="429d3238-30a5-4cf2-88a6-3e35c34e34cf" testId="43e7bd8e-7a06-1052-a253-86ba9eb6a478" testName="WebsiteMonitor.Tests.BasicIntegrationTests.CreateWebsite_ShouldWork_ForAuthenticatedUser" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1040948+02:00" endTime="2025-12-20T01:03:20.1042041+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="429d3238-30a5-4cf2-88a6-3e35c34e34cf">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0d664b52-e8ce-45d8-94eb-fe966476b285" testId="12f66e5e-414a-49f9-c4cc-a465dd4dfbf1" testName="WebsiteMonitor.Tests.BasicIntegrationTests.Login_WithValidAdminCredentials_ShouldRedirectToDashboard" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1101273+02:00" endTime="2025-12-20T01:03:20.1128042+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0d664b52-e8ce-45d8-94eb-fe966476b285">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="76c16c22-47f4-41c3-be7e-9a683767244c" testId="ab3f4b10-e0f0-7df2-f332-5d3ed0e29948" testName="WebsiteMonitor.Tests.BasicIntegrationTests.Login_WithInvalidCredentials_ShouldReturnError" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1081520+02:00" endTime="2025-12-20T01:03:20.1082106+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="76c16c22-47f4-41c3-be7e-9a683767244c">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e9576e70-ea5a-48a4-bb8c-294acddc7976" testId="f61d1a3f-fb7c-4883-481e-1e51bb0edb8d" testName="WebsiteMonitor.Tests.BasicIntegrationTests.Admin_CanSeeAllWebsites" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1063454+02:00" endTime="2025-12-20T01:03:20.1064254+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e9576e70-ea5a-48a4-bb8c-294acddc7976">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9bf6fcc1-8aa5-425b-b7ad-3fa03cd778c4" testId="a4fd82ca-9608-e38d-5f70-142ac30bde2e" testName="WebsiteMonitor.Tests.BasicIntegrationTests.RegularUser_CanOnlySeeOwnWebsites" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1145780+02:00" endTime="2025-12-20T01:03:20.1182245+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9bf6fcc1-8aa5-425b-b7ad-3fa03cd778c4">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="015f9349-352a-4fd5-839a-3d1d6ebbde10" testId="654f5a77-2f94-9543-46a3-36451181cca4" testName="WebsiteMonitor.Tests.BasicIntegrationTests.LoginPage_ShouldBeAccessible_WithoutAuthentication" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1200800+02:00" endTime="2025-12-20T01:03:20.1241285+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="015f9349-352a-4fd5-839a-3d1d6ebbde10">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="846f0f81-e313-434c-a3cc-e7d2aee1a573" testId="07104c5b-bedc-3709-dfdb-be535695c66c" testName="WebsiteMonitor.Tests.BasicIntegrationTests.Dashboard_ShouldRequireAuthentication" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:20.1261883+02:00" endTime="2025-12-20T01:03:20.1303163+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="846f0f81-e313-434c-a3cc-e7d2aee1a573">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d6809f9f-2b83-4851-aefe-10895c22a67c" testId="44600540-59ba-088b-e7ba-a297153298e2" testName="WebsiteMonitor.Tests.BasicIntegrationTests.CreateUser_ShouldWork_ForAdmin" computerName="MPRZ" duration="00:00:00.0010000" startTime="2025-12-20T01:03:19.8823518+02:00" endTime="2025-12-20T01:03:20.0843760+02:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d6809f9f-2b83-4851-aefe-10895c22a67c">
+      <Output>
+        <ErrorInfo>
+          <Message>System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.</Message>
+          <StackTrace>   at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+   at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+   at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 34&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+   at Program.&lt;Main&gt;$(String[] args) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs:line 92&#xD;
+   at Program.&lt;Main&gt;(String[] args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+--- End of stack trace from previous location ---&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+   at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+   at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs:line 22&#xD;
+   at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory) in C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs:line 17&#xD;
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)&#xD;
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.CreateWebsite_ShouldWork_ForAuthenticatedUser" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="43e7bd8e-7a06-1052-a253-86ba9eb6a478">
+      <Execution id="429d3238-30a5-4cf2-88a6-3e35c34e34cf" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="CreateWebsite_ShouldWork_ForAuthenticatedUser" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.LoginPage_ShouldBeAccessible_WithoutAuthentication" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="654f5a77-2f94-9543-46a3-36451181cca4">
+      <Execution id="015f9349-352a-4fd5-839a-3d1d6ebbde10" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="LoginPage_ShouldBeAccessible_WithoutAuthentication" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.CreateUser_ShouldWork_ForAdmin" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="44600540-59ba-088b-e7ba-a297153298e2">
+      <Execution id="d6809f9f-2b83-4851-aefe-10895c22a67c" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="CreateUser_ShouldWork_ForAdmin" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.Login_WithValidAdminCredentials_ShouldRedirectToDashboard" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="12f66e5e-414a-49f9-c4cc-a465dd4dfbf1">
+      <Execution id="0d664b52-e8ce-45d8-94eb-fe966476b285" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="Login_WithValidAdminCredentials_ShouldRedirectToDashboard" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.Login_WithInvalidCredentials_ShouldReturnError" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="ab3f4b10-e0f0-7df2-f332-5d3ed0e29948">
+      <Execution id="76c16c22-47f4-41c3-be7e-9a683767244c" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="Login_WithInvalidCredentials_ShouldReturnError" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.Dashboard_ShouldRequireAuthentication" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="07104c5b-bedc-3709-dfdb-be535695c66c">
+      <Execution id="846f0f81-e313-434c-a3cc-e7d2aee1a573" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="Dashboard_ShouldRequireAuthentication" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.Admin_CanSeeAllWebsites" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="f61d1a3f-fb7c-4883-481e-1e51bb0edb8d">
+      <Execution id="e9576e70-ea5a-48a4-bb8c-294acddc7976" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="Admin_CanSeeAllWebsites" />
+    </UnitTest>
+    <UnitTest name="WebsiteMonitor.Tests.BasicIntegrationTests.RegularUser_CanOnlySeeOwnWebsites" storage="c:\users\tasos\documents\projects\sitemonitoring3\work\websitemonitor.tests\bin\debug\net10.0\websitemonitor.tests.dll" id="a4fd82ca-9608-e38d-5f70-142ac30bde2e">
+      <Execution id="9bf6fcc1-8aa5-425b-b7ad-3fa03cd778c4" />
+      <TestMethod codeBase="C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\bin\Debug\net10.0\WebsiteMonitor.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="WebsiteMonitor.Tests.BasicIntegrationTests" name="RegularUser_CanOnlySeeOwnWebsites" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="43e7bd8e-7a06-1052-a253-86ba9eb6a478" executionId="429d3238-30a5-4cf2-88a6-3e35c34e34cf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="12f66e5e-414a-49f9-c4cc-a465dd4dfbf1" executionId="0d664b52-e8ce-45d8-94eb-fe966476b285" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ab3f4b10-e0f0-7df2-f332-5d3ed0e29948" executionId="76c16c22-47f4-41c3-be7e-9a683767244c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f61d1a3f-fb7c-4883-481e-1e51bb0edb8d" executionId="e9576e70-ea5a-48a4-bb8c-294acddc7976" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a4fd82ca-9608-e38d-5f70-142ac30bde2e" executionId="9bf6fcc1-8aa5-425b-b7ad-3fa03cd778c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="654f5a77-2f94-9543-46a3-36451181cca4" executionId="015f9349-352a-4fd5-839a-3d1d6ebbde10" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07104c5b-bedc-3709-dfdb-be535695c66c" executionId="846f0f81-e313-434c-a3cc-e7d2aee1a573" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="44600540-59ba-088b-e7ba-a297153298e2" executionId="d6809f9f-2b83-4851-aefe-10895c22a67c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="8" executed="8" passed="0" failed="8" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.0)&#xD;
+[xUnit.net 00:00:00.55]   Discovering: WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.61]   Discovered:  WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.64]   Starting:    WebsiteMonitor.Tests&#xD;
+[xUnit.net 00:00:00.87]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.87]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.88]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.88]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.88]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.88]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.88]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.88]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.88]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.88]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.88]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.88]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Constructor(Object obj, IntPtr* args)&#xD;
+[xUnit.net 00:00:00.88]            at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)&#xD;
+[xUnit.net 00:00:00.89]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.89]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.89]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.89]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.89]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.89]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.89]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.89]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.89]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.89]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.89]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.89]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.89]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.89]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.89]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.89]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.89]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.89]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.90]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.90]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.90]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.90]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.90]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.90]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.90]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.90]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.90]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.90]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.90]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.90]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.90]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.90]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.90]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.90]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.90]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.90]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.91]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.91]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.91]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.91]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.91]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.91]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.91]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.91]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.91]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.91]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.91]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.91]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.91]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.92]       System.IO.FileNotFoundException : The configuration file 'appsettings.Test.json' was not found and is not optional. The expected physical path was 'C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\appsettings.Test.json'.&#xD;
+[xUnit.net 00:00:00.92]       Stack Trace:&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Configuration.FileConfigurationProvider.Load(Boolean reload)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Configuration.ConfigurationManager.AddSource(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Configuration.ConfigurationManager.Microsoft.Extensions.Configuration.IConfigurationBuilder.Add(IConfigurationSource source)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Configuration.JsonConfigurationExtensions.AddJsonFile(IConfigurationBuilder builder, String path, Boolean optional)&#xD;
+[xUnit.net 00:00:00.92]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(34,0): at WebsiteMonitor.Tests.CustomWebApplicationFactory.&lt;&gt;c.&lt;ConfigureWebHost&gt;b__0_0(WebHostBuilderContext context, IConfigurationBuilder config)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.HostBuilderAdapter.ApplyChanges()&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()&#xD;
+[xUnit.net 00:00:00.92]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor\Program.cs(92,0): at Program.&lt;Main&gt;$(String[] args)&#xD;
+[xUnit.net 00:00:00.92]            at Program.&lt;Main&gt;(String[] args)&#xD;
+[xUnit.net 00:00:00.92]            at InvokeStub_Program.&lt;Main&gt;(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.92]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.92]         --- End of stack trace from previous location ---&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.CreateHost()&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.Extensions.Hosting.HostFactoryResolver.&lt;&gt;c__DisplayClass10_0.&lt;ResolveHostFactory&gt;b__0(String[] args)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.DeferredHostBuilder.Build()&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateHost(IHostBuilder builder)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.ConfigureHostBuilder(IHostBuilder hostBuilder)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.StartServer()&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateDefaultClient(Uri baseAddress, DelegatingHandler[] handlers)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient(WebApplicationFactoryClientOptions options)&#xD;
+[xUnit.net 00:00:00.92]            at Microsoft.AspNetCore.Mvc.Testing.WebApplicationFactory`1.CreateClient()&#xD;
+[xUnit.net 00:00:00.92]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\IntegrationTestBase.cs(22,0): at WebsiteMonitor.Tests.IntegrationTestBase..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.92]         C:\Users\tasos\Documents\projects\sitemonitoring3\work\WebsiteMonitor.Tests\BasicIntegrationTests.cs(17,0): at WebsiteMonitor.Tests.BasicIntegrationTests..ctor(CustomWebApplicationFactory factory)&#xD;
+[xUnit.net 00:00:00.92]            at InvokeStub_BasicIntegrationTests..ctor(Object, Span`1)&#xD;
+[xUnit.net 00:00:00.92]            at System.Reflection.MethodBaseInvoker.InvokeWithOneArg(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)&#xD;
+[xUnit.net 00:00:00.92]   Finished:    WebsiteMonitor.Tests&#xD;
+</StdOut>
+    </Output>
+    <RunInfos>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.0877879+02:00">
+        <Text>[xUnit.net 00:00:00.87]     WebsiteMonitor.Tests.BasicIntegrationTests.CreateUser_ShouldWork_ForAdmin [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1046448+02:00">
+        <Text>[xUnit.net 00:00:00.89]     WebsiteMonitor.Tests.BasicIntegrationTests.CreateWebsite_ShouldWork_ForAuthenticatedUser [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1069675+02:00">
+        <Text>[xUnit.net 00:00:00.89]     WebsiteMonitor.Tests.BasicIntegrationTests.Admin_CanSeeAllWebsites [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1085824+02:00">
+        <Text>[xUnit.net 00:00:00.89]     WebsiteMonitor.Tests.BasicIntegrationTests.Login_WithInvalidCredentials_ShouldReturnError [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1133564+02:00">
+        <Text>[xUnit.net 00:00:00.90]     WebsiteMonitor.Tests.BasicIntegrationTests.Login_WithValidAdminCredentials_ShouldRedirectToDashboard [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1187576+02:00">
+        <Text>[xUnit.net 00:00:00.90]     WebsiteMonitor.Tests.BasicIntegrationTests.RegularUser_CanOnlySeeOwnWebsites [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1246612+02:00">
+        <Text>[xUnit.net 00:00:00.91]     WebsiteMonitor.Tests.BasicIntegrationTests.LoginPage_ShouldBeAccessible_WithoutAuthentication [FAIL]</Text>
+      </RunInfo>
+      <RunInfo computerName="MPRZ" outcome="Error" timestamp="2025-12-20T01:03:20.1308466+02:00">
+        <Text>[xUnit.net 00:00:00.92]     WebsiteMonitor.Tests.BasicIntegrationTests.Dashboard_ShouldRequireAuthentication [FAIL]</Text>
+      </RunInfo>
+    </RunInfos>
+  </ResultSummary>
+</TestRun>

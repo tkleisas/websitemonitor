@@ -1,0 +1,52 @@
+@model WebsiteMonitor.Pages.Admin.UsersTablePartialModel
+
+@if (Model.Users.Any())
+{
+    <tbody id="users-table-body">
+        @foreach (var user in Model.Users)
+        {
+            <tr id="user-row-@user.Id">
+                <td>@user.Username</td>
+                <td>@user.Email</td>
+                <td>
+                    <span class="tag @(user.Role == "Admin" ? "is-danger" : "is-info")">
+                        @user.Role
+                    </span>
+                </td>
+                <td>
+                    <span class="tag @(user.IsActive ? "is-success" : "is-danger")">
+                        @(user.IsActive ? "Active" : "Inactive")
+                    </span>
+                </td>
+                <td>@user.CreatedAt.ToString("yyyy-MM-dd")</td>
+                <td>@(user.LastLoginAt?.ToString("yyyy-MM-dd HH:mm") ?? "Never")</td>
+                <td>
+                    <div class="buttons are-small">
+                        <a asp-page="Edit" asp-route-id="@user.Id" class="button is-info is-light" title="Edit">
+                            <i class="fas fa-edit"></i>
+                        </a>
+                        <button type="button" class="button is-danger is-light delete-user-btn"
+                                data-user-id="@user.Id" 
+                                data-user-name="@user.Username"
+                                @(Model.CurrentUserId == user.Id ? "disabled" : "")
+                                title="@(Model.CurrentUserId == user.Id ? "Cannot delete your own account" : "Delete")">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+}
+else
+{
+    <tbody>
+        <tr>
+            <td colspan="7" class="has-text-centered">
+                <div class="notification is-warning">
+                    No users found.
+                </div>
+            </td>
+        </tr>
+    </tbody>
+}
