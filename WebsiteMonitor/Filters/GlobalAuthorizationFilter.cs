@@ -12,7 +12,19 @@ namespace WebsiteMonitor.Filters
         {
             "/Account/Login",
             "/Account/AccessDenied",
+            "/Account/Logout",
             "/Error"
+        };
+
+        private static readonly string[] _staticFilePaths = new[]
+        {
+            "/css/",
+            "/js/",
+            "/lib/",
+            "/images/",
+            "/favicon.ico",
+            "/_framework/",
+            "/_content/"
         };
 
         /// <summary>
@@ -23,15 +35,29 @@ namespace WebsiteMonitor.Filters
             var path = context.HttpContext.Request.Path.Value ?? "";
 
             // Skip authorization for whitelisted paths
-            if (_whitelistedPaths.Any(p => path.StartsWith(p, StringComparison.OrdinalIgnoreCase)))
+            if (_whitelistedPaths.Any(p => path.EndsWith(p, StringComparison.OrdinalIgnoreCase) || 
+                                           path.Contains(p, StringComparison.OrdinalIgnoreCase)))
+            {
+                return;
+            }
+
+            // Skip authorization for static files
+            if (_staticFilePaths.Any(p => path.Contains(p, StringComparison.OrdinalIgnoreCase)))
+            {
+                return;
+            }
+
+            // Skip if path has a file extension (likely a static file)
+            if (Path.HasExtension(path))
             {
                 return;
             }
 
             // Check if user is authenticated
-            if (!context.HttpContext.User.Identity?.IsAuthenticated ?? false)
+            if (context.HttpContext.User.Identity?.IsAuthenticated != true)
             {
-                context.Result = new RedirectToPageResult("/Account/Login", new { returnUrl = path });
+                // Use LocalRedirectResult with ~/ to properly handle PathBase
+                context.Result = new LocalRedirectResult("~/Account/Login");
                 return;
             }
         }

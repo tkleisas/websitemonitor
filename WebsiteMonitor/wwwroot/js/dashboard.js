@@ -19,6 +19,42 @@ document.addEventListener('DOMContentLoaded', function() {
     initKeyboardShortcuts();
 });
 
+// Get the base path from the current page URL
+function getBasePath() {
+    // Get the base path from a meta tag or calculate from current URL
+    const metaBase = document.querySelector('base')?.getAttribute('href');
+    if (metaBase) {
+        return metaBase.replace(/\/$/, ''); // Remove trailing slash
+    }
+    
+    // Calculate from current URL - assume Dashboard is at /Dashboard
+    const path = window.location.pathname;
+    const dashboardIndex = path.indexOf('/Dashboard');
+    if (dashboardIndex > 0) {
+        return path.substring(0, dashboardIndex);
+    }
+    
+    // Check if path starts with a known base path pattern
+    const pathParts = path.split('/').filter(p => p);
+    if (pathParts.length > 1 && pathParts[0] !== 'Dashboard') {
+        return '/' + pathParts[0];
+    }
+    
+    return '';
+}
+
+// Safely destroy a chart
+function destroyChart(chart) {
+    if (chart && typeof chart.destroy === 'function') {
+        try {
+            chart.destroy();
+        } catch (e) {
+            console.warn('Error destroying chart:', e);
+        }
+    }
+    return null;
+}
+
 // Initialize dashboard components
 function initDashboard() {
     // Update last updated time
@@ -87,9 +123,6 @@ function initDashboardHtmxHandlers() {
             
             // Re-initialize response time indicators
             initResponseTimeIndicators();
-            
-            // Show success notification
-            showNotification('Dashboard updated successfully', 'success');
         }
     });
     
@@ -97,24 +130,6 @@ function initDashboardHtmxHandlers() {
     document.body.addEventListener('htmx:responseError', function(evt) {
         console.error('HTMX request error:', evt.detail);
         showNotification('Error updating dashboard. Please try again.', 'danger');
-    });
-    
-    // Handle chart data loading
-    document.body.addEventListener('htmx:afterRequest', function(evt) {
-        if (evt.detail.requestConfig.path.includes('ChartData')) {
-            try {
-                const response = JSON.parse(evt.detail.xhr.responseText);
-                if (response.error) {
-                    console.error('Chart data error:', response.error);
-                    showNotification('Error loading chart data: ' + response.error, 'danger');
-                } else {
-                    updateCharts(response);
-                }
-            } catch (error) {
-                console.error('Error parsing chart data:', error);
-                showNotification('Error loading chart data', 'danger');
-            }
-        }
     });
 }
 
@@ -184,40 +199,6 @@ function initTooltips() {
             }
         }
     });
-    
-    // Add tooltips to last check times
-    const lastCheckTimes = document.querySelectorAll('.last-check-time[title]');
-    lastCheckTimes.forEach(element => {
-        if (!element.hasAttribute('data-tooltip')) {
-            const title = element.getAttribute('title');
-            if (title) {
-                element.setAttribute('data-tooltip', title);
-                element.removeAttribute('title');
-            }
-        }
-    });
-    
-    // Add tooltips to response time indicators
-    const responseTimeIndicators = document.querySelectorAll('.response-time-indicator');
-    responseTimeIndicators.forEach(element => {
-        if (!element.hasAttribute('data-tooltip')) {
-            const text = element.textContent.trim();
-            const className = element.className;
-            let tooltip = '';
-            
-            if (className.includes('fast')) {
-                tooltip = 'Fast response time (< 500ms)';
-            } else if (className.includes('medium')) {
-                tooltip = 'Medium response time (500ms - 2000ms)';
-            } else if (className.includes('slow')) {
-                tooltip = 'Slow response time (> 2000ms)';
-            }
-            
-            if (tooltip) {
-                element.setAttribute('data-tooltip', tooltip);
-            }
-        }
-    });
 }
 
 // Initialize response time indicators
@@ -242,8 +223,19 @@ function getResponseTimeClass(responseTimeMs) {
 
 // Load chart data
 function loadChartData() {
-    // Get chart data from server
-    fetch('/Dashboard?handler=ChartData')
+    // Check if Chart.js is available
+    if (typeof Chart === 'undefined') {
+        console.warn('Chart.js not available');
+        return;
+    }
+    
+    // Build URL with base path
+    const basePath = getBasePath();
+    const url = `${basePath}/Dashboard?handler=ChartData`;
+    
+    console.log('Loading chart data from:', url);
+    
+    fetch(url)
         .then(response => {
             if (!response.ok) {
                 throw new Error(`HTTP error! status: ${response.status}`);
@@ -258,140 +250,121 @@ function loadChartData() {
         })
         .catch(error => {
             console.error('Error loading chart data:', error);
-            showNotification('Error loading chart data: ' + error.message, 'danger');
-            showChartError('Unable to load chart data. Please try again later.');
+            showChartError('Unable to load chart data: ' + error.message);
         });
 }
 
 // Update charts with new data
 function updateCharts(chartData) {
+    // Check if Chart.js is available
+    if (typeof Chart === 'undefined') {
+        console.warn('Chart.js not available');
+        return;
+    }
+    
     // Clear any existing chart errors
     clearChartErrors();
     
     // Status chart (line chart)
-    const statusCtx = document.getElementById('statusChart')?.getContext('2d');
-    if (statusCtx && chartData.statusData) {
-        if (window.statusChart) {
-            window.statusChart.destroy();
-        }
-        window.statusChart = new Chart(statusCtx, {
-            type: 'line',
-            data: chartData.statusData,
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
+    const statusCanvas = document.getElementById('statusChart');
+    if (statusCanvas && chartData.statusData) {
+        const statusCtx = statusCanvas.getContext('2d');
+        if (statusCtx) {
+            window.statusChart = destroyChart(window.statusChart);
+            window.statusChart = new Chart(statusCtx, {
+                type: 'line',
+                data: chartData.statusData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
                     },
-                    tooltip: {
-                        mode: 'index',
-                        intersect: false,
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.parsed.y}`;
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Number of Checks'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Time'
                             }
                         }
                     }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Number of Checks'
-                        }
-                    },
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Time'
-                        }
-                    }
                 }
-            }
-        });
+            });
+        }
     }
     
     // Response time chart (line chart)
-    const responseTimeCtx = document.getElementById('responseTimeChart')?.getContext('2d');
-    if (responseTimeCtx && chartData.responseTimeData) {
-        if (window.responseTimeChart) {
-            window.responseTimeChart.destroy();
-        }
-        window.responseTimeChart = new Chart(responseTimeCtx, {
-            type: 'line',
-            data: chartData.responseTimeData,
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'top'
+    const responseTimeCanvas = document.getElementById('responseTimeChart');
+    if (responseTimeCanvas && chartData.responseTimeData) {
+        const responseTimeCtx = responseTimeCanvas.getContext('2d');
+        if (responseTimeCtx) {
+            window.responseTimeChart = destroyChart(window.responseTimeChart);
+            window.responseTimeChart = new Chart(responseTimeCtx, {
+                type: 'line',
+                data: chartData.responseTimeData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'top'
+                        }
                     },
-                    tooltip: {
-                        mode: 'index',
-                        intersect: false,
-                        callbacks: {
-                            label: function(context) {
-                                return `${context.dataset.label}: ${context.parsed.y.toFixed(0)} ms`;
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Response Time (ms)'
+                            }
+                        },
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Time'
                             }
                         }
                     }
-                },
-                scales: {
-                    y: {
-                        beginAtZero: true,
-                        title: {
-                            display: true,
-                            text: 'Response Time (ms)'
-                        }
-                    },
-                    x: {
-                        title: {
-                            display: true,
-                            text: 'Time'
-                        }
-                    }
                 }
-            }
-        });
+            });
+        }
     }
     
     // Status distribution chart (doughnut chart)
-    const statusDistributionCtx = document.getElementById('statusDistributionChart')?.getContext('2d');
-    if (statusDistributionCtx && chartData.statusDistribution) {
-        if (window.statusDistributionChart) {
-            window.statusDistributionChart.destroy();
-        }
-        window.statusDistributionChart = new Chart(statusDistributionCtx, {
-            type: 'doughnut',
-            data: chartData.statusDistribution,
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                plugins: {
-                    legend: {
-                        display: true,
-                        position: 'right'
-                    },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                const label = context.label || '';
-                                const value = context.raw || 0;
-                                const total = context.dataset.data.reduce((a, b) => a + b, 0);
-                                const percentage = Math.round((value / total) * 100);
-                                return `${label}: ${value} (${percentage}%)`;
-                            }
+    const statusDistCanvas = document.getElementById('statusDistributionChart');
+    if (statusDistCanvas && chartData.statusDistribution) {
+        const statusDistCtx = statusDistCanvas.getContext('2d');
+        if (statusDistCtx) {
+            window.statusDistributionChart = destroyChart(window.statusDistributionChart);
+            window.statusDistributionChart = new Chart(statusDistCtx, {
+                type: 'doughnut',
+                data: chartData.statusDistribution,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'right'
                         }
                     }
                 }
-            }
-        });
+            });
+        }
     }
+    
+    console.log('Charts updated successfully');
 }
 
 // Set up chart refresh
@@ -413,28 +386,22 @@ function updateAutoRefreshState(enabled) {
     const websitesContainer = document.getElementById('websites-container');
     
     if (enabled) {
-        // Enable auto-refresh
         if (statsContainer) {
             statsContainer.setAttribute('hx-trigger', 'load, every 30s');
         }
         if (websitesContainer) {
             websitesContainer.setAttribute('hx-trigger', 'load, every 30s');
         }
-        
-        // Start chart refresh if not already started
         if (!window.chartRefreshInterval) {
             setupChartRefresh();
         }
     } else {
-        // Disable auto-refresh
         if (statsContainer) {
             statsContainer.setAttribute('hx-trigger', 'load');
         }
         if (websitesContainer) {
             websitesContainer.setAttribute('hx-trigger', 'load');
         }
-        
-        // Stop chart refresh
         if (window.chartRefreshInterval) {
             clearInterval(window.chartRefreshInterval);
             window.chartRefreshInterval = null;
@@ -454,14 +421,14 @@ function toggleAutoRefresh() {
 // Manual refresh functions
 function refreshStats() {
     const statsContainer = document.getElementById('stats-container');
-    if (statsContainer) {
+    if (statsContainer && typeof htmx !== 'undefined') {
         htmx.trigger(statsContainer, 'htmx:trigger');
     }
 }
 
 function refreshWebsites() {
     const websitesContainer = document.getElementById('websites-container');
-    if (websitesContainer) {
+    if (websitesContainer && typeof htmx !== 'undefined') {
         htmx.trigger(websitesContainer, 'htmx:trigger');
     }
 }
@@ -494,15 +461,16 @@ function showNotification(message, type = 'info') {
 
 // Show chart error
 function showChartError(message) {
-    const chartContainers = document.querySelectorAll('.card-content canvas');
+    console.error('Chart error:', message);
+    const chartContainers = document.querySelectorAll('.chart-container');
     chartContainers.forEach(container => {
+        // Check if error already shown
+        if (container.querySelector('.chart-error')) return;
+        
         const errorDiv = document.createElement('div');
-        errorDiv.className = 'chart-error has-text-centered has-text-danger';
-        errorDiv.innerHTML = `
-            <i class="fas fa-exclamation-triangle mr-2"></i>
-            ${message}
-        `;
-        container.parentElement.appendChild(errorDiv);
+        errorDiv.className = 'chart-error has-text-centered has-text-danger p-3';
+        errorDiv.innerHTML = `<i class="fas fa-exclamation-triangle mr-2"></i>${message}`;
+        container.appendChild(errorDiv);
     });
 }
 
@@ -530,25 +498,7 @@ window.addEventListener('beforeunload', function() {
         clearInterval(window.chartRefreshInterval);
     }
     
-    if (window.statusChart) {
-        window.statusChart.destroy();
-    }
-    
-    if (window.responseTimeChart) {
-        window.responseTimeChart.destroy();
-    }
-    
-    if (window.statusDistributionChart) {
-        window.statusDistributionChart.destroy();
-    }
-});
-
-// Initialize when HTMX loads new content
-document.addEventListener('htmx:afterSwap', function() {
-    // Re-initialize dashboard if we're on the dashboard page
-    if (window.location.pathname.includes('/Dashboard')) {
-        initDashboard();
-        initCharts();
-        initAutoRefresh();
-    }
+    window.statusChart = destroyChart(window.statusChart);
+    window.responseTimeChart = destroyChart(window.responseTimeChart);
+    window.statusDistributionChart = destroyChart(window.statusDistributionChart);
 });

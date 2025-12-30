@@ -7,6 +7,7 @@ using WebsiteMonitor.Services;
 
 namespace WebsiteMonitor.Pages.Account
 {
+    [IgnoreAntiforgeryToken]
     public class LoginModel : PageModel
     {
         private const string CookieAuthScheme = "CookieAuth";
@@ -43,22 +44,28 @@ namespace WebsiteMonitor.Pages.Account
             public bool RememberMe { get; set; }
         }
 
-        public void OnGet(string? returnUrl = null)
+        public IActionResult OnGet(string? returnUrl = null)
         {
+            // If user is already authenticated, redirect to home
+            if (User.Identity?.IsAuthenticated == true)
+            {
+                return LocalRedirect("~/");
+            }
+            
             if (!string.IsNullOrEmpty(ErrorMessage))
             {
                 ModelState.AddModelError(string.Empty, ErrorMessage);
             }
 
             ReturnUrl = returnUrl;
+            return Page();
         }
 
         public async Task<IActionResult> OnPostAsync(string? returnUrl = null)
         {
-            ReturnUrl = returnUrl;
-
             if (!ModelState.IsValid)
             {
+                ReturnUrl = returnUrl;
                 return Page();
             }
 
@@ -71,6 +78,7 @@ namespace WebsiteMonitor.Pages.Account
                 {
                     ModelState.AddModelError(string.Empty, "Invalid username or password");
                     _logger.LogWarning("Failed login attempt for username: {Username}", Input.Username);
+                    ReturnUrl = returnUrl;
                     return Page();
                 }
 
@@ -91,7 +99,7 @@ namespace WebsiteMonitor.Pages.Account
                     ExpiresUtc = Input.RememberMe 
                         ? DateTimeOffset.UtcNow.AddDays(30) 
                         : DateTimeOffset.UtcNow.AddHours(12),
-                    RedirectUri = ReturnUrl
+                    AllowRefresh = true
                 };
 
                 // Sign in the user
@@ -102,20 +110,14 @@ namespace WebsiteMonitor.Pages.Account
 
                 _logger.LogInformation("User '{Username}' logged in successfully", user.Username);
 
-                // Redirect to return URL or home page
-                if (!string.IsNullOrEmpty(ReturnUrl) && Url.IsLocalUrl(ReturnUrl))
-                {
-                    return LocalRedirect(ReturnUrl);
-                }
-                else
-                {
-                    return RedirectToPage("/Index");
-                }
+                // Redirect to home page using ~/ which respects PathBase correctly
+                return LocalRedirect("~/");
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error during login for username: {Username}", Input.Username);
                 ModelState.AddModelError(string.Empty, "An error occurred during login. Please try again.");
+                ReturnUrl = returnUrl;
                 return Page();
             }
         }
@@ -126,12 +128,12 @@ namespace WebsiteMonitor.Pages.Account
             {
                 await HttpContext.SignOutAsync(CookieAuthScheme);
                 _logger.LogInformation("User logged out");
-                return RedirectToPage("/Account/Login");
+                return LocalRedirect("~/Account/Login");
             }
             catch (Exception ex)
             {
                 _logger.LogError(ex, "Error during logout");
-                return RedirectToPage("/Index");
+                return LocalRedirect("~/");
             }
         }
     }

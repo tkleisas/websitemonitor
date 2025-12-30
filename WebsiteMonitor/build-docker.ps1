@@ -32,7 +32,7 @@ if (Test-Path "$ScriptDir\$TarFile.gz") {
 Write-Host "Restoring dependencies..." -ForegroundColor Yellow
 dotnet restore "$ScriptDir\$ProjectName.csproj"
 
-# Publish the application
+# Publish the application (framework-dependent for smaller image size)
 Write-Host "Publishing application..." -ForegroundColor Yellow
 dotnet publish "$ScriptDir\$ProjectName.csproj" `
     -c Release `
@@ -53,9 +53,19 @@ Write-Host "==========================================" -ForegroundColor Cyan
 # Build Docker image
 docker build -t "${ImageName}:${ImageTag}" "$ScriptDir"
 
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Docker build failed!" -ForegroundColor Red
+    exit 1
+}
+
 # Save Docker image to tar file
 Write-Host "Saving Docker image to ${TarFile}..." -ForegroundColor Yellow
 docker save -o "$ScriptDir\$TarFile" "${ImageName}:${ImageTag}"
+
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Docker save failed!" -ForegroundColor Red
+    exit 1
+}
 
 # Get file size
 $FileSize = (Get-Item "$ScriptDir\$TarFile").Length / 1MB

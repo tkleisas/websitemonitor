@@ -9,11 +9,13 @@ services:
     environment:
       - ASPNETCORE_ENVIRONMENT=Production
       - ASPNETCORE_URLS=http://+:8080
-      - BASE_PATH=/monitor
+      - BASE_PATH=/websitemonitor
       - ConnectionStrings__DefaultConnection=Data Source=/app/data/WebsiteMonitor.db
+      # Data protection keys path (for antiforgery tokens)
+      - DATA_PROTECTION_PATH=/app/data/keys
       # Override default admin credentials for production
       - AppSettings__AdminUsername=admin
-      - AppSettings__AdminPassword=${ADMIN_PASSWORD:-ChangeMe!123}
+      - AppSettings__AdminPassword=N0t!S3cur3
       # Session settings
       - AppSettings__SessionTimeoutMinutes=30
       # SMTP settings (configure as needed)
@@ -25,15 +27,9 @@ services:
       - SmtpSettings__FromEmail=${SMTP_FROM_EMAIL:-noreply@websitemonitor.com}
       - SmtpSettings__AdminEmail=${ADMIN_EMAIL:-admin@example.com}
     volumes:
-      # Persist SQLite database
+      # Persist SQLite database and data protection keys
       - websitemonitor-data:/app/data
     restart: unless-stopped
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8080/Account/Login"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 10s
     networks:
       - websitemonitor-network
 

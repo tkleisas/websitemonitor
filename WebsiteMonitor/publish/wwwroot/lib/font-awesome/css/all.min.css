@@ -1,0 +1,36 @@
+/* Font Awesome - Local fallback version */
+/* This is a placeholder file. In production, download the actual Font Awesome CSS from: */
+/* https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css */
+
+/* For development, you can download the file and replace this placeholder */
+/* or use the CDN version which is the primary source in _Layout.cshtml */
+
+/* Basic icon placeholder styles */
+.fas, .far, .fab, .fa {
+  font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands', sans-serif;
+  font-weight: 900;
+  font-style: normal;
+  display: inline-block;
+  text-rendering: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Placeholder for common icons used in the layout */
+.fa-globe:before { content: "🌐"; }
+.fa-home:before { content: "🏠"; }
+.fa-tachometer-alt:before { content: "📊"; }
+.fa-sitemap:before { content: "🔗"; }
+.fa-cog:before { content: "⚙️"; }
+.fa-users:before { content: "👥"; }
+.fa-envelope:before { content: "✉️"; }
+.fa-vial:before { content: "🧪"; }
+.fa-moon:before { content: "🌙"; }
+.fa-sign-in-alt:before { content: "🔑"; }
+.fa-user-circle:before { content: "👤"; }
+.fa-user:before { content: "👤"; }
+.fa-key:before { content: "🔑"; }
+.fa-sign-out-alt:before { content: "🚪"; }
+.fa-github:before { content: "🐙"; }
+.fa-eye:before { content: "👁️"; }
+.fa-eye-slash:before { content: "👁️‍🗨️"; }

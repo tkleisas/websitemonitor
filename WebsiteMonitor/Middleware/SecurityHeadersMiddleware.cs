@@ -19,26 +19,30 @@ namespace WebsiteMonitor.Middleware
 
         public async Task InvokeAsync(HttpContext context)
         {
-            // Add security headers
-            context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
-            context.Response.Headers.Append("X-Frame-Options", "DENY");
-            context.Response.Headers.Append("X-XSS-Protection", "1; mode=block");
-            context.Response.Headers.Append("Referrer-Policy", "strict-origin-when-cross-origin");
-            
-            // Content Security Policy (CSP) - adjust based on your needs
-            var csp = "default-src 'self'; " +
-                      "script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/ https://unpkg.com/; " +
-                      "style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/; " +
-                      "img-src 'self' data: https:; " +
-                      "font-src 'self' https://cdnjs.cloudflare.com/ajax/libs/; " +
-                      "connect-src 'self'; " +
-                      "frame-ancestors 'none';";
-            
-            context.Response.Headers.Append("Content-Security-Policy", csp);
-            
-            // Feature Policy / Permissions Policy
-            context.Response.Headers.Append("Permissions-Policy", 
-                "camera=(), geolocation=(), microphone=(), payment=()");
+            // Don't add headers if response has already started
+            if (!context.Response.HasStarted)
+            {
+                // Add security headers
+                context.Response.Headers["X-Content-Type-Options"] = "nosniff";
+                context.Response.Headers["X-Frame-Options"] = "DENY";
+                context.Response.Headers["X-XSS-Protection"] = "1; mode=block";
+                context.Response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
+                
+                // Content Security Policy (CSP) - includes all required CDN sources
+                var csp = "default-src 'self'; " +
+                          "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com https://unpkg.com; " +
+                          "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " +
+                          "img-src 'self' data: https:; " +
+                          "font-src 'self' data: https://cdn.jsdelivr.net https://cdnjs.cloudflare.com; " +
+                          "connect-src 'self'; " +
+                          "frame-ancestors 'none';";
+                
+                context.Response.Headers["Content-Security-Policy"] = csp;
+                
+                // Feature Policy / Permissions Policy
+                context.Response.Headers["Permissions-Policy"] = 
+                    "camera=(), geolocation=(), microphone=(), payment=()";
+            }
 
             await _next(context);
         }

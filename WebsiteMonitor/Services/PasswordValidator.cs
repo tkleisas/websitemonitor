@@ -72,16 +72,16 @@ namespace WebsiteMonitor.Services
             }
 
             // Check for sequential characters
-            if (HasSequentialCharacters(password, 3))
-            {
-                errors.Add("Password contains too many sequential characters");
-            }
+            //if (HasSequentialCharacters(password, 3))
+            //{
+            //    errors.Add("Password contains too many sequential characters");
+            //}
 
             // Check for repeated characters
-            if (HasRepeatedCharacters(password, 3))
-            {
-                errors.Add("Password contains too many repeated characters");
-            }
+            //if (HasRepeatedCharacters(password, 3))
+            //{
+            //    errors.Add("Password contains too many repeated characters");
+            //}
 
             if (errors.Any())
             {

@@ -13,7 +13,6 @@ namespace WebsiteMonitor.Middleware
         private readonly RequestDelegate _next;
         private readonly ILogger<RateLimitingMiddleware> _logger;
         private readonly IMemoryCache _cache;
-        private static readonly ConcurrentDictionary<string, ClientRequestInfo> _clientRequests = new();
 
         public RateLimitingMiddleware(RequestDelegate next, ILogger<RateLimitingMiddleware> logger, IMemoryCache cache)
         {
@@ -35,25 +34,22 @@ namespace WebsiteMonitor.Middleware
             }
 
             // Apply stricter rate limiting to login endpoint
-            if (path.StartsWithSegments("/Account/Login", StringComparison.OrdinalIgnoreCase) && 
+            if (path.Value?.EndsWith("/Account/Login", StringComparison.OrdinalIgnoreCase) == true && 
                 context.Request.Method == "POST")
             {
                 var loginKey = $"login_{clientIp}";
-                var loginAttempts = _cache.GetOrCreate(loginKey, entry =>
-                {
-                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(15);
-                    return 0;
-                });
+                var loginAttempts = _cache.Get<int?>(loginKey) ?? 0;
 
-                if (loginAttempts >= 5) // Max 5 attempts per 15 minutes
+                if (loginAttempts >= 10) // Max 10 attempts per 15 minutes
                 {
                     _logger.LogWarning("Rate limit exceeded for login attempts from IP: {ClientIp}", clientIp);
                     context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                    context.Response.ContentType = "text/plain";
                     await context.Response.WriteAsync("Too many login attempts. Please try again later.");
                     return;
                 }
 
-                // Increment login attempts
+                // Increment login attempts before processing
                 _cache.Set(loginKey, loginAttempts + 1, TimeSpan.FromMinutes(15));
             }
 
@@ -61,16 +57,13 @@ namespace WebsiteMonitor.Middleware
             if (path.StartsWithSegments("/api", StringComparison.OrdinalIgnoreCase))
             {
                 var apiKey = $"api_{clientIp}";
-                var apiRequests = _cache.GetOrCreate(apiKey, entry =>
-                {
-                    entry.AbsoluteExpirationRelativeToNow = TimeSpan.FromMinutes(1);
-                    return 0;
-                });
+                var apiRequests = _cache.Get<int?>(apiKey) ?? 0;
 
                 if (apiRequests >= 60) // Max 60 requests per minute
                 {
                     _logger.LogWarning("Rate limit exceeded for API requests from IP: {ClientIp}", clientIp);
                     context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
+                    context.Response.ContentType = "text/plain";
                     await context.Response.WriteAsync("Too many requests. Please slow down.");
                     return;
                 }
@@ -97,7 +90,8 @@ namespace WebsiteMonitor.Middleware
                 "/ready"
             };
 
-            return skipPaths.Any(p => path.StartsWithSegments(p, StringComparison.OrdinalIgnoreCase));
+            var pathValue = path.Value ?? "";
+            return skipPaths.Any(p => pathValue.Contains(p, StringComparison.OrdinalIgnoreCase));
         }
 
         private static string GetClientIp(HttpContext context)
@@ -112,14 +106,13 @@ namespace WebsiteMonitor.Middleware
                     .FirstOrDefault()?.Trim();
             }
 
-            return ip ?? "unknown";
-        }
+            // Check for X-Real-IP header (nginx)
+            if (string.IsNullOrEmpty(ip) && context.Request.Headers.TryGetValue("X-Real-IP", out var realIp))
+            {
+                ip = realIp.ToString().Trim();
+            }
 
-        private class ClientRequestInfo
-        {
-            public int RequestCount { get; set; }
-            public DateTime FirstRequestTime { get; set; }
-            public DateTime LastRequestTime { get; set; }
+            return ip ?? "unknown";
         }
     }
 

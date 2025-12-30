@@ -7,7 +7,7 @@ using WebsiteMonitor.Services;
 namespace WebsiteMonitor.Middleware
 {
     /// <summary>
-    /// Middleware for additional authorization checks and security headers
+    /// Middleware for additional authorization checks
     /// </summary>
     public class AuthorizationMiddleware
     {
@@ -26,53 +26,46 @@ namespace WebsiteMonitor.Middleware
 
         public async Task InvokeAsync(HttpContext context, IAuthorizationService authorizationService)
         {
-            // Add security headers
-            AddSecurityHeaders(context);
-
-            // Check for authorization bypass attempts
-            await CheckAuthorizationBypass(context, authorizationService);
+            // Check for authorization bypass attempts (returns true if should continue, false if redirected)
+            if (!await CheckAuthorizationBypass(context, authorizationService))
+            {
+                return; // Request was handled (redirected)
+            }
 
             // Continue with the request pipeline
             await _next(context);
         }
 
         /// <summary>
-        /// Adds security headers to the response
+        /// Gets the full path including the base path
         /// </summary>
-        private void AddSecurityHeaders(HttpContext context)
+        private static string GetFullPath(HttpContext context, string relativePath)
         {
-            var response = context.Response;
-
-            // Prevent clickjacking
-            response.Headers["X-Frame-Options"] = "DENY";
-
-            // Enable XSS protection
-            response.Headers["X-XSS-Protection"] = "1; mode=block";
-
-            // Prevent MIME type sniffing
-            response.Headers["X-Content-Type-Options"] = "nosniff";
-
-            // Referrer policy
-            response.Headers["Referrer-Policy"] = "strict-origin-when-cross-origin";
-
-            // Content Security Policy (basic)
-            response.Headers["Content-Security-Policy"] = 
-                "default-src 'self'; " +
-                "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
-                "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; " +
-                "img-src 'self' data: https:; " +
-                "font-src 'self' https://cdn.jsdelivr.net;";
+            var pathBase = context.Request.PathBase.Value ?? string.Empty;
+            return $"{pathBase}{relativePath}";
         }
 
         /// <summary>
         /// Checks for authorization bypass attempts
         /// </summary>
-        private async Task CheckAuthorizationBypass(HttpContext context, IAuthorizationService authorizationService)
+        /// <returns>True if request should continue, false if it was redirected</returns>
+        private async Task<bool> CheckAuthorizationBypass(HttpContext context, IAuthorizationService authorizationService)
         {
-            // Only check authenticated requests
-            if (!context.User.Identity?.IsAuthenticated ?? true)
+            // Skip check for non-authenticated users
+            if (context.User.Identity?.IsAuthenticated != true)
             {
-                return;
+                return true;
+            }
+
+            // Skip check for static files and account pages
+            var path = context.Request.Path.Value ?? "";
+            if (path.Contains("/Account/", StringComparison.OrdinalIgnoreCase) ||
+                path.Contains("/css/", StringComparison.OrdinalIgnoreCase) ||
+                path.Contains("/js/", StringComparison.OrdinalIgnoreCase) ||
+                path.Contains("/lib/", StringComparison.OrdinalIgnoreCase) ||
+                path.Contains(".", StringComparison.OrdinalIgnoreCase)) // Skip files with extensions
+            {
+                return true;
             }
 
             try
@@ -80,14 +73,14 @@ namespace WebsiteMonitor.Middleware
                 var user = await authorizationService.GetCurrentUserAsync(context.User);
                 if (user == null)
                 {
-                    _logger.LogWarning("User authenticated but not found in database. Possible session hijacking or stale session.");
+                    _logger.LogWarning("User authenticated but not found in database. Signing out.");
                     
                     // Sign out the user since their account no longer exists
                     await context.SignOutAsync(CookieAuthScheme);
                     
-                    // Redirect to login
-                    context.Response.Redirect("/Account/Login");
-                    return;
+                    // Redirect to login (include base path)
+                    context.Response.Redirect(GetFullPath(context, "/Account/Login"));
+                    return false;
                 }
 
                 // Check if user is active
@@ -98,26 +91,18 @@ namespace WebsiteMonitor.Middleware
                     // Sign out the inactive user
                     await context.SignOutAsync(CookieAuthScheme);
                     
-                    // Redirect to login with error message
-                    context.Response.Redirect("/Account/Login?error=account_inactive");
-                    return;
+                    // Redirect to login with error message (include base path)
+                    context.Response.Redirect(GetFullPath(context, "/Account/Login?error=account_inactive"));
+                    return false;
                 }
 
-                // Log admin access for auditing
-                if (user.Role == "Admin")
-                {
-                    var path = context.Request.Path;
-                    if (path.HasValue && !path.Value.Contains("/Admin/"))
-                    {
-                        _logger.LogInformation("Admin user {Username} accessed non-admin path: {Path}", 
-                            user.Username, path.Value);
-                    }
-                }
+                return true;
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "Error during authorization check");
+                _logger.LogError(ex, "Error during authorization check - allowing request to continue");
                 // Don't block the request on middleware errors
+                return true;
             }
         }
     }

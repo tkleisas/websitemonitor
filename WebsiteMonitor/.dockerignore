@@ -14,14 +14,13 @@
 # Build results
 bin/
 obj/
-publish/
 out/
 
 # NuGet
 *.nupkg
 *.snupkg
 
-# Docker
+# Docker (ignore docker files but not publish folder)
 Dockerfile*
 docker-compose*
 *.tar
@@ -51,3 +50,6 @@ README*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Explicitly include publish folder
+!publish/
