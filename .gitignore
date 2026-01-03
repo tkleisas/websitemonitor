@@ -9,3 +9,7 @@
 /WebsiteMonitor/bin
 /WebsiteMonitor/obj
 /WebsiteMonitor/.vs
+/WebsiteMonitor/WebsiteMonitor.db
+/WebsiteMonitor/WebsiteMonitor.db-shm
+/WebsiteMonitor/WebsiteMonitor.db-wal
+/WebsiteMonitor/websitemonitor-latest.tar
