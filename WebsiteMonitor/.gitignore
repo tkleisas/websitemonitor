@@ -1,0 +1,37 @@
+# Build results
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+*.userossettings
+*.sln.docstates
+
+# Visual Studio
+.vs/
+*.csproj.user
+
+# JetBrains Rider
+.idea/
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Docker tar files
+*.tar
+
+# Logs
+logs/
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Secrets and sensitive files
+appsettings.*.json
+!appsettings.json
+!appsettings.Development.json
